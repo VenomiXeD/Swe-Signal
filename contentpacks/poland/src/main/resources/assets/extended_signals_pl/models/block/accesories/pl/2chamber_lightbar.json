@@ -8,7 +8,7 @@
   },
   "loader": "neoforge:obj",
   "flip_v": true,
-  "model": "extended_signals_pl:models/block/accessories/pl/2chamber_lightbar.obj",
+  "model": "extended_signals_pl:models/block/accesories/pl/2chamber_lightbar.obj",
   "textures": {
     "signal": "extended_signals_pl:block/accesories/pl/signal"
   }
