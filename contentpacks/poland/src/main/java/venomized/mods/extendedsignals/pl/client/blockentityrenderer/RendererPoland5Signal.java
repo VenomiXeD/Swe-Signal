@@ -13,6 +13,7 @@ public class RendererPoland5Signal extends RendererSignal<BlockEntitySignal<IMai
     private static final double UPPER_LENS_Y = 3.94375;
     private static final double LOWER_LENS_Y = 3.834375;
     private static final double LENS_Z = -0.464;
+    private static final double LIGHTBAR_SIDE_OFFSET = 6.72 / 16d;
 
     public RendererPoland5Signal(BlockEntityRendererProvider.Context context) {
         super(context);
@@ -22,32 +23,36 @@ public class RendererPoland5Signal extends RendererSignal<BlockEntitySignal<IMai
     public void renderAdditionalSignals(ISignalAspect aspect, LightContainer signalLights) {
         super.renderAdditionalSignals(aspect, signalLights);
 
-        int selectedVariant = blockEntity.variantData().getSelectedVariant();
-        if (selectedVariant == 0 || !(aspect instanceof SemiAuto5Aspect polishAspect)
-                || polishAspect.shuntingPermitted()) {
+        if (!(aspect instanceof SemiAuto5Aspect polishAspect) || polishAspect.shuntingPermitted()) {
             return;
         }
 
         double speed = polishAspect.currentSpeed();
-        if (selectedVariant == 2) {
-            if (speed >= 60 && speed <= 90) {
-                renderChamber(LOWER_LENS_Y, 255, 140);
-            } else if (speed >= 100 && speed <= 140) {
-                renderChamber(UPPER_LENS_Y, 0, 255);
-            }
+        int selectedVariant = blockEntity.variantData().getSelectedVariant();
+        if (selectedVariant < 0 || selectedVariant >= blockEntity.variantData().getVariants().size()) {
             return;
         }
-
-        if (speed >= 60 && speed <= 90) {
-            renderChamber(UPPER_LENS_Y, 255, 140);
-        } else if (speed >= 100 && speed <= 140) {
-            renderChamber(UPPER_LENS_Y, 0, 255);
+        double xOffset = switch (blockEntity.variantData().getVariants().get(selectedVariant).key()) {
+            case "left" -> -LIGHTBAR_SIDE_OFFSET;
+            case "right" -> LIGHTBAR_SIDE_OFFSET;
+            default -> 0d;
+        };
+        boolean doubleLightbar = blockEntity.variantData().getCheckboxOptionsTicked().contains("double_lightbar");
+        boolean singleLightbar = blockEntity.variantData().getCheckboxOptionsTicked().contains("single_lightbar");
+        if (doubleLightbar && speed >= 60 && speed <= 90) {
+            renderChamber(xOffset, LOWER_LENS_Y, 255, 140);
+        } else if (doubleLightbar && speed >= 100 && speed <= 140) {
+            renderChamber(xOffset, UPPER_LENS_Y, 0, 255);
+        } else if (singleLightbar && speed >= 60 && speed <= 90) {
+            renderChamber(xOffset, UPPER_LENS_Y, 255, 140);
+        } else if (singleLightbar && speed >= 100 && speed <= 140) {
+            renderChamber(xOffset, UPPER_LENS_Y, 0, 255);
         }
     }
 
-    private void renderChamber(double y, int red, int green) {
-        renderLightAt(LENS_X_POSITIONS[0], y, LENS_Z, 2.553f, 1.135f, 0f, red, green, 0);
-        renderLightAtWithFlare(LENS_X_POSITIONS[1], y, LENS_Z, 2.553f, 1.135f, 0f, red, green, 0, 255);
-        renderLightAt(LENS_X_POSITIONS[2], y, LENS_Z, 2.553f, 1.135f, 0f, red, green, 0);
+    private void renderChamber(double xOffset, double y, int red, int green) {
+        renderLightAt(LENS_X_POSITIONS[0] + xOffset, y, LENS_Z, 2.553f, 1.135f, 0f, red, green, 0);
+        renderLightAtWithFlare(LENS_X_POSITIONS[1] + xOffset, y, LENS_Z, 2.553f, 1.135f, 0f, red, green, 0, 255);
+        renderLightAt(LENS_X_POSITIONS[2] + xOffset, y, LENS_Z, 2.553f, 1.135f, 0f, red, green, 0);
     }
 }

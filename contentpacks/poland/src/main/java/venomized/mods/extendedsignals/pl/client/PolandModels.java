@@ -7,8 +7,15 @@ import venomized.mods.extendedsignals.pl.ExtendedSignalsPoland;
 
 @OnlyIn(Dist.CLIENT)
 public final class PolandModels {
+    public static final PartialModel SIGNAL = model("block/signals/pl/semi_auto_5_signal_default");
+    public static final PartialModel LEFT_SIGNAL = model("block/signals/pl/semi_auto_5_signal_left");
+    public static final PartialModel RIGHT_SIGNAL = model("block/signals/pl/semi_auto_5_signal_right");
     public static final PartialModel SINGLE_LIGHTBAR = model("block/accesories/pl/1chamber_lightbar");
     public static final PartialModel DOUBLE_LIGHTBAR = model("block/accesories/pl/2chamber_lightbar");
+    public static final PartialModel LEFT_SINGLE_LIGHTBAR = model("block/accesories/pl/1chamber_lightbar_left");
+    public static final PartialModel LEFT_DOUBLE_LIGHTBAR = model("block/accesories/pl/2chamber_lightbar_left");
+    public static final PartialModel RIGHT_SINGLE_LIGHTBAR = model("block/accesories/pl/1chamber_lightbar_right");
+    public static final PartialModel RIGHT_DOUBLE_LIGHTBAR = model("block/accesories/pl/2chamber_lightbar_right");
 
     private PolandModels() {
     }

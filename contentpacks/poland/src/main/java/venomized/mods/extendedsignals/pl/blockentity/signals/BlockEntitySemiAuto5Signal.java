@@ -1,5 +1,6 @@
 package venomized.mods.extendedsignals.pl.blockentity.signals;
 
+import dev.engine_room.flywheel.lib.model.baked.PartialModel;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
@@ -22,18 +23,57 @@ public class BlockEntitySemiAuto5Signal extends BlockEntityPolandSignal<IMainSig
     @Override
     protected VariantData constructVariantData(VariantData variantData) {
         VariantData variants = super.constructVariantData(variantData);
-        variants.setDisplayBlockModel(true);
-        variants.addVariantOption(new VariantData.VariantOption(
+        variants.setDisplayBlockModel(false);
+        variants.addVariantOptionLeft(new VariantData.VariantOption(
+                "left",
+                Component.translatable("screens.extended_signals_pl.modelconfig.variant.left"),
+                () -> PolandModels.LEFT_SIGNAL
+        ));
+        variants.addVariantOptionRight(new VariantData.VariantOption(
+                "right",
+                Component.translatable("screens.extended_signals_pl.modelconfig.variant.right"),
+                () -> PolandModels.RIGHT_SIGNAL
+        ));
+
+        variants.addCheckboxOption(new VariantData.VariantOption(
                 "single_lightbar",
                 Component.translatable("screens.extended_signals_pl.modelconfig.lightbar.single"),
-                () -> PolandModels.SINGLE_LIGHTBAR
+                () -> lightbarForVariant(
+                        variants,
+                        PolandModels.SINGLE_LIGHTBAR,
+                        PolandModels.LEFT_SINGLE_LIGHTBAR,
+                        PolandModels.RIGHT_SINGLE_LIGHTBAR
+                )
         ));
-        variants.addVariantOption(new VariantData.VariantOption(
+        variants.addCheckboxOption(new VariantData.VariantOption(
                 "double_lightbar",
                 Component.translatable("screens.extended_signals_pl.modelconfig.lightbar.double"),
-                () -> PolandModels.DOUBLE_LIGHTBAR
+                () -> lightbarForVariant(
+                        variants,
+                        PolandModels.DOUBLE_LIGHTBAR,
+                        PolandModels.LEFT_DOUBLE_LIGHTBAR,
+                        PolandModels.RIGHT_DOUBLE_LIGHTBAR
+                )
         ));
         return variants;
+    }
+
+    private static PartialModel lightbarForVariant(
+            VariantData variants,
+            PartialModel defaultModel,
+            PartialModel leftModel,
+            PartialModel rightModel
+    ) {
+        int selectedVariant = variants.getSelectedVariant();
+        if (selectedVariant < 0 || selectedVariant >= variants.getVariants().size()) {
+            return defaultModel;
+        }
+
+        return switch (variants.getVariants().get(selectedVariant).key()) {
+            case "left" -> leftModel;
+            case "right" -> rightModel;
+            default -> defaultModel;
+        };
     }
 
     /**
