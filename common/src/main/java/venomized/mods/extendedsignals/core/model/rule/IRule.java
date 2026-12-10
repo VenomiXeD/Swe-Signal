@@ -18,4 +18,8 @@ public interface IRule {
     default CompoundTag serialize() {
         return Rules.serialize(this);
     }
+
+    static IRule deserialize(CompoundTag tag) {
+        return Rules.deserialize(tag);
+    }
 }

@@ -59,6 +59,6 @@ public abstract class CompositeRule<S extends IRule> extends Rule<S> implements 
     public void readFromNbt(CompoundTag tag) {
         super.readFromNbt(tag);
         children.clear();
-        NBTHelper.iterateCompoundList(tag.getList("rules", Tag.TAG_COMPOUND), ruleNBT -> children.add(Rules.deserialize(ruleNBT)));
+        NBTHelper.iterateCompoundList(tag.getList("rules", Tag.TAG_COMPOUND), ruleNBT -> children.add(IRule.deserialize(ruleNBT)));
     }
 }

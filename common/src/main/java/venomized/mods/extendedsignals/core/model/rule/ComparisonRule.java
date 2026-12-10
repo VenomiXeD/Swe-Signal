@@ -6,12 +6,12 @@ import net.createmod.catnip.nbt.NBTHelper;
 import net.minecraft.nbt.CompoundTag;
 import venomized.mods.extendedsignals.core.model.ComparisonOperator;
 
-public abstract class ComparisonRule<T extends IRule> extends Rule<T> {
+public abstract class ComparisonRule<S extends IRule> extends Rule<S> {
     @Getter
     @Setter
     private ComparisonOperator comparisonOperator = ComparisonOperator.EQUAL_TO;
 
-    public ComparisonRule(RuleType<T> selfRuleType) {
+    public ComparisonRule(RuleType<S> selfRuleType) {
         super(selfRuleType);
     }
 

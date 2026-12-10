@@ -17,7 +17,7 @@ public class RuleTests {
         originalAnd.addRule(constantRule1);
 
         CompoundTag serialized = Rules.serialize(originalAnd);
-        IRule deserialized = Rules.deserialize(serialized);
+        IRule deserialized = IRule.deserialize(serialized);
 
         Assertions.assertInstanceOf(AndRule.class, deserialized);
         Assertions.assertEquals(originalAnd.children().size(), ((AndRule) deserialized).children().size());

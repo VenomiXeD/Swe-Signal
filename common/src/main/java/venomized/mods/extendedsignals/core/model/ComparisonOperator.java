@@ -21,19 +21,19 @@ public enum ComparisonOperator implements ToBooleanBiFunction<Number, Number>, T
      */
     @Override
     public boolean applyAsBoolean(Number number, Number number2) {
-        Objects.requireNonNull(number);
-        Objects.requireNonNull(number2);
-        return switch (this) {
-            case EQUAL_TO -> Objects.equals(number, number2);
-            case NOT_EQUAL_TO -> !Objects.equals(number, number2);
-            case GREATER_THAN -> number2.doubleValue() > number.doubleValue();
-            case GREATER_THAN_OR_EQUAL_TO -> number2.doubleValue() >= number.doubleValue();
-            case LESS_THAN -> number2.doubleValue() < number.doubleValue();
-            case LESS_THAN_OR_EQUAL_TO -> number2.doubleValue() <= number.doubleValue();
-        };
+        return compare(number, number2);
     }
 
     public boolean compare(Number a, Number b) {
-        return applyAsBoolean(a, b);
+        Objects.requireNonNull(a);
+        Objects.requireNonNull(b);
+        return switch (this) {
+            case EQUAL_TO -> Objects.equals(a, b);
+            case NOT_EQUAL_TO -> !Objects.equals(a, b);
+            case GREATER_THAN -> b.doubleValue() > a.doubleValue();
+            case GREATER_THAN_OR_EQUAL_TO -> b.doubleValue() >= a.doubleValue();
+            case LESS_THAN -> b.doubleValue() < a.doubleValue();
+            case LESS_THAN_OR_EQUAL_TO -> b.doubleValue() <= a.doubleValue();
+        };
     }
 }

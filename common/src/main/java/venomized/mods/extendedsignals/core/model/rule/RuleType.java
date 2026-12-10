@@ -1,5 +1,6 @@
 package venomized.mods.extendedsignals.core.model.rule;
 
+import net.minecraft.core.HolderLookup;
 import net.minecraft.resources.ResourceLocation;
 import venomized.mods.extendedsignals.core.client.ui.rule.IRuleInterfaceBuilder;
 
