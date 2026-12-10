@@ -7,10 +7,17 @@ import venomized.mods.extendedsignals.core.registry.BlockBlockEntityCoEntry;
 import venomized.mods.extendedsignals.core.signalling.IMainSignalAspect;
 import venomized.mods.extendedsignals.pl.ExtendedSignalsPoland;
 import venomized.mods.extendedsignals.pl.blockentity.signals.BlockEntitySemiAuto5Signal;
+import venomized.mods.extendedsignals.pl.client.blockentityrenderer.RendererPoland5Signal;
 
 public class PolandBlocks {
     public static final BlockBlockEntityCoEntry<BlockSignal, BlockEntitySignal<IMainSignalAspect>> SEMI_AUTO_5L_SIGNAL = ExtendedSignalsPoland.REGISTRATE.get()
-            .blockSignal("pl", "signals", "semi_auto_5_signal", BlockEntitySemiAuto5Signal::new)
+            .blockSignal(
+                    "pl",
+                    "signals",
+                    "semi_auto_5_signal",
+                    BlockEntitySemiAuto5Signal::new,
+                    () -> RendererPoland5Signal::new
+            )
             .register();
 
     public static void init() {

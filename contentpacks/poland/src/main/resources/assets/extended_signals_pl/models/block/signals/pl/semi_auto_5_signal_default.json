@@ -1,0 +1,11 @@
+{
+  "loader": "neoforge:composite",
+  "children": {
+    "signal": {
+      "parent": "extended_signals_pl:block/signals/pl/5_chamber_left"
+    },
+    "mast": {
+      "parent": "extended_signals_pl:block/masts/pl/default_mast"
+    }
+  }
+}
