@@ -27,12 +27,12 @@ public class BlockEntitySemiAuto5Signal extends BlockEntityPolandSignal<IMainSig
         variants.addVariantOptionLeft(new VariantData.VariantOption(
                 "left",
                 Component.translatable("screens.extended_signals_pl.modelconfig.variant.left"),
-                () -> PolandModels.LEFT_SIGNAL
+                () -> PolandModels.LEFT_SIGNAL_MAST
         ));
         variants.addVariantOptionRight(new VariantData.VariantOption(
                 "right",
                 Component.translatable("screens.extended_signals_pl.modelconfig.variant.right"),
-                () -> PolandModels.RIGHT_SIGNAL
+                () -> PolandModels.RIGHT_SIGNAL_MAST
         ));
 
         variants.addCheckboxOption(new VariantData.VariantOption(
