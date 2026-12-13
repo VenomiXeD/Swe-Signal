@@ -16,7 +16,7 @@ public class BlockEntitySpeedSign extends BlockEntitySingleTextModel {
      */
     @Override
     public Vector3f corner0() {
-        return new Vector3f(4f / 16f, 9f / 16f, -0.55f / 16f);
+        return new Vector3f(4f / 16f, 0.6875f, -0.55f / 16f);
     }
 
     /**
@@ -24,7 +24,7 @@ public class BlockEntitySpeedSign extends BlockEntitySingleTextModel {
      */
     @Override
     public Vector3f corner1() {
-        return new Vector3f(-4f / 16f, 2.9f / 16f, -0.55f / 16f);
+        return new Vector3f(-4f / 16f, 0.30625f, -0.55f / 16f);
     }
 
 
