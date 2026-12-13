@@ -1,7 +1,6 @@
 package venomized.mods.extendedsignals.core;
 
 import com.simibubi.create.content.trains.schedule.Schedule;
-import com.tterrag.registrate.Registrate;
 import com.tterrag.registrate.util.entry.RegistryEntry;
 import com.tterrag.registrate.util.nullness.NonNullSupplier;
 import net.createmod.catnip.data.Pair;

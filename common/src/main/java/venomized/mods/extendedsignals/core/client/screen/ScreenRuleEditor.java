@@ -6,10 +6,8 @@ import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
-import net.neoforged.neoforge.client.gui.widget.ScrollPanel;
 import venomized.mods.extendedsignals.core.blockentity.IConfigurableRuleBlockEntity;
 import venomized.mods.extendedsignals.core.client.screen.widget.RuleListPanel;
-import venomized.mods.extendedsignals.core.client.ui.rule.IRuleInterfaceBuilder;
 
 @OnlyIn(Dist.CLIENT)
 public class ScreenRuleEditor extends Screen {

@@ -6,9 +6,9 @@ import com.simibubi.create.infrastructure.config.AllConfigs;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.Mth;
 import venomized.mods.extendedsignals.core.ExtendedSignals;
+import venomized.mods.extendedsignals.core.api.ITrain;
 import venomized.mods.extendedsignals.core.mixin.AccessorSignalEdgeGroup;
 import venomized.mods.extendedsignals.core.mixin_interfaces.ISignalEdgeGroup;
-import venomized.mods.extendedsignals.core.api.ITrain;
 
 public class TrainHelp {
     public static double trainSpeedPercentFromKph(final double speedInKph, Train train, boolean manual) {

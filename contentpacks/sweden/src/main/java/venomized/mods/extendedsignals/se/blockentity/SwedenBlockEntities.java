@@ -5,6 +5,7 @@ import com.tterrag.registrate.Registrate;
 import com.tterrag.registrate.util.entry.BlockEntityEntry;
 import venomized.mods.extendedsignals.core.client.blockentityrenderer.RendererCrossingGate;
 import venomized.mods.extendedsignals.core.client.blockentityrenderer.RendererSignal;
+import venomized.mods.extendedsignals.core.registry.ExtendedSignalsRegistrate;
 import venomized.mods.extendedsignals.core.util.RegistrateHelper;
 import venomized.mods.extendedsignals.se.ExtendedSignalsSweden;
 import venomized.mods.extendedsignals.se.block.SwedenBlocks;
@@ -96,7 +97,7 @@ public final class SwedenBlockEntities {
     //         .renderer(() -> RendererGeneric::new)
     //         .register();
 
-    private static Registrate registrate() {
+    private static ExtendedSignalsRegistrate registrate() {
         return ExtendedSignalsSweden.REGISTRATE.get();
     }
 

@@ -1,24 +1,18 @@
 package venomized.mods.extendedsignals.core.client.screen.widget;
 
 import com.mojang.blaze3d.vertex.Tesselator;
-import com.simibubi.create.foundation.item.ItemSlots;
 import it.unimi.dsi.fastutil.objects.ReferenceArrayList;
 import lombok.Getter;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.EditBox;
-import net.minecraft.client.gui.components.MultiLineTextWidget;
 import net.minecraft.client.gui.components.Renderable;
-import net.minecraft.client.gui.components.events.GuiEventListener;
 import net.minecraft.client.gui.narration.NarrationElementOutput;
-import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.InventoryScreen;
 import net.minecraft.network.chat.Component;
 import net.neoforged.neoforge.client.gui.widget.ScrollPanel;
-import venomized.mods.extendedsignals.core.ExtendedSignals;
 import venomized.mods.extendedsignals.core.model.rule.AndRule;
 import venomized.mods.extendedsignals.core.model.rule.IRule;
-import venomized.mods.extendedsignals.core.model.rule.Rule;
 import venomized.mods.extendedsignals.core.model.rule.Rules;
 
 import java.util.List;

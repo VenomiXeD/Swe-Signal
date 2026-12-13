@@ -1,7 +1,6 @@
 package venomized.mods.extendedsignals.core.block;
 
 import com.simibubi.create.content.trains.track.TrackTargetingBlockItem;
-import com.tterrag.registrate.Registrate;
 import com.tterrag.registrate.util.entry.BlockEntry;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockBehaviour;
