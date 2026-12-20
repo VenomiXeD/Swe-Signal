@@ -105,7 +105,7 @@ public class AdvancedSignalScout {
 
         if (manualTrainDriving) {
             // When manually driving, we need to get our own leadingPoint object
-            speedMod = -Mth.sign(train.speed);
+            speedMod = Mth.sign(train.speed);
 
             TravellingPoint leadingPoint = train.speed > 0
                     ? train.carriages.getFirst().getLeadingPoint()
@@ -145,20 +145,13 @@ public class AdvancedSignalScout {
             );
 
             if (train.name.getString().equals("DBG"))
-                ExtendedSignals.LOGGER.info("look dist: {} {} {}(clamp, dest, sign), speedmod: {}", lookAheadDistance, navigationSnapshot.distanceToDestination(), navigationSnapshot.distanceToSignal(), speedMod);
+                ExtendedSignals.LOGGER.debug("look dist: {} {} {}(clamp, dest, sign), speedmod: {}", lookAheadDistance, navigationSnapshot.distanceToDestination(), navigationSnapshot.distanceToSignal(), speedMod);
         }
 
         collectedEdgePoints.clear();
 
         // Deque<SwitchSelection> scoutSwitchQueue = new ArrayDeque<>(switchSelections);
         List<Pair<Boolean, List<Map.Entry<TrackNode, TrackEdge>>>> switches = new ReferenceArrayList<>();
-        final MutableDouble previousSignalDistance = new MutableDouble(-1);
-
-        // if (lookAheadDistance < 5 && train.speed != 0)
-        // {
-        //     ExtendedSignals.LOGGER.info("Train {} has a very short lookAhead distance", train.name.getString());
-        // }
-
         if (((AccessorNavigation) navigation).signalScout().edge == null) {
             ExtendedSignals.LOGGER.warn("Signal Scout Edge was null...? Should probably not happen; prevented crashing from NPE");
             return;
