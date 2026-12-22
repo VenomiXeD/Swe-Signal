@@ -26,7 +26,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import venomized.mods.extendedsignals.core.ExtendedSignals;
 import venomized.mods.extendedsignals.core.block.BlockModelled;
-import venomized.mods.extendedsignals.core.blockentity.BlockEntityModelled;
+import venomized.mods.extendedsignals.core.block.entity.BlockEntityModelled;
 import venomized.mods.extendedsignals.core.client.blockentityrenderer.RendererGeneric;
 import venomized.mods.extendedsignals.core.data.ExtendedSignalsLang;
 

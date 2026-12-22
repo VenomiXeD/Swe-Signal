@@ -5,7 +5,7 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import org.jetbrains.annotations.Nullable;
 import venomized.mods.extendedsignals.core.block.BlockSignal;
-import venomized.mods.extendedsignals.hu.blockentity.HungaryBlockEntities;
+import venomized.mods.extendedsignals.hu.block.entity.HungaryBlockEntities;
 
 public class BlockShuntSignal extends BlockSignal {
     /**

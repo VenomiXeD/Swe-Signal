@@ -4,5 +4,5 @@ import venomized.mods.extendedsignals.core.create.tracks.points.ISignalStateModi
 
 import java.lang.ref.WeakReference;
 
-public record EncounteredPoint(boolean front, WeakReference<ISignalStateModifier> modifier) {
+public record EncounteredPoint(boolean front, ISignalStateModifier modifier) {
 }

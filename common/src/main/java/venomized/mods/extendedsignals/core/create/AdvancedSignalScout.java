@@ -11,6 +11,7 @@ import com.simibubi.create.content.trains.signal.SignalEdgeGroup;
 import com.simibubi.create.content.trains.signal.TrackEdgePoint;
 import it.unimi.dsi.fastutil.objects.Object2ReferenceArrayMap;
 import it.unimi.dsi.fastutil.objects.Object2ReferenceLinkedOpenHashMap;
+import it.unimi.dsi.fastutil.objects.Object2ReferenceOpenHashMap;
 import it.unimi.dsi.fastutil.objects.ReferenceArrayList;
 import lombok.Getter;
 import lombok.Setter;
@@ -47,12 +48,18 @@ public class AdvancedSignalScout {
     private final Train train;
     private final Navigation navigation;
 
+    // TODO: Swap out to use the full journey length for signal scouting in order to properly evaluate the entire context
+    private final ReferenceArrayList<CollectedEdgePoint> allPointsInPath = new ReferenceArrayList<>();
+
+    /**
+     * The persistent collected edge points for this current tick; This collection is not mutated during each tick and can be safely read from
+     */
     @Getter
     private final ReferenceArrayList<CollectedEdgePoint> persistentCollectedEdgePoints = new ReferenceArrayList<>();
     @Getter
     private final ReferenceArrayList<CollectedEdgePoint> collectedEdgePoints = new ReferenceArrayList<>();
     @Getter
-    private final Map<ResourceLocation, EncounteredPoint> activeModifiers = new Object2ReferenceLinkedOpenHashMap<>();
+    private final Map<ResourceLocation, EncounteredPoint> activeModifiers = new Object2ReferenceOpenHashMap<>();
 
     private final TravellingPoint signalScoutTriggerCollector = new TravellingPoint();
     @Getter
@@ -137,7 +144,7 @@ public class AdvancedSignalScout {
             signalScoutTriggerCollector.edge = nav.extendedSignals$startScoutEdge();
 
             // Shift it a bit back - otherwise it can't see the track edge point it's currently standing on
-            signalScoutTriggerCollector.position = nav.extendedSignals$startScoutPosition();// - (speedMod * 0.1f);
+            signalScoutTriggerCollector.position = nav.extendedSignals$startScoutPosition() - speedMod;
 
             lookAheadDistance = Math.min(
                     ExtendedSignalsConfig.SERVER.defaultScanDistance.get(),
@@ -192,11 +199,11 @@ public class AdvancedSignalScout {
         persistentCollectedEdgePoints.clear();
         persistentCollectedEdgePoints.addAll(collectedEdgePoints);
 
-        final Map<ResourceLocation, WeakReference<ISignalStateModifier>> predictedModifiers = new Object2ReferenceArrayMap<>();
+        final Map<ResourceLocation, ISignalStateModifier> predictedModifiers = new Object2ReferenceArrayMap<>();
         for (Map.Entry<ResourceLocation, EncounteredPoint> entry : activeModifiers.entrySet()) {
             ResourceLocation key = entry.getKey();
             EncounteredPoint value = entry.getValue();
-            ISignalStateModifier modifierPoint = value.modifier().get();
+            ISignalStateModifier modifierPoint = value.modifier();
             if (modifierPoint == null)
                 continue;
 
@@ -225,11 +232,12 @@ public class AdvancedSignalScout {
 
                 switch (modifierAction) {
                     case APPLY -> predictedModifiers
-                            .put(modifierPoint.getType().getId(), new WeakReference<>(modifierPoint));
+                            .put(modifierPoint.getType().getId(), modifierPoint);
                     case DISCARD -> predictedModifiers
                             .remove(modifierPoint.getType().getId());
                 }
             }
+
             collected.signalModifierSnapshot().addAll(predictedModifiers.values());
         }
 
@@ -292,7 +300,7 @@ public class AdvancedSignalScout {
                         .setReservedBy(train.id)
                         .setMaxProceedSpeed(Double.MAX_VALUE); // Reset the speed value to max, modifiers will end up clamping it
 
-                for (ISignalStateModifier modifier : current.signalModifierSnapshot().stream().map(WeakReference::get).filter(Objects::nonNull).toList()) {
+                for (ISignalStateModifier modifier : current.signalModifierSnapshot().stream().filter(Objects::nonNull).toList()) {
                     modifier.applyModifier(currentSignalState);
                 }
             }

@@ -1,9 +1,12 @@
 package venomized.mods.extendedsignals.core.model.rule;
 
+import com.mojang.serialization.Codec;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
 import it.unimi.dsi.fastutil.objects.Object2ReferenceArrayMap;
 import it.unimi.dsi.fastutil.objects.ReferenceArrayList;
 import net.createmod.catnip.nbt.NBTHelper;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.Tag;
 import net.minecraft.resources.ResourceLocation;
 
 import java.util.List;
@@ -41,6 +44,10 @@ public class Rules {
     public static RuleType<PathLabelRule> RULE_PATH_LABEL = registerRule("path", PathLabelRule::new);
     public static RuleType<CartCountRule> RULE_CART_COUNT = registerRule("cart_count", CartCountRule::new);
 
+    public static final Codec<IRule> CODEC = RecordCodecBuilder.create(instance ->
+            instance.group(
+                    CompoundTag.CODEC.fieldOf("rule").forGetter(IRule::serialize)
+            ).apply(instance, IRule::deserialize));
 
     public static CompoundTag serialize(IRule instance) {
         CompoundTag serialized = new CompoundTag();

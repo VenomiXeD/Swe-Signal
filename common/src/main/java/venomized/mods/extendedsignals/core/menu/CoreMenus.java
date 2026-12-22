@@ -6,6 +6,7 @@ import net.neoforged.bus.api.IEventBus;
 import venomized.mods.extendedsignals.core.ExtendedSignals;
 import venomized.mods.extendedsignals.core.client.screen.ScreenModelConfig;
 import venomized.mods.extendedsignals.core.client.screen.ScreenModifierPoint;
+import venomized.mods.extendedsignals.core.client.screen.ScreenRuleEditor;
 
 public final class CoreMenus {
     public static final MenuEntry<MenuModelConfig> MODEL_CONFIG = registrate()
@@ -17,10 +18,14 @@ public final class CoreMenus {
             .menu("point_config", MenuModifierPoint::new, () -> ScreenModifierPoint::new)
             .register();
 
+    public static final MenuEntry<MenuRuleEditor> RULE_EDITOR = registrate()
+            .menu("rule_editor", MenuRuleEditor::new, () -> ScreenRuleEditor::new)
+            .register();
+
     public static Registrate registrate() {
         return ExtendedSignals.REGISTRATE.get();
     }
 
-    public static void register(IEventBus bus) {
+    public static void init() {
     }
 }

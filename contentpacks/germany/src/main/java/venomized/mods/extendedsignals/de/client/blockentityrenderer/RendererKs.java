@@ -2,8 +2,9 @@ package venomized.mods.extendedsignals.de.client.blockentityrenderer;
 
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import org.joml.Vector3f;
+import venomized.mods.extendedsignals.de.block.entity.ks.BlockEntityKs;
 
-public class RendererKs<T extends venomized.mods.extendedsignals.de.blockentity.ks.BlockEntityKs<?>> extends RendererZs3Zs3vCapableSignal<T> {
+public class RendererKs<T extends BlockEntityKs<?>> extends RendererZs3Zs3vCapableSignal<T> {
     public RendererKs(BlockEntityRendererProvider.Context context) {
         super(context);
     }

@@ -12,7 +12,7 @@ import net.neoforged.fml.common.Mod;
 import net.neoforged.neoforge.data.event.GatherDataEvent;
 import venomized.mods.extendedsignals.core.data.SoundEventDataGenerator;
 import venomized.mods.extendedsignals.de.block.GermanyBlocks;
-import venomized.mods.extendedsignals.de.blockentity.GermanyBlockEntities;
+import venomized.mods.extendedsignals.de.block.entity.GermanyBlockEntities;
 
 @Mod(ExtendedSignalsGermany.MOD_ID)
 public class ExtendedSignalsGermany {

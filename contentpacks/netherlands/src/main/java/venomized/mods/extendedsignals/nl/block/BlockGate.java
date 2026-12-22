@@ -8,8 +8,8 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import org.jetbrains.annotations.Nullable;
 import venomized.mods.extendedsignals.core.block.railway.BlockCrossingObject;
-import venomized.mods.extendedsignals.nl.blockentity.BlockEntityGate;
-import venomized.mods.extendedsignals.nl.blockentity.NetherlandBlockEntities;
+import venomized.mods.extendedsignals.nl.block.entity.BlockEntityGate;
+import venomized.mods.extendedsignals.nl.block.entity.NetherlandBlockEntities;
 
 public class BlockGate extends BlockCrossingObject<BlockEntityGate> {
     public BlockGate(Properties properties) {

@@ -2,7 +2,7 @@ package venomized.mods.extendedsignals.de.client.blockentityrenderer;
 
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import venomized.mods.extendedsignals.core.client.blockentityrenderer.RendererGeneric;
-import venomized.mods.extendedsignals.de.blockentity.BlockEntityCrossingLight;
+import venomized.mods.extendedsignals.de.block.entity.BlockEntityCrossingLight;
 
 public class RendererCrossingLight extends RendererGeneric<BlockEntityCrossingLight> {
     private long startTick = -1;

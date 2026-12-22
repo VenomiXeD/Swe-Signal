@@ -5,7 +5,7 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import org.jetbrains.annotations.Nullable;
 import venomized.mods.extendedsignals.se.block.BlockSwedenSignal;
-import venomized.mods.extendedsignals.se.blockentity.SwedenBlockEntities;
+import venomized.mods.extendedsignals.se.block.entity.SwedenBlockEntities;
 
 public class Block3SignalModern extends BlockSwedenSignal {
     public Block3SignalModern(Properties p) {

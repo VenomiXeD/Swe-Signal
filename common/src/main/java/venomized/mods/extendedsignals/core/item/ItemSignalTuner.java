@@ -15,7 +15,7 @@ import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import org.jetbrains.annotations.NotNull;
-import venomized.mods.extendedsignals.core.blockentity.ISignalTunerToolable;
+import venomized.mods.extendedsignals.core.block.entity.ISignalTunerToolable;
 
 public class ItemSignalTuner extends Item implements IScrollableItem {
     private static final String TAG_MODE_NAME = "mode";

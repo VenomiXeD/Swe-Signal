@@ -3,37 +3,29 @@ package venomized.mods.extendedsignals.core.client.screen;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.network.chat.Component;
+import net.minecraft.world.entity.player.Inventory;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
-import venomized.mods.extendedsignals.core.blockentity.IConfigurableRuleBlockEntity;
+import venomized.mods.extendedsignals.core.block.entity.IConfigurableRuleBlockEntity;
 import venomized.mods.extendedsignals.core.client.screen.widget.RuleListPanel;
+import venomized.mods.extendedsignals.core.menu.MenuRuleEditor;
 
 @OnlyIn(Dist.CLIENT)
-public class ScreenRuleEditor extends Screen {
-    private final Minecraft mc = Minecraft.getInstance();
-
-    RuleListPanel ruleListPanel;
-
-    IConfigurableRuleBlockEntity ruleBlockEntity;
-
-    public ScreenRuleEditor(IConfigurableRuleBlockEntity ruleBlockEntity) {
-        super(Component.literal("test"));
-
-        this.ruleBlockEntity = ruleBlockEntity;
+public class ScreenRuleEditor extends AbstractContainerScreen<MenuRuleEditor> {
+    /**
+     * @param menu
+     * @param playerInventory
+     * @param title
+     */
+    public ScreenRuleEditor(MenuRuleEditor menu, Inventory playerInventory, Component title) {
+        super(menu, playerInventory, title);
     }
+
 
     @Override
     protected void init() {
-        super.init();
-
-        int w = 600 / mc.options.guiScale().get();
-        int h = 600 / mc.options.guiScale().get();
-        int left = (width - w) / 2;
-        int top = (height - h) / 2;
-
-        addRenderableWidget(ruleListPanel = new RuleListPanel(ruleBlockEntity.getRoot(), mc, w, h, top, left));
-        ruleListPanel.getElements().forEach(this::addRenderableOnly);
     }
 
     /**
@@ -45,6 +37,17 @@ public class ScreenRuleEditor extends Screen {
     @Override
     public void render(GuiGraphics guiGraphics, int mouseX, int mouseY, float partialTick) {
         super.render(guiGraphics, mouseX, mouseY, partialTick);
+
+    }
+
+    /**
+     * @param guiGraphics
+     * @param partialTick
+     * @param mouseX
+     * @param mouseY
+     */
+    @Override
+    protected void renderBg(GuiGraphics guiGraphics, float partialTick, int mouseX, int mouseY) {
 
     }
 }

@@ -1,12 +1,11 @@
 package venomized.mods.extendedsignals.pl.block.signals;
 
-import net.neoforged.neoforge.registries.DeferredRegister;
 import venomized.mods.extendedsignals.core.block.BlockSignal;
-import venomized.mods.extendedsignals.core.blockentity.BlockEntitySignal;
+import venomized.mods.extendedsignals.core.block.entity.BlockEntitySignal;
 import venomized.mods.extendedsignals.core.registry.BlockBlockEntityCoEntry;
 import venomized.mods.extendedsignals.core.signalling.IMainSignalAspect;
 import venomized.mods.extendedsignals.pl.ExtendedSignalsPoland;
-import venomized.mods.extendedsignals.pl.blockentity.signals.BlockEntitySemiAuto5Signal;
+import venomized.mods.extendedsignals.pl.block.entity.signals.BlockEntitySemiAuto5Signal;
 import venomized.mods.extendedsignals.pl.client.blockentityrenderer.RendererPoland5Signal;
 
 public class PolandBlocks {

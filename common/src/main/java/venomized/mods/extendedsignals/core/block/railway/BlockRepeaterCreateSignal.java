@@ -2,8 +2,8 @@ package venomized.mods.extendedsignals.core.block.railway;
 
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
-import venomized.mods.extendedsignals.core.blockentity.CoreBlockEntities;
-import venomized.mods.extendedsignals.core.blockentity.railway.BlockEntityRepeaterCreateSignal;
+import venomized.mods.extendedsignals.core.block.entity.CoreBlockEntities;
+import venomized.mods.extendedsignals.core.block.entity.railway.BlockEntityRepeaterCreateSignal;
 
 public class BlockRepeaterCreateSignal extends EdgePointBlock<BlockEntityRepeaterCreateSignal> {
     /**

@@ -1,7 +1,7 @@
 package venomized.mods.extendedsignals.se.signaling.tgoj;
 
 import lombok.RequiredArgsConstructor;
-import venomized.mods.extendedsignals.core.blockentity.LightContainer;
+import venomized.mods.extendedsignals.core.block.entity.LightContainer;
 import venomized.mods.extendedsignals.core.signalling.Aspect;
 import venomized.mods.extendedsignals.core.signalling.IMainSignalAspect;
 import venomized.mods.extendedsignals.core.signalling.SignalStateNode;

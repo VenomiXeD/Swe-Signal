@@ -12,6 +12,6 @@ public record CollectedEdgePoint(
         Direction.AxisDirection signalDirection,
         boolean obstacle,
         double distance,
-        List<WeakReference<ISignalStateModifier>> signalModifierSnapshot
+        List<ISignalStateModifier> signalModifierSnapshot
 ) {
 }

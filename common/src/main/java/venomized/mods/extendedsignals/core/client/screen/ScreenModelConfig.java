@@ -9,7 +9,7 @@ import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.client.gui.widget.ExtendedSlider;
 import net.neoforged.neoforge.network.PacketDistributor;
-import venomized.mods.extendedsignals.core.blockentity.VariantData;
+import venomized.mods.extendedsignals.core.block.entity.VariantData;
 import venomized.mods.extendedsignals.core.client.screen.widget.NumericEditBox;
 import venomized.mods.extendedsignals.core.menu.MenuModelConfig;
 import venomized.mods.extendedsignals.core.network.packets.ServerBoundModelConfigurePacket;

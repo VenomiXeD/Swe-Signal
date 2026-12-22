@@ -2,7 +2,7 @@ package venomized.mods.extendedsignals.se.client.blockentityrenderer.se.crossing
 
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import venomized.mods.extendedsignals.core.client.blockentityrenderer.RendererGeneric;
-import venomized.mods.extendedsignals.se.blockentity.crossing.BlockEntityThreeLightCrossingLights;
+import venomized.mods.extendedsignals.se.block.entity.crossing.BlockEntityThreeLightCrossingLights;
 
 public class RendererCrossingLights<T extends BlockEntityThreeLightCrossingLights> extends RendererGeneric<T> {
     public RendererCrossingLights(BlockEntityRendererProvider.Context context) {

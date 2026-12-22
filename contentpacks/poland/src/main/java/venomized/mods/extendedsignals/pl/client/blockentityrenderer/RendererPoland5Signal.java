@@ -1,8 +1,8 @@
 package venomized.mods.extendedsignals.pl.client.blockentityrenderer;
 
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
-import venomized.mods.extendedsignals.core.blockentity.BlockEntitySignal;
-import venomized.mods.extendedsignals.core.blockentity.LightContainer;
+import venomized.mods.extendedsignals.core.block.entity.BlockEntitySignal;
+import venomized.mods.extendedsignals.core.block.entity.LightContainer;
 import venomized.mods.extendedsignals.core.client.blockentityrenderer.RendererSignal;
 import venomized.mods.extendedsignals.core.signalling.IMainSignalAspect;
 import venomized.mods.extendedsignals.core.signalling.ISignalAspect;

@@ -7,7 +7,7 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import org.jetbrains.annotations.Nullable;
 import venomized.mods.extendedsignals.se.block.BlockSwedenSignal;
-import venomized.mods.extendedsignals.se.blockentity.SwedenBlockEntities;
+import venomized.mods.extendedsignals.se.block.entity.SwedenBlockEntities;
 
 public class BlockModernEndpointSignal extends BlockSwedenSignal implements EntityBlock {
     public BlockModernEndpointSignal(BlockBehaviour.Properties properties) {

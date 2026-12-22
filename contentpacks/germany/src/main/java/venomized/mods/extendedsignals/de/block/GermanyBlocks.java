@@ -4,13 +4,21 @@ import com.tterrag.registrate.Registrate;
 import com.tterrag.registrate.util.entry.BlockEntry;
 import net.minecraft.world.level.block.Block;
 import venomized.mods.extendedsignals.core.block.BlockModelled;
-import venomized.mods.extendedsignals.core.blockentity.BlockEntityModelled;
+import venomized.mods.extendedsignals.core.block.entity.BlockEntityModelled;
 import venomized.mods.extendedsignals.core.util.RegistrateHelper;
 import venomized.mods.extendedsignals.de.ExtendedSignalsGermany;
-import venomized.mods.extendedsignals.de.block.hvk.*;
-import venomized.mods.extendedsignals.de.blockentity.BlockEntityCrossbuck;
-import venomized.mods.extendedsignals.de.blockentity.GermanyBlockEntities;
-import venomized.mods.extendedsignals.de.blockentity.signs.*;
+import venomized.mods.extendedsignals.de.block.entity.signs.*;
+import venomized.mods.extendedsignals.de.block.entity.BlockEntityCrossbuck;
+import venomized.mods.extendedsignals.de.block.entity.GermanyBlockEntities;
+import venomized.mods.extendedsignals.de.block.signals.hv.BlockHVCombinedSignal;
+import venomized.mods.extendedsignals.de.block.signals.hv.BlockHVDistantSignal;
+import venomized.mods.extendedsignals.de.block.signals.hv.BlockHVMainBlockSignal;
+import venomized.mods.extendedsignals.de.block.signals.hv.BlockHVMainSignal;
+import venomized.mods.extendedsignals.de.block.signals.hvk.*;
+import venomized.mods.extendedsignals.de.block.signals.ks.BlockKsCombinedSignal;
+import venomized.mods.extendedsignals.de.block.signals.ks.BlockKsDistantRepeaterSignal;
+import venomized.mods.extendedsignals.de.block.signals.ks.BlockKsDistantSignal;
+import venomized.mods.extendedsignals.de.block.signals.ks.BlockKsMainSignal;
 
 public final class GermanyBlocks {
     // HV System

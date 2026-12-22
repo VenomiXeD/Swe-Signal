@@ -7,7 +7,7 @@ import lombok.Getter;
 import lombok.Setter;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
-import venomized.mods.extendedsignals.core.blockentity.dynamic.PointModifierProperties;
+import venomized.mods.extendedsignals.core.block.entity.dynamic.PointModifierProperties;
 import venomized.mods.extendedsignals.core.create.tracks.CollectedEdgePoint;
 
 import java.util.List;

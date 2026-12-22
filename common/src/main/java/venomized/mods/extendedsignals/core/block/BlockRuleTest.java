@@ -1,15 +1,5 @@
 package venomized.mods.extendedsignals.core.block;
 
-import net.minecraft.client.Minecraft;
-import net.minecraft.core.BlockPos;
-import net.minecraft.world.InteractionResult;
-import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.phys.BlockHitResult;
-import venomized.mods.extendedsignals.core.blockentity.IConfigurableRuleBlockEntity;
-import venomized.mods.extendedsignals.core.client.screen.ScreenRuleEditor;
-
 public class BlockRuleTest extends BlockWithEntityWrapper {
     public BlockRuleTest(Properties properties) {
         super(properties);

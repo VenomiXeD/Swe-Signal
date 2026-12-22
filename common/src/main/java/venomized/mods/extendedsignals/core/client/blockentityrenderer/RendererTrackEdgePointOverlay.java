@@ -15,7 +15,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
-import venomized.mods.extendedsignals.core.blockentity.IEdgePointBlockEntity;
+import venomized.mods.extendedsignals.core.block.entity.IEdgePointBlockEntity;
 
 import java.util.function.Supplier;
 

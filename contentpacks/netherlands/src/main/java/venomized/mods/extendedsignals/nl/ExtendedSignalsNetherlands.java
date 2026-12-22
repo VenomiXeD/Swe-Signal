@@ -11,7 +11,7 @@ import net.neoforged.fml.common.Mod;
 import net.neoforged.neoforge.data.event.GatherDataEvent;
 import venomized.mods.extendedsignals.core.data.SoundEventDataGenerator;
 import venomized.mods.extendedsignals.nl.block.NetherlandBlocks;
-import venomized.mods.extendedsignals.nl.blockentity.NetherlandBlockEntities;
+import venomized.mods.extendedsignals.nl.block.entity.NetherlandBlockEntities;
 
 @Mod(ExtendedSignalsNetherlands.MOD_ID)
 public class ExtendedSignalsNetherlands {

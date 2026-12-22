@@ -13,7 +13,7 @@ import net.neoforged.neoforge.data.event.GatherDataEvent;
 import venomized.mods.extendedsignals.core.data.SoundEventDataGenerator;
 import venomized.mods.extendedsignals.core.registry.ExtendedSignalsRegistrate;
 import venomized.mods.extendedsignals.se.block.SwedenBlocks;
-import venomized.mods.extendedsignals.se.blockentity.SwedenBlockEntities;
+import venomized.mods.extendedsignals.se.block.entity.SwedenBlockEntities;
 import venomized.mods.extendedsignals.se.data.SwedenRecipes;
 import venomized.mods.extendedsignals.se.item.SwedenItems;
 

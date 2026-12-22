@@ -5,7 +5,7 @@ import com.tterrag.registrate.util.entry.BlockEntry;
 import venomized.mods.extendedsignals.core.block.BlockModelled;
 import venomized.mods.extendedsignals.core.util.RegistrateHelper;
 import venomized.mods.extendedsignals.nl.ExtendedSignalsNetherlands;
-import venomized.mods.extendedsignals.nl.blockentity.BlockEntityCrossingSign;
+import venomized.mods.extendedsignals.nl.block.entity.BlockEntityCrossingSign;
 
 public final class NetherlandBlocks {
     public static BlockEntry<BlockGate> CROSSING_GATE = RegistrateHelper

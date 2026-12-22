@@ -4,11 +4,11 @@ import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.util.Mth;
 import org.apache.commons.lang3.math.NumberUtils;
 import org.joml.Vector3f;
-import venomized.mods.extendedsignals.core.blockentity.LightContainer;
+import venomized.mods.extendedsignals.core.block.entity.LightContainer;
 import venomized.mods.extendedsignals.core.client.blockentityrenderer.RendererSignal;
 import venomized.mods.extendedsignals.core.signalling.ISignalAspect;
 import venomized.mods.extendedsignals.core.util.SpriteUV;
-import venomized.mods.extendedsignals.de.blockentity.BlockEntityGermanySignal;
+import venomized.mods.extendedsignals.de.block.entity.BlockEntityGermanySignal;
 
 public abstract class RendererZs3Zs3vCapableSignal<T extends BlockEntityGermanySignal<?>> extends RendererSignal<T> {
     public RendererZs3Zs3vCapableSignal(BlockEntityRendererProvider.Context context) {

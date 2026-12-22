@@ -8,7 +8,7 @@ import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.item.ItemStack;
 import org.jetbrains.annotations.Nullable;
-import venomized.mods.extendedsignals.core.blockentity.railway.BlockEntityPointModifier;
+import venomized.mods.extendedsignals.core.block.entity.railway.BlockEntityPointModifier;
 
 public class MenuModifierPoint extends AbstractContainerMenu {
     @Getter

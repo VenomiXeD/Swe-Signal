@@ -117,7 +117,7 @@ public abstract class MixinTrain implements ITrainDoorData, ITrain {
 
             if (signalState != null && trackEdgePoint instanceof ISignal) {
                 extendedSignals$encounteredPoints().values().forEach(e -> {
-                    ISignalStateModifier mod = e.modifier().get();
+                    ISignalStateModifier mod = e.modifier();
                     if (mod == null)
                         return;
 
@@ -144,7 +144,7 @@ public abstract class MixinTrain implements ITrainDoorData, ITrain {
                         if (modifierPoint.isDiscardMode()) {
                             extendedSignals$encounteredPoints().remove(modifierPoint.getType().getId());
                         } else {
-                            extendedSignals$encounteredPoints().put(modifierPoint.getType().getId(), new EncounteredPoint(front, new WeakReference<>(modifierPoint)));
+                            extendedSignals$encounteredPoints().put(modifierPoint.getType().getId(), new EncounteredPoint(front, modifierPoint));
                         }
                     }
                 }

@@ -8,7 +8,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.item.ItemStack;
-import venomized.mods.extendedsignals.core.blockentity.IConfigurableModelBlockEntity;
+import venomized.mods.extendedsignals.core.block.entity.IConfigurableModelBlockEntity;
 
 public class MenuModelConfig extends AbstractContainerMenu {
     private final Inventory inv;

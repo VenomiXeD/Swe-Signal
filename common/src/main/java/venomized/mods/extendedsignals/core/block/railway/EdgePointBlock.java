@@ -11,7 +11,7 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 import venomized.mods.extendedsignals.core.block.ExtendedSignalsBlock;
-import venomized.mods.extendedsignals.core.blockentity.railway.BlockEntityPointModifier;
+import venomized.mods.extendedsignals.core.block.entity.railway.BlockEntityPointModifier;
 import venomized.mods.extendedsignals.core.menu.CoreMenus;
 import venomized.mods.extendedsignals.core.menu.MenuModifierPoint;
 

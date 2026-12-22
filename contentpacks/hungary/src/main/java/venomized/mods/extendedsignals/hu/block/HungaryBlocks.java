@@ -8,7 +8,7 @@ import venomized.mods.extendedsignals.hu.ExtendedSignalsHungary;
 import venomized.mods.extendedsignals.hu.block.signals.BlockABS3LightSignal;
 import venomized.mods.extendedsignals.hu.block.signals.BlockInterlocked2LightSignal;
 import venomized.mods.extendedsignals.hu.block.signals.BlockShuntSignal;
-import venomized.mods.extendedsignals.hu.blockentity.signs.BlockEntityDistantSignalIndicator;
+import venomized.mods.extendedsignals.hu.block.entity.signs.BlockEntityDistantSignalIndicator;
 
 public final class HungaryBlocks {
     public static Registrate registrate() {

@@ -6,7 +6,7 @@ import lombok.Setter;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
-import venomized.mods.extendedsignals.core.blockentity.dynamic.PointModifierProperties;
+import venomized.mods.extendedsignals.core.block.entity.dynamic.PointModifierProperties;
 
 public class PathIdentifierEdgePoint extends DirectionalEdgePoint<PathIdentifierEdgePoint> implements IExtendedEdgePoint, IConfigurableEdgePoint {
     /**

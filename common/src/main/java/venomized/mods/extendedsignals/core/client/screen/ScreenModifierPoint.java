@@ -12,9 +12,9 @@ import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
 import net.neoforged.neoforge.network.PacketDistributor;
-import venomized.mods.extendedsignals.core.blockentity.dynamic.BoolProperty;
-import venomized.mods.extendedsignals.core.blockentity.dynamic.Property;
-import venomized.mods.extendedsignals.core.blockentity.dynamic.TextProperty;
+import venomized.mods.extendedsignals.core.block.entity.dynamic.BoolProperty;
+import venomized.mods.extendedsignals.core.block.entity.dynamic.Property;
+import venomized.mods.extendedsignals.core.block.entity.dynamic.TextProperty;
 import venomized.mods.extendedsignals.core.menu.MenuModifierPoint;
 import venomized.mods.extendedsignals.core.network.packets.ServerBoundConfigurePointPacket;
 

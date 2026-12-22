@@ -9,7 +9,7 @@ import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
 import venomized.mods.extendedsignals.core.ExtendedSignals;
-import venomized.mods.extendedsignals.core.blockentity.railway.BlockEntityPointModifier;
+import venomized.mods.extendedsignals.core.block.entity.railway.BlockEntityPointModifier;
 
 import java.util.Locale;
 
