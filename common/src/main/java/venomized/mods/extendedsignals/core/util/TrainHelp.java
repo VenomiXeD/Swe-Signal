@@ -36,18 +36,20 @@ public class TrainHelp {
         double old = train.throttle;
         if (!ITrain.cast(train).isManual())
             train.throttle = TrainHelp.trainSpeedPercentFromKph(speedInKph, train, train.manualTick);
+
         if (train.throttle <= 0) {
             ExtendedSignals.LOGGER.warn("Point set speed to 0 for {}; Something is not acting properly... Throttle remains unchanged", train.name.getString());
             train.throttle = old;
-        } else {
-            train.carriages.forEach(c -> {
-                c.forEachPresentEntity(e -> {
-                    e.getControllingPlayer().map(e.level()::getPlayerByUUID).ifPresent(player -> {
-                        player.sendSystemMessage(Component.literal("speed: %.2f km/h".formatted(speedInKph)));
-                    });
-                });
-            });
         }
+        // else {
+        //     train.carriages.forEach(c -> {
+//         //             c.forEachPresentEntity(e -> {
+        //             e.getControllingPlayer().map(e.level()::getPlayerByUUID).ifPresent(player -> {
+        //                 player.sendSystemMessage(Component.literal("speed: %.2f km/h".formatted(speedInKph)));
+        //             });
+        //         });
+        //     });
+        // }
     }
 
     public static double absoluteTopSpeedForTrainsMs() {

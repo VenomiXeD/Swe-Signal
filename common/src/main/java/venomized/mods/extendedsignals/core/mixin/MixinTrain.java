@@ -90,7 +90,7 @@ public abstract class MixinTrain implements ITrainDoorData, ITrain {
     }
 
     @Inject(method = "<init>(Ljava/util/UUID;Ljava/util/UUID;Lcom/simibubi/create/content/trains/graph/TrackGraph;Ljava/util/List;Ljava/util/List;ZLnet/minecraft/network/chat/Component;Lcom/simibubi/create/content/trains/entity/TrainIconType;I)V", at = @At("RETURN"))
-    public void extendedSignals$Ctor(UUID id, UUID owner, TrackGraph graph, List carriages, List carriageSpacing, boolean doubleEnded, Component name, TrainIconType icon, int mapColorIndex, CallbackInfo ci) {
+    public void extendedSignals$Ctor(UUID id, UUID owner, TrackGraph graph, List<Carriage> carriages, List<Integer> carriageSpacing, boolean doubleEnded, Component name, TrainIconType icon, int mapColorIndex, CallbackInfo ci) {
         extendedSignals$speedTracker = new TrackedValue<>(0d, this::extendedSignals$onSpeedChanged);
 
         extendedSignals$backDelayedOnCrossedTriggering = new ReferenceArrayList<>();

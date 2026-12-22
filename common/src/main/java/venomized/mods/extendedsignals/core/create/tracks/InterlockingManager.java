@@ -5,18 +5,17 @@ import com.simibubi.create.content.trains.entity.Train;
 import com.simibubi.create.content.trains.signal.SignalBoundary;
 import com.simibubi.create.content.trains.signal.SignalEdgeGroup;
 import it.unimi.dsi.fastutil.objects.Object2ObjectLinkedOpenHashMap;
+import lombok.extern.slf4j.Slf4j;
 import net.createmod.catnip.data.Pair;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 import venomized.mods.extendedsignals.core.mixin.AccessorSignalEdgeGroup;
 
 import java.util.Map;
 import java.util.Objects;
 import java.util.UUID;
 
+@Slf4j
 public class InterlockingManager {
     public static final Map<UUID, InterlockedSignalReservation> groupOwnerships = new Object2ObjectLinkedOpenHashMap<>();
-    private static final Logger LOGGER = LoggerFactory.getLogger(InterlockingManager.class);
 
     public static int flushReservations() {
         // LOGGER.info("Clearing {} reservation entries", groupOwnerships.size());
