@@ -113,7 +113,11 @@ public class VariantData {
         return tag;
     }
 
-    public record VariantOption(String key, Component variantOptionDisplayName, Supplier<PartialModel> model) {
+    public record VariantOption(String key, Component variantOptionDisplayName, Supplier<PartialModel> model,
+                                boolean renderDefault) {
+        public VariantOption(String key, Component variantOptionDisplayName, Supplier<PartialModel> model) {
+            this(key, variantOptionDisplayName, model, false);
+        }
     }
 
     public record TextBoxOption(String key, Component label, Component description) {

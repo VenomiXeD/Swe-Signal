@@ -28,12 +28,12 @@ public class BlockEntityHVMainSignal extends BlockEntitySignal<IMainSignalAspect
     @Override
     public void configureSignalLights(LightContainer signalLights) {
         signalLights
-                .withLight("hp_proceed", SignalLight.greenLight(2.75d / 16d, 114 / 16d, -7.65 / 16d, 2.75f, 2.75f, 0.1f))
-                .withLight("hp_stop_left", SignalLight.redLight(2.75d / 16d, 109 / 16d, -7.65 / 16d, 2.75f, 2.75f, 0.1f))
-                .withLight("hp_stop_right", SignalLight.redLight(-2.75d / 16d, 109 / 16d, -7.65 / 16d, 2.75f, 2.75f, 0.1f))
-                .withLight("hp_shunt_right", SignalLight.whiteLight(-2.75d / 16d, 105.25 / 16d, -7.65 / 16d, 1.75f, 1.75f, 0.1f))
-                .withLight("hp_shunt_left", SignalLight.whiteLight(2.75d / 16d, 100.25 / 16d, -7.65 / 16d, 1.75f, 1.75f, 0.1f))
-                .withLight("hp_reduction", SignalLight.yellowLight(2.75d / 16d, 96.25 / 16d, -7.65 / 16d, 2.75f, 2.75f, 0.1f));
+                .withLight("hp_proceed", SignalLight.greenLightPx(2.75f, 114f, -7.65f, 2.75f, 2.75f, 0.1f))
+                .withLight("hp_stop_left", SignalLight.redLightPx(2.75f, 109f, -7.65f, 2.75f, 2.75f, 0.1f))
+                .withLight("hp_stop_right", SignalLight.redLightPx(-2.75f, 109f, -7.65f, 2.75f, 2.75f, 0.1f))
+                .withLight("hp_shunt_right", SignalLight.whiteLightPx(-2.75f, 105.25f, -7.65f, 1.75f, 1.75f, 0.1f))
+                .withLight("hp_shunt_left", SignalLight.whiteLightPx(2.75f, 100.25f, -7.65f, 1.75f, 1.75f, 0.1f))
+                .withLight("hp_reduction", SignalLight.yellowLightPx(2.75f, 96.25f, -7.65f, 2.75f, 2.75f, 0.1f));
     }
 
     /**

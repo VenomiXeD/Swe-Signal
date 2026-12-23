@@ -15,6 +15,15 @@ public final class NetherlandModels {
             ExtendedSignalsNetherlands.res("block/signs/nl/crossing_sign_let_op_trein")
     );
 
+    public static PartialModel MAIN_SIGNAL_3_LEFT = PartialModel.of(
+            ExtendedSignalsNetherlands.res("block/signals/nl/main_signal_3_left")
+    );
+
+
+    public static PartialModel MAIN_SIGNAL_3_RIGHT = PartialModel.of(
+            ExtendedSignalsNetherlands.res("block/signals/nl/main_signal_3_right")
+    );
+
     public static void init() {
     }
 }

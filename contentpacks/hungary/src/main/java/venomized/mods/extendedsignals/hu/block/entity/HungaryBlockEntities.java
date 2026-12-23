@@ -3,6 +3,7 @@ package venomized.mods.extendedsignals.hu.block.entity;
 import com.tterrag.registrate.Registrate;
 import com.tterrag.registrate.util.entry.BlockEntityEntry;
 import venomized.mods.extendedsignals.core.client.blockentityrenderer.RendererSignal;
+import venomized.mods.extendedsignals.core.registry.ExtendedSignalsRegistrate;
 import venomized.mods.extendedsignals.core.util.RegistrateHelper;
 import venomized.mods.extendedsignals.hu.ExtendedSignalsHungary;
 import venomized.mods.extendedsignals.hu.block.HungaryBlocks;
@@ -11,7 +12,7 @@ import venomized.mods.extendedsignals.hu.block.entity.signals.BlockEntityInterlo
 import venomized.mods.extendedsignals.hu.block.entity.signals.BlockEntityShuntSignal;
 
 public final class HungaryBlockEntities {
-    public static Registrate registrate() {
+    public static ExtendedSignalsRegistrate registrate() {
         return ExtendedSignalsHungary.REGISTRATE.get();
     }
 

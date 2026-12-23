@@ -19,8 +19,8 @@ public abstract class BlockEntityThreeLightSignal<T extends ISignalAspect> exten
     @Override
     public void configureSignalLights(LightContainer signalLights) {
         signalLights
-                .withLight("l0", new SignalLight(0, 24.75d / 16d, -1.5015d / 16d, 4.75f, 4.75f, 0, ISignalAspect.RGB.GREEN))
-                .withLight("l1", new SignalLight(0, 16.875d / 16d, -1.5015d / 16d, 4.75f, 4.75f, 0, ISignalAspect.RGB.RED))
-                .withLight("l2", new SignalLight(0, 9d / 16d, -1.5015d / 16d, 4.75f, 4.75f, 0, ISignalAspect.RGB.YELLOW));
+                .withLight("l0", SignalLight.greenLightPx(0, 23.75f, -1.5015f, 4.75f, 4.75f, 0))
+                .withLight("l1", SignalLight.redLightPx(0, 15.875f, -1.5015f, 4.75f, 4.75f, 0))
+                .withLight("l2", SignalLight.yellowLightPx(0, 8f, -1.5015f, 4.75f, 4.75f, 0));
     }
 }

@@ -26,9 +26,9 @@ public class BlockEntityKsDistantSignal extends BlockEntityKs<IDistantSignalAspe
     @Override
     public void configureSignalLights(LightContainer signalLights) {
         signalLights
-                .withLight("braking_distance", SignalLight.whiteLight(3.5d / 16d, 93 / 16f, -8.4 / 16d, 1.75f, 1.75f, 0f))
-                .withLight("proceed", SignalLight.greenLight(2.5d / 16d, 87.75d / 16d, -8.55d / 16d, 2.75f, 2.75f, 0f))
-                .withLight("danger", SignalLight.yellowLight(-2.5d / 16d, 87.75 / 16f, -8.55 / 16d, 2.75f, 2.75f, 0f))
+                .withLight("braking_distance", SignalLight.whiteLightPx(3.5f, 93f, -8.4f, 1.75f, 1.75f, 0f))
+                .withLight("proceed", SignalLight.greenLightPx(2.5f, 87.75f, -8.55f, 2.75f, 2.75f, 0f))
+                .withLight("danger", SignalLight.yellowLightPx(-2.5f, 87.75f, -8.55f, 2.75f, 2.75f, 0f))
                 .withFadeSeconds(0.1f);
     }
 

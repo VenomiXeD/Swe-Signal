@@ -41,19 +41,19 @@ public class BlockEntityKsCombinedSignal extends BlockEntityKs<ICombinedSignalAs
     @Override
     public void configureSignalLights(LightContainer signalLights) {
         signalLights
-                .withLight("braking_distance", SignalLight.whiteLight(3.5d / 16d, 96.5 / 16f, -8.4 / 16d, 1.75f, 1.75f, 0f))
+                .withLight("braking_distance", SignalLight.whiteLightPx(3.5f, 96.5f, -8.4f, 1.75f, 1.75f, 0f))
 
-                .withLight("stop", SignalLight.redLight(0d, 93.25 / 16d, -8.55 / 16d, 2.75f, 2.75f, 0f))
-                .withLight("proceed", SignalLight.greenLight(2.5d / 16d, 89.25d / 16d, -8.55d / 16d, 2.75f, 2.75f, 0f))
-                .withLight("danger", SignalLight.yellowLight(-2.5d / 16d, 89.25d / 16f, -8.55 / 16d, 2.75f, 2.75f, 0f))
+                .withLight("stop", SignalLight.redLightPx(0f, 93.25f, -8.55f, 2.75f, 2.75f, 0f))
+                .withLight("proceed", SignalLight.greenLightPx(2.5f, 89.25f, -8.55f, 2.75f, 2.75f, 0f))
+                .withLight("danger", SignalLight.yellowLightPx(-2.5f, 89.25f, -8.55f, 2.75f, 2.75f, 0f))
 
-                .withLight("zs7_0", SignalLight.yellowLight(2.5d / 16d, 85.5d / 16d, -8.4d / 16d, 1.75f, 1.75f, 0f))
-                .withLight("zs7_1", SignalLight.yellowLight(-3.5d / 16d, 85.5d / 16d, -8.4d / 16d, 1.75f, 1.75f, 0f))
-                .withLight("zs7_2", SignalLight.yellowLight(-0.5d / 16d, 82.5d / 16d, -8.4d / 16d, 1.75f, 1.75f, 0f))
+                .withLight("zs7_0", SignalLight.yellowLightPx(2.5f, 85.5f, -8.4f, 1.75f, 1.75f, 0f))
+                .withLight("zs7_1", SignalLight.yellowLightPx(-3.5f, 85.5f, -8.4f, 1.75f, 1.75f, 0f))
+                .withLight("zs7_2", SignalLight.yellowLightPx(-0.5f, 82.5f, -8.4f, 1.75f, 1.75f, 0f))
 
-                .withLight("unused", SignalLight.yellowLight(-0.5d / 16d, 85.5d / 16d, -8.4d / 16d, 1.75f, 1.75f, 0f))
+                .withLight("unused", SignalLight.yellowLightPx(-0.5f, 85.5f, -8.4f, 1.75f, 1.75f, 0f))
 
-                .withLight("zs1", SignalLight.whiteLight(3.5 / 16d, 82.5 / 16d, -8.4d / 16d, 1.75f, 1.75f, 0f))
+                .withLight("zs1", SignalLight.whiteLightPx(3.5f, 82.5f, -8.4f, 1.75f, 1.75f, 0f))
 
                 .withFadeSeconds(0.1f);
     }

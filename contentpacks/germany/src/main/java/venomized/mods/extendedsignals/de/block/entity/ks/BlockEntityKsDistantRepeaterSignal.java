@@ -26,9 +26,9 @@ public class BlockEntityKsDistantRepeaterSignal extends BlockEntityKs<IDistantSi
     @Override
     public void configureSignalLights(LightContainer signalLights) {
         signalLights
-                .withLight("proceed", SignalLight.greenLight(2.5d / 16d, 88.25 / 16d, -8.55d / 16d, 2.75f, 2.75f, 0f))
-                .withLight("danger", SignalLight.yellowLight(-2.5d / 16d, 88.25 / 16f, -8.55 / 16d, 2.75f, 2.75f, 0f))
-                .withLight("repeater", SignalLight.whiteLight(3.5d / 16d, 82.25d / 16f, -8.4 / 16d, 1.75f, 1.75f, 0f))
+                .withLight("proceed", SignalLight.greenLightPx(2.5f, 88.25f, -8.55f, 2.75f, 2.75f, 0f))
+                .withLight("danger", SignalLight.yellowLightPx(-2.5f, 88.25f, -8.55f, 2.75f, 2.75f, 0f))
+                .withLight("repeater", SignalLight.whiteLightPx(3.5f, 82.25f, -8.4f, 1.75f, 1.75f, 0f))
                 .withFadeSeconds(0.1f);
     }
 

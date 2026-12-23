@@ -23,8 +23,8 @@ public class BlockEntityShuntSignal extends BlockEntitySignal<ISignalAspect> {
     @Override
     public void configureSignalLights(LightContainer signalLights) {
         signalLights
-                .withLight("white", SignalLight.whiteLight(0, 18.75f / 16f, -1.5d / 16d, 4.75f, 4.75f, 0))
-                .withLight("blue", SignalLight.blueLight(0, 9f / 16f, -1.5d / 16d, 4.75f, 4.75f, 0));
+                .withLight("white", SignalLight.whiteLightPx(0, 17.75f, -1.5f, 4.75f, 4.75f, 0))
+                .withLight("blue", SignalLight.blueLightPx(0, 8f, -1.5f, 4.75f, 4.75f, 0));
     }
 
     /**

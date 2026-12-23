@@ -1,5 +1,6 @@
 {
   "block.extended_signals_nl.nl.crossing_sign": "Crossing Gate",
   "block.extended_signals_nl.nl.gate": "Crossing Gate",
+  "block.extended_signals_nl.nl.main_signal_3": "Main Signal (3 Light)",
   "itemGroup.extended_signals_nl.extended_signals_nl": "Extended Signals Nl"
 }

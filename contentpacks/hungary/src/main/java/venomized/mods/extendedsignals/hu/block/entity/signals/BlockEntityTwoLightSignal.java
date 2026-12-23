@@ -19,7 +19,7 @@ public abstract class BlockEntityTwoLightSignal<T extends ISignalAspect> extends
     @Override
     public void configureSignalLights(LightContainer signalLights) {
         signalLights
-                .withLight("l0", new SignalLight(0, 18.75d / 16d, -1.5015d / 16d, 4.75f, 4.75f, 0, ISignalAspect.RGB.RED))
-                .withLight("l1", new SignalLight(0, 9d / 16d, -1.5015d / 16d, 4.75f, 4.75f, 0, ISignalAspect.RGB.GREEN));
+                .withLight("l0", SignalLight.redLightPx(0, 17.75f, -1.5015f, 4.75f, 4.75f, 0))
+                .withLight("l1", SignalLight.greenLightPx(0, 8f, -1.5015f, 4.75f, 4.75f, 0));
     }
 }

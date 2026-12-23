@@ -89,14 +89,14 @@ public class BlockEntitySemiAuto5Signal extends BlockEntityPolandSignal<IMainSig
      */
     @Override
     public void configureSignalLights(LightContainer signalLights) {
-        final double z = -1.715d;
+        final float z = -1.715f;
         final float d = 2.95f;
         signalLights
-                .withLight("l0", SignalLight.greenLightPx(0d, 95.95d, z, d, d, 0f))
-                .withLight("l1", SignalLight.yellowLightPx(0d, 90.35d, z, d, d, 0f))
-                .withLight("l2", SignalLight.redLightPx(0d, 84.75d, z, d, d, 0f))
-                .withLight("l3", SignalLight.yellowLightPx(0d, 79.15d, z, d, d, 0f))
-                .withLight("l4", SignalLight.whiteLightPx(0d, 73.55d, z, d, d, 0f));
+                .withLight("l0", SignalLight.greenLightPx(0f, 95.95f, z, d, d, 0f))
+                .withLight("l1", SignalLight.yellowLightPx(0f, 90.35f, z, d, d, 0f))
+                .withLight("l2", SignalLight.redLightPx(0f, 84.75f, z, d, d, 0f))
+                .withLight("l3", SignalLight.yellowLightPx(0f, 79.15f, z, d, d, 0f))
+                .withLight("l4", SignalLight.whiteLightPx(0f, 73.55f, z, d, d, 0f));
 
     }
 
