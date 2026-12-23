@@ -3,7 +3,6 @@ package venomized.mods.extendedsignals.core.util;
 import com.simibubi.create.content.trains.entity.Train;
 import com.simibubi.create.content.trains.signal.SignalEdgeGroup;
 import com.simibubi.create.infrastructure.config.AllConfigs;
-import net.minecraft.network.chat.Component;
 import net.minecraft.util.Mth;
 import venomized.mods.extendedsignals.core.ExtendedSignals;
 import venomized.mods.extendedsignals.core.api.ITrain;

@@ -1,6 +1,5 @@
 package venomized.mods.extendedsignals.hu.block.entity;
 
-import com.tterrag.registrate.Registrate;
 import com.tterrag.registrate.util.entry.BlockEntityEntry;
 import venomized.mods.extendedsignals.core.client.blockentityrenderer.RendererSignal;
 import venomized.mods.extendedsignals.core.registry.ExtendedSignalsRegistrate;

@@ -5,7 +5,8 @@ import venomized.mods.extendedsignals.core.signalling.IMainSignalAspect;
 import venomized.mods.extendedsignals.core.signalling.ISignalAspect;
 import venomized.mods.extendedsignals.core.signalling.SignalStateNode;
 
-public record SemiAuto5Aspect(double currentSpeed, double nextSpeed, boolean shuntingPermitted) implements IMainSignalAspect {
+public record SemiAuto5Aspect(double currentSpeed, double nextSpeed,
+                              boolean shuntingPermitted) implements IMainSignalAspect {
 
     /**
      * @param seconds

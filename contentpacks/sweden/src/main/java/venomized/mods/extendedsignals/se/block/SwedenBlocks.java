@@ -11,12 +11,12 @@ import venomized.mods.extendedsignals.core.util.RegistrateHelper;
 import venomized.mods.extendedsignals.se.ExtendedSignalsSweden;
 import venomized.mods.extendedsignals.se.block.crossing.BlockCrossingGate;
 import venomized.mods.extendedsignals.se.block.crossing.BlockCrossingLights;
+import venomized.mods.extendedsignals.se.block.entity.BlockEntityATCController;
+import venomized.mods.extendedsignals.se.block.entity.BlockEntityCrossbucks;
 import venomized.mods.extendedsignals.se.block.signals.*;
 import venomized.mods.extendedsignals.se.block.signals.tgoj.BlockTGOJ2BlockSignal;
 import venomized.mods.extendedsignals.se.block.signs.BlockSpeedSign;
 import venomized.mods.extendedsignals.se.block.trainsound.BlockOnix1500TrainSound;
-import venomized.mods.extendedsignals.se.block.entity.BlockEntityATCController;
-import venomized.mods.extendedsignals.se.block.entity.BlockEntityCrossbucks;
 import venomized.mods.extendedsignals.se.client.SwedenModels;
 import venomized.mods.extendedsignals.se.create.tracks.SwedenEdgePoints;
 

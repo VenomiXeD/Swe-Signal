@@ -2,7 +2,6 @@ package venomized.mods.extendedsignals.core.menu;
 
 import com.tterrag.registrate.Registrate;
 import com.tterrag.registrate.util.entry.MenuEntry;
-import net.neoforged.bus.api.IEventBus;
 import venomized.mods.extendedsignals.core.ExtendedSignals;
 import venomized.mods.extendedsignals.core.client.screen.ScreenModelConfig;
 import venomized.mods.extendedsignals.core.client.screen.ScreenModifierPoint;

@@ -10,7 +10,6 @@ import venomized.mods.extendedsignals.core.block.entity.BlockEntitySignal;
 import venomized.mods.extendedsignals.core.block.entity.LightContainer;
 import venomized.mods.extendedsignals.core.block.entity.VariantData;
 import venomized.mods.extendedsignals.core.client.blockentityrenderer.SignalLight;
-import venomized.mods.extendedsignals.core.signalling.Aspect;
 import venomized.mods.extendedsignals.core.signalling.IMainSignalAspect;
 import venomized.mods.extendedsignals.core.signalling.ISignalAspect;
 import venomized.mods.extendedsignals.core.signalling.SignalStateNode;
