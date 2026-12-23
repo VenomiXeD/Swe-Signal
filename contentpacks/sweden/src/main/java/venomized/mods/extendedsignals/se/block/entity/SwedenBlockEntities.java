@@ -12,7 +12,6 @@ import venomized.mods.extendedsignals.se.block.entity.crossing.BlockEntityCrossi
 import venomized.mods.extendedsignals.se.block.entity.crossing.BlockEntityThreeLightCrossingLights;
 import venomized.mods.extendedsignals.se.block.entity.sign.BlockEntitySpeedSign;
 import venomized.mods.extendedsignals.se.block.entity.signals.*;
-import venomized.mods.extendedsignals.se.blockentity.signals.*;
 import venomized.mods.extendedsignals.se.block.entity.signals.auxillary.BlockEntityCrossingDistantSignal;
 import venomized.mods.extendedsignals.se.block.entity.signals.auxillary.BlockEntityCrossingSignal;
 import venomized.mods.extendedsignals.se.block.entity.signals.auxillary.BlockEntityDwarfSignal;

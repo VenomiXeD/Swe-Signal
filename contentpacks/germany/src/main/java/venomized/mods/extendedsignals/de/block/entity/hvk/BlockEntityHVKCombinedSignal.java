@@ -25,23 +25,23 @@ public class BlockEntityHVKCombinedSignal extends BlockEntityHVKSignal<IDistantS
     @Override
     public void configureSignalLights(LightContainer signalLights) {
         signalLights
-                .withLight("hp_proceed", new SignalLight(2.25d / 16d, 115.3d / 16d, -8.55d / 16d, 2.75f, 2.75f, 0, ISignalAspect.RGB.GREEN))
-                .withLight("hp_stop_left", new SignalLight(2.25d / 16d, 111.6d / 16d, -8.55d / 16d, 2.75f, 2.75f, 0, ISignalAspect.RGB.RED))
-                .withLight("hp_stop_right", new SignalLight(-2.25d / 16d, 111.6d / 16d, -8.55d / 16d, 2.75f, 2.75f, 0, ISignalAspect.RGB.RED))
-                .withLight("hp_reduction", new SignalLight(2.25d / 16d, 102.1d / 16d, -8.55d / 16d, 2.75f, 2.75f, 0, ISignalAspect.RGB.YELLOW))
+                .withLight("hp_proceed", new SignalLight(2.25f / 16f, 115.3f / 16f, -8.55f / 16f, 2.75f, 2.75f, 0, ISignalAspect.RGB.GREEN))
+                .withLight("hp_stop_left", new SignalLight(2.25f / 16f, 111.6f / 16f, -8.55f / 16f, 2.75f, 2.75f, 0, ISignalAspect.RGB.RED))
+                .withLight("hp_stop_right", new SignalLight(-2.25f / 16f, 111.6f / 16f, -8.55f / 16f, 2.75f, 2.75f, 0, ISignalAspect.RGB.RED))
+                .withLight("hp_reduction", new SignalLight(2.25f / 16f, 102.1f / 16f, -8.55f / 16f, 2.75f, 2.75f, 0, ISignalAspect.RGB.YELLOW))
 
-                .withLight("vr_braking_distance", new SignalLight(3d / 16d, 93d / 16d, -8.4d / 16d, 1.5f, 1.5f, 0f, ISignalAspect.RGB.WHITE))
-                .withLight("vr_green_right", new SignalLight(-2.75d / 16d, 93.1d / 16d, -8.55d / 16d, 2.75f, 2.75f, 0, ISignalAspect.RGB.GREEN))
-                .withLight("vr_yellow_right", new SignalLight(-2.75d / 16d, 89.6d / 16d, -8.55d / 16d, 2.75f, 2.75f, 0, ISignalAspect.RGB.YELLOW))
-                .withLight("vr_green_left", new SignalLight(2.75d / 16d, 86.3d / 16d, -8.55d / 16d, 2.75f, 2.75f, 0, ISignalAspect.RGB.GREEN))
-                .withLight("vr_yellow_left", new SignalLight(2.75d / 16d, 82.85d / 16d, -8.55d / 16d, 2.75f, 2.75f, 0, ISignalAspect.RGB.YELLOW))
+                .withLight("vr_braking_distance", new SignalLight(3f / 16f, 93f / 16f, -8.4f / 16f, 1.5f, 1.5f, 0f, ISignalAspect.RGB.WHITE))
+                .withLight("vr_green_right", new SignalLight(-2.75f / 16f, 93.1f / 16f, -8.55f / 16f, 2.75f, 2.75f, 0, ISignalAspect.RGB.GREEN))
+                .withLight("vr_yellow_right", new SignalLight(-2.75f / 16f, 89.6f / 16f, -8.55f / 16f, 2.75f, 2.75f, 0, ISignalAspect.RGB.YELLOW))
+                .withLight("vr_green_left", new SignalLight(2.75f / 16f, 86.3f / 16f, -8.55f / 16f, 2.75f, 2.75f, 0, ISignalAspect.RGB.GREEN))
+                .withLight("vr_yellow_left", new SignalLight(2.75f / 16f, 82.85f / 16f, -8.55f / 16f, 2.75f, 2.75f, 0, ISignalAspect.RGB.YELLOW))
 
-                .withLight("unused0", new SignalLight(2d / 16d, 108.25d / 16d, -8.4d / 16d, 1.5f, 1.5f, 0, ISignalAspect.RGB.WHITE))
-                .withLight("unused1", new SignalLight(0d / 16d, 108.25d / 16d, -8.4d / 16d, 1.5f, 1.5f, 0, ISignalAspect.RGB.WHITE))
-                .withLight("unused2", new SignalLight(-2d / 16d, 108.25d / 16d, -8.4d / 16d, 1.5f, 1.5f, 0, ISignalAspect.RGB.WHITE))
-                .withLight("unused3", new SignalLight(3.5d / 16d, 105.5 / 16d, -8.4d / 16d, 1.5f, 1.5f, 0, ISignalAspect.RGB.WHITE))
-                .withLight("unused4", new SignalLight(0 / 16d, 105.5 / 16d, -8.4d / 16d, 1.5f, 1.5f, 0, ISignalAspect.RGB.WHITE))
-                .withLight("unused5", new SignalLight(-3.5d / 16d, 105.5 / 16d, -8.4d / 16d, 1.5f, 1.5f, 0, ISignalAspect.RGB.WHITE));
+                .withLight("unused0", new SignalLight(2f / 16f, 108.25f / 16f, -8.4f / 16f, 1.5f, 1.5f, 0, ISignalAspect.RGB.WHITE))
+                .withLight("unused1", new SignalLight(0f / 16f, 108.25f / 16f, -8.4f / 16f, 1.5f, 1.5f, 0, ISignalAspect.RGB.WHITE))
+                .withLight("unused2", new SignalLight(-2f / 16f, 108.25f / 16f, -8.4f / 16f, 1.5f, 1.5f, 0, ISignalAspect.RGB.WHITE))
+                .withLight("unused3", new SignalLight(3.5f / 16f, 105.5f / 16f, -8.4f / 16f, 1.5f, 1.5f, 0, ISignalAspect.RGB.WHITE))
+                .withLight("unused4", new SignalLight(0 / 16f, 105.5f / 16f, -8.4f / 16f, 1.5f, 1.5f, 0, ISignalAspect.RGB.WHITE))
+                .withLight("unused5", new SignalLight(-3.5f / 16f, 105.5f / 16f, -8.4f / 16f, 1.5f, 1.5f, 0, ISignalAspect.RGB.WHITE));
     }
 
 

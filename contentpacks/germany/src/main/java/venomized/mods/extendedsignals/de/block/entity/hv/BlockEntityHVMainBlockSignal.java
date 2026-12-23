@@ -22,8 +22,8 @@ public class BlockEntityHVMainBlockSignal extends BlockEntitySignal<HvBlockSigna
     @Override
     public void configureSignalLights(LightContainer signalLights) {
         signalLights
-                .withLight("proceed", new SignalLight(2d / 16d, 97d / 16d, -7.65d / 16d, 2.75f, 2.75f, 0.5f, 0, 255, 0))
-                .withLight("stop", new SignalLight(-2d / 16d, 97d / 16d, -7.65d / 16d, 2.75f, 2.75f, 0.5f).withDefaultColor(255, 0, 0));
+                .withLight("proceed", SignalLight.greenLightPx(2f, 97f, -7.65f, 2.75f, 2.75f, 0.5f))
+                .withLight("stop", SignalLight.redLightPx(-2f, 97f, -7.65f, 2.75f, 2.75f, 0.5f));
     }
 
     /**

@@ -23,13 +23,13 @@ public class BlockEntityDwarfSignal extends BlockEntitySwedishSignal<DwarfSignal
     public void configureSignalLights(LightContainer signalLights) {
         signalLights
                 .withLight(
-                        "l0", new SignalLight(-0.18611, 0.896875d, -0.175d, 3.25f, 3.25f, 0f).withDefaultColor(255, 255, 255))
+                        "l0", new SignalLight(-0.18611f, 0.896875f, -0.175f, 3.25f, 3.25f, 0f).withDefaultColor(255, 255, 255))
                 .withLight(
-                        "l1", new SignalLight(0.1d, 0.796875d, -0.175d, 3.25f, 3.25f, 0f).withDefaultColor(255, 255, 255))
+                        "l1", new SignalLight(0.1f, 0.796875f, -0.175f, 3.25f, 3.25f, 0f).withDefaultColor(255, 255, 255))
                 .withLight(
-                        "l2", new SignalLight(0.186197d, 0.466614d, -0.175d, 3.25f, 3.25f, 0f).withDefaultColor(255, 255, 255))
+                        "l2", new SignalLight(0.186197f, 0.466614f, -0.175f, 3.25f, 3.25f, 0f).withDefaultColor(255, 255, 255))
                 .withLight(
-                        "l3", new SignalLight(-0.18611, 0.466614d, -0.175d, 3.25f, 3.25f, 0f).withDefaultColor(255, 255, 255));
+                        "l3", new SignalLight(-0.18611f, 0.466614f, -0.175f, 3.25f, 3.25f, 0f).withDefaultColor(255, 255, 255));
     }
 
     /**

@@ -52,11 +52,11 @@ public class BlockEntityHVKDistantSignal extends BlockEntityHVKSignal<IDistantSi
     @Override
     public void configureSignalLights(LightContainer signalLights) {
         signalLights
-                .withLight("vr_braking_distance", new SignalLight(3d / 16d, 93d / 16d, -8.4d / 16d, 1.5f, 1.5f, 0f, ISignalAspect.RGB.WHITE))
-                .withLight("vr_green_right", new SignalLight(-2.75d / 16d, 93.1d / 16d, -8.55d / 16d, 2.75f, 2.75f, 0, ISignalAspect.RGB.GREEN))
-                .withLight("vr_yellow_right", new SignalLight(-2.75d / 16d, 89.6d / 16d, -8.55d / 16d, 2.75f, 2.75f, 0, ISignalAspect.RGB.YELLOW))
-                .withLight("vr_green_left", new SignalLight(2.75d / 16d, 86.3d / 16d, -8.55d / 16d, 2.75f, 2.75f, 0, ISignalAspect.RGB.GREEN))
-                .withLight("vr_yellow_left", new SignalLight(2.75d / 16d, 82.85d / 16d, -8.55d / 16d, 2.75f, 2.75f, 0, ISignalAspect.RGB.YELLOW));
+                .withLight("vr_braking_distance", new SignalLight(3f / 16f, 93f / 16f, -8.4f / 16f, 1.5f, 1.5f, 0f, ISignalAspect.RGB.WHITE))
+                .withLight("vr_green_right", new SignalLight(-2.75f / 16f, 93.1f / 16f, -8.55f / 16f, 2.75f, 2.75f, 0, ISignalAspect.RGB.GREEN))
+                .withLight("vr_yellow_right", new SignalLight(-2.75f / 16f, 89.6f / 16f, -8.55f / 16f, 2.75f, 2.75f, 0, ISignalAspect.RGB.YELLOW))
+                .withLight("vr_green_left", new SignalLight(2.75f / 16f, 86.3f / 16f, -8.55f / 16f, 2.75f, 2.75f, 0, ISignalAspect.RGB.GREEN))
+                .withLight("vr_yellow_left", new SignalLight(2.75f / 16f, 82.85f / 16f, -8.55f / 16f, 2.75f, 2.75f, 0, ISignalAspect.RGB.YELLOW));
     }
 
     /**

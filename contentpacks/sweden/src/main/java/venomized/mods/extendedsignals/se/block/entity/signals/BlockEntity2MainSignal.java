@@ -26,8 +26,8 @@ public class BlockEntity2MainSignal extends BlockEntitySwedishSignal<IMainSignal
     @Override
     public void configureSignalLights(LightContainer signalLights) {
         signalLights
-                .withLight("l0", new SignalLight(0d, 26.75 / 16d, 0.25d / 16d, 3.25f, 3.25f, 0f).withDefaultColor(0, 255, 0))
-                .withLight("l1", new SignalLight(0d, 19.75d / 16d, 0.25d / 16d, 3.25f, 3.25f, 0f).withDefaultColor(255, 0, 0));
+                .withLight("l0", new SignalLight(0f, 26.75f / 16f, 0.25f / 16f, 3.25f, 3.25f, 0f).withDefaultColor(0, 255, 0))
+                .withLight("l1", new SignalLight(0f, 19.75f / 16f, 0.25f / 16f, 3.25f, 3.25f, 0f).withDefaultColor(255, 0, 0));
     }
 
     /**

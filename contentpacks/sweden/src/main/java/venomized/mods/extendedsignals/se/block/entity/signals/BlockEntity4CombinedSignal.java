@@ -30,10 +30,10 @@ public class BlockEntity4CombinedSignal extends BlockEntitySwedishSignal<ICombin
     @Override
     public void configureSignalLights(LightContainer signalLights) {
         signalLights
-                .withLight("l0", new SignalLight(0, 40.75d / 16d, 0.25d / 16d, 3.25f, 3.25f, 0).withDefaultColor(0, 255, 0))
-                .withLight("l1", new SignalLight(0, 33.75 / 16d, 0.25d / 16d, 3.25f, 3.25f, 0).withDefaultColor(255, 0, 0))
-                .withLight("l2", new SignalLight(0, 26.75 / 16d, 0.25d / 16d, 3.25f, 3.25f, 0).withDefaultColor(0, 255, 0))
-                .withLight("l3", new SignalLight(0, 19.75 / 16d, 0.25d / 16d, 3.25f, 3.25f, 0).withDefaultColor(255, 255, 255));
+                .withLight("l0", new SignalLight(0, 40.75f / 16f, 0.25f / 16f, 3.25f, 3.25f, 0).withDefaultColor(0, 255, 0))
+                .withLight("l1", new SignalLight(0, 33.75f / 16f, 0.25f / 16f, 3.25f, 3.25f, 0).withDefaultColor(255, 0, 0))
+                .withLight("l2", new SignalLight(0, 26.75f / 16f, 0.25f / 16f, 3.25f, 3.25f, 0).withDefaultColor(0, 255, 0))
+                .withLight("l3", new SignalLight(0, 19.75f / 16f, 0.25f / 16f, 3.25f, 3.25f, 0).withDefaultColor(255, 255, 255));
     }
 
     /**

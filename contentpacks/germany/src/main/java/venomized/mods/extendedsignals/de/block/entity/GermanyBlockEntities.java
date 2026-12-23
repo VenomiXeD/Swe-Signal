@@ -12,7 +12,6 @@ import venomized.mods.extendedsignals.de.block.entity.hv.BlockEntityHVDistantSig
 import venomized.mods.extendedsignals.de.block.entity.hv.BlockEntityHVMainBlockSignal;
 import venomized.mods.extendedsignals.de.block.entity.hv.BlockEntityHVMainSignal;
 import venomized.mods.extendedsignals.de.block.entity.hvk.*;
-import venomized.mods.extendedsignals.de.blockentity.hvk.*;
 import venomized.mods.extendedsignals.de.block.entity.ks.BlockEntityKsCombinedSignal;
 import venomized.mods.extendedsignals.de.block.entity.ks.BlockEntityKsDistantRepeaterSignal;
 import venomized.mods.extendedsignals.de.block.entity.ks.BlockEntityKsDistantSignal;

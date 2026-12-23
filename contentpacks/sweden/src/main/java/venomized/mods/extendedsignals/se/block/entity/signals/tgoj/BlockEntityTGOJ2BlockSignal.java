@@ -26,8 +26,8 @@ public class BlockEntityTGOJ2BlockSignal extends BlockEntitySwedishSignal<IMainS
     @Override
     public void configureSignalLights(LightContainer signalLights) {
         signalLights
-                .withLight("main_green", SignalLight.greenLight(0, 26.75d / 16d, 0.25d / 16d, 3.25f, 3.25f, 0))
-                .withLight("main_red", SignalLight.redLight(0, 19.75d / 16d, 0.25d / 16d, 3.25f, 3.25f, 0));
+                .withLight("main_green", SignalLight.greenLight(0, 26.75f / 16f, 0.25f / 16f, 3.25f, 3.25f, 0))
+                .withLight("main_red", SignalLight.redLight(0, 19.75f / 16f, 0.25f / 16f, 3.25f, 3.25f, 0));
     }
 
     /**

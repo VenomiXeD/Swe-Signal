@@ -26,9 +26,9 @@ public class BlockEntity3DistantSignal extends BlockEntitySwedishSignal<IDistant
     @Override
     public void configureSignalLights(LightContainer signalLights) {
         signalLights
-                .withLight("l0", new SignalLight(0d, 30.25d / 16d, 0.75d / 16d, 3.25f, 3.25f, 0).withDefaultColor(0, 255, 0))
-                .withLight("l1", new SignalLight(0d, 24.25d / 16d, 0.75d / 16d, 3.25f, 3.25f, 0).withDefaultColor(255, 255, 255))
-                .withLight("l2", new SignalLight(0d, 18.25d / 16d, 0.75d / 16d, 3.25f, 3.25f, 0).withDefaultColor(0, 255, 0));
+                .withLight("l0", new SignalLight(0f, 30.25f / 16f, 0.75f / 16f, 3.25f, 3.25f, 0).withDefaultColor(0, 255, 0))
+                .withLight("l1", new SignalLight(0f, 24.25f / 16f, 0.75f / 16f, 3.25f, 3.25f, 0).withDefaultColor(255, 255, 255))
+                .withLight("l2", new SignalLight(0f, 18.25f / 16f, 0.75f / 16f, 3.25f, 3.25f, 0).withDefaultColor(0, 255, 0));
     }
 
     /**

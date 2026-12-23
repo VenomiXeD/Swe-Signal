@@ -22,15 +22,15 @@ public class BlockEntityMainDwarfSignal extends BlockEntitySwedishSignal<MainDwa
     @Override
     public void configureSignalLights(LightContainer signalLights) {
         signalLights
-                .withLight("stop", new SignalLight(0.411157d, 1.36563d, -0.185d, 3.25f, 3.25f, 0f).withDefaultColor(255, 0, 0))
+                .withLight("stop", new SignalLight(0.411157f, 1.36563f, -0.185f, 3.25f, 3.25f, 0f).withDefaultColor(255, 0, 0))
 
-                .withLight("l0", new SignalLight(-0.16966d, 1.20938d, -0.175d, 3.25f, 3.25f, 0f).withDefaultColor(255, 255, 255))
-                .withLight("l1", new SignalLight(0.118182d, 1.08029d, -0.175d, 3.25f, 3.25f, 0f).withDefaultColor(255, 255, 255))
-                .withLight("l2", new SignalLight(0.186197d, 0.773161d, -0.175d, 3.25f, 3.25f, 0f).withDefaultColor(255, 255, 255))
-                .withLight("l3", new SignalLight(-0.18611d, 0.773161d, -0.175d, 3.25f, 3.25f, 0f).withDefaultColor(255, 255, 255))
+                .withLight("l0", new SignalLight(-0.16966f, 1.20938f, -0.175f, 3.25f, 3.25f, 0f).withDefaultColor(255, 255, 255))
+                .withLight("l1", new SignalLight(0.118182f, 1.08029f, -0.175f, 3.25f, 3.25f, 0f).withDefaultColor(255, 255, 255))
+                .withLight("l2", new SignalLight(0.186197f, 0.773161f, -0.175f, 3.25f, 3.25f, 0f).withDefaultColor(255, 255, 255))
+                .withLight("l3", new SignalLight(-0.18611f, 0.773161f, -0.175f, 3.25f, 3.25f, 0f).withDefaultColor(255, 255, 255))
 
-                .withLight("green_left", new SignalLight(0.186197, 0.466614d, -0.175d, 3.25f, 3.25f, 0f).withDefaultColor(0, 255, 0))
-                .withLight("green_right", new SignalLight(-0.18611d, 0.466614d, -0.175d, 3.25f, 3.25f, 0f).withDefaultColor(0, 255, 0));
+                .withLight("green_left", new SignalLight(0.186197f, 0.466614f, -0.175f, 3.25f, 3.25f, 0f).withDefaultColor(0, 255, 0))
+                .withLight("green_right", new SignalLight(-0.18611f, 0.466614f, -0.175f, 3.25f, 3.25f, 0f).withDefaultColor(0, 255, 0));
     }
 
     /**

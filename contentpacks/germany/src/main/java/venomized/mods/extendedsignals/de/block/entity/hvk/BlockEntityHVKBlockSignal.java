@@ -48,14 +48,14 @@ public class BlockEntityHVKBlockSignal extends BlockEntityHVKSignal<ISignalAspec
     @Override
     public void configureSignalLights(LightContainer signalLights) {
         signalLights
-                .withLight("hp_proceed", new SignalLight(2.25d / 16d, 96.3d / 16d, -8.55d / 16d, 2.75f, 2.75f, 0, ISignalAspect.RGB.GREEN))
-                .withLight("hp_stop_left", new SignalLight(2.25d / 16d, 92.6d / 16d, -8.55d / 16d, 2.75f, 2.75f, 0, ISignalAspect.RGB.RED))
-                // .withLight("hp_stop_right", new SignalLight(-2.25d/16d, 92.6d/16d, -8.55d/16d, 2.75f, 2.75f, 0, ISignalAspect.RGB.RED))
-                .withLight("hp_reduction", new SignalLight(2.25d / 16d, 83.1d / 16d, -8.55d / 16d, 2.75f, 2.75f, 0, ISignalAspect.RGB.YELLOW))
+                .withLight("hp_proceed", new SignalLight(2.25f / 16f, 96.3f / 16f, -8.55f / 16f, 2.75f, 2.75f, 0, ISignalAspect.RGB.GREEN))
+                .withLight("hp_stop_left", new SignalLight(2.25f / 16f, 92.6f / 16f, -8.55f / 16f, 2.75f, 2.75f, 0, ISignalAspect.RGB.RED))
+                // .withLight("hp_stop_right", new SignalLight(-2.25f/16f, 92.6f/16f, -8.55f/16f, 2.75f, 2.75f, 0, ISignalAspect.RGB.RED))
+                .withLight("hp_reduction", new SignalLight(2.25f / 16f, 83.1f / 16f, -8.55f / 16f, 2.75f, 2.75f, 0, ISignalAspect.RGB.YELLOW))
 
-                .withLight("unused0", new SignalLight(-2d / 16d, 89.25d / 16d, -8.4d / 16d, 1.5f, 1.5f, 0, ISignalAspect.RGB.WHITE))
-                .withLight("unused1", new SignalLight(0d / 16d, 86.5d / 16d, -8.4d / 16d, 1.5f, 1.5f, 0, ISignalAspect.RGB.WHITE))
-                .withLight("unused2", new SignalLight(-3.5d / 16d, 86.5d / 16d, -8.4d / 16d, 1.5f, 1.5f, 0, ISignalAspect.RGB.WHITE));
+                .withLight("unused0", new SignalLight(-2f / 16f, 89.25f / 16f, -8.4f / 16f, 1.5f, 1.5f, 0, ISignalAspect.RGB.WHITE))
+                .withLight("unused1", new SignalLight(0f / 16f, 86.5f / 16f, -8.4f / 16f, 1.5f, 1.5f, 0, ISignalAspect.RGB.WHITE))
+                .withLight("unused2", new SignalLight(-3.5f / 16f, 86.5f / 16f, -8.4f / 16f, 1.5f, 1.5f, 0, ISignalAspect.RGB.WHITE));
     }
 
     /**

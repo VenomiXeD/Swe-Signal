@@ -21,7 +21,7 @@ public class BlockEntityEndpointSignal extends BlockEntitySwedishSignal<ISignalA
      */
     @Override
     public void configureSignalLights(LightContainer signalLights) {
-        signalLights.withLight("l0", new SignalLight(0d, 1.17188d, 0.005d, 3.25f, 3.25f, 0f).withDefaultColor(255, 0, 0));
+        signalLights.withLight("l0", new SignalLight(0f, 1.17188f, 0.005f, 3.25f, 3.25f, 0f).withDefaultColor(255, 0, 0));
     }
 
     /**
