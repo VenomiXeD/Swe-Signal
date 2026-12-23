@@ -57,7 +57,7 @@ public abstract class MixinTrainMapManager {
                         .append(Component.translatable("train_map.extended_signals.train.operating_mode")
                                 .append(trainData.signalPolicyMode() == null ? Component.literal("???") : trainData.signalPolicyMode().getTranslatedName())
                         )
-                        .withColor(blue)
+                        .withColor(darkBlue)
         );
 
         return original;

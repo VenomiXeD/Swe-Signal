@@ -30,18 +30,18 @@ public class BlockEntityKsMainSignal extends BlockEntityKs<IMainSignalAspect> {
     @Override
     public void configureSignalLights(LightContainer signalLights) {
         signalLights
-                .withLight("braking_distance", SignalLight.whiteLightPx(35f, 96.5f, -8.4f, 1.75f, 1.75f, 0f))
+                .withLight("braking_distance", SignalLight.whiteLightPx(3.5f, 96.5f, -8.4f, 1.75f, 1.75f, 0f))
 
                 .withLight("stop", SignalLight.redLightPx(0f, 93.25f, -8.55f, 2.75f, 2.75f, 0f))
                 .withLight("proceed", SignalLight.greenLightPx(0f, 89.25f, -8.55f, 2.75f, 2.75f, 0f))
 
-                .withLight("aux_0", SignalLight.yellowLightPx(25f, 855f, -84f, 1.75f, 1.75f, 0f))
-                .withLight("aux_1", SignalLight.whiteLightPx(-05f, 855f, -84f, 1.75f, 1.75f, 0f))
-                .withLight("aux_2", SignalLight.yellowLightPx(-35f, 855f, -84f, 1.75f, 1.75f, 0f))
+                .withLight("aux_0", SignalLight.yellowLightPx(2.5f, 85.5f, -8.4f, 1.75f, 1.75f, 0f))
+                .withLight("aux_1", SignalLight.whiteLightPx(-0.5f, 85.5f, -8.4f, 1.75f, 1.75f, 0f))
+                .withLight("aux_2", SignalLight.yellowLightPx(-3.5f, 85.5f, -8.4f, 1.75f, 1.75f, 0f))
 
-                .withLight("aux_3", SignalLight.yellowLightPx(-05f, 825f, -84f, 1.75f, 1.75f, 0f))
+                .withLight("aux_3", SignalLight.yellowLightPx(-0.5f, 82.5f, -8.4f, 1.75f, 1.75f, 0f))
 
-                .withLight("zs1", SignalLight.whiteLightPx(3.5f, 82.5f, -84f, 1.75f, 1.75f, 0f))
+                .withLight("zs1", SignalLight.whiteLightPx(3.5f, 82.5f, -8.4f, 1.75f, 1.75f, 0f))
 
                 .withFadeSeconds(0.1f);
     }
