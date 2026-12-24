@@ -41,3 +41,4 @@ forge*changelog.txt
 **/generated/resources/.cache/
 
 runs/*
+/contentpacks/hungary/runs/junit/junit_jvm_args.txt
