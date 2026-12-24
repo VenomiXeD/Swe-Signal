@@ -39,7 +39,7 @@ public record SemiAuto5Aspect(double currentSpeed, double nextSpeed,
             return;
         }
 
-        if (nextSpeed <= 100) {
+        if (nextSpeed == 100) {
             if (ISignalAspect.blink(seconds))
                 states.powered("l0");
             return;
@@ -49,7 +49,7 @@ public record SemiAuto5Aspect(double currentSpeed, double nextSpeed,
     }
 
     private void handleMainAspect(float seconds, LightContainer states) {
-        if (currentSpeed <= 150)
+        if (currentSpeed <= 100)
             states.powered("l3");
     }
 
