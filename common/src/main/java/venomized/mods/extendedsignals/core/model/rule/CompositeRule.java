@@ -6,6 +6,7 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.Tag;
 
+import java.util.Collections;
 import java.util.List;
 
 public abstract class CompositeRule<S extends IRule> extends Rule<S> implements ICompositeRule {
@@ -35,6 +36,11 @@ public abstract class CompositeRule<S extends IRule> extends Rule<S> implements 
         children.remove(index);
     }
 
+    public CompositeRule<S> withRules(Rule<?>... rules) {
+        Collections.addAll(children, rules);
+        return this;
+    }
+
     public CompositeRule(RuleType<S> selfRuleType) {
         super(selfRuleType);
     }
@@ -44,7 +50,6 @@ public abstract class CompositeRule<S extends IRule> extends Rule<S> implements 
      */
     @Override
     public void writeToNbt(CompoundTag tag) {
-        super.writeToNbt(tag);
         ListTag listTag = new ListTag();
         for (IRule rule : children()) {
             listTag.add(Rules.serialize(rule));
@@ -57,7 +62,6 @@ public abstract class CompositeRule<S extends IRule> extends Rule<S> implements 
      */
     @Override
     public void readFromNbt(CompoundTag tag) {
-        super.readFromNbt(tag);
         children.clear();
         NBTHelper.iterateCompoundList(tag.getList("rules", Tag.TAG_COMPOUND), ruleNBT -> children.add(IRule.deserialize(ruleNBT)));
     }

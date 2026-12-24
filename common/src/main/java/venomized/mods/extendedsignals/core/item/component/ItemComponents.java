@@ -11,6 +11,7 @@ public class ItemComponents {
             DataComponentType
                     .<RuleComponent>builder()
                     .persistent(RuleComponent.CODEC)
+                    .networkSynchronized(RuleComponent.STREAM_CODEC)
                     ::build
     );
 

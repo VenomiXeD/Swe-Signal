@@ -9,10 +9,10 @@ import venomized.mods.extendedsignals.core.model.rule.Rules;
 public class RuleTests {
     @Test
     void test_composable_rules_serialize_count() {
-        ConstantRule constantRule0 = Rules.RULE_CONSTANT.create();
-        ConstantRule constantRule1 = Rules.RULE_CONSTANT.create();
+        ConstantRule constantRule0 = Rules.RULE_CONSTANT.createRule();
+        ConstantRule constantRule1 = Rules.RULE_CONSTANT.createRule();
 
-        AndRule originalAnd = Rules.RULE_AND.create();
+        AndRule originalAnd = Rules.RULE_AND.createRule();
         originalAnd.addRule(constantRule0);
         originalAnd.addRule(constantRule1);
 

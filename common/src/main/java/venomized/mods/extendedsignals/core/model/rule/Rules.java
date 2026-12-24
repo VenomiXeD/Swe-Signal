@@ -6,11 +6,16 @@ import it.unimi.dsi.fastutil.objects.Object2ReferenceArrayMap;
 import it.unimi.dsi.fastutil.objects.ReferenceArrayList;
 import net.createmod.catnip.nbt.NBTHelper;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.resources.ResourceLocation;
+import venomized.mods.extendedsignals.core.client.ui.rule.IRuleWidgetBuilder;
+import venomized.mods.extendedsignals.core.client.ui.rule.widgets.AndRuleWidget;
 
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
+import java.util.function.Supplier;
 
 public class Rules {
     private static final Map<ResourceLocation, RuleType<?>> RULES = new Object2ReferenceArrayMap<>();
@@ -22,31 +27,37 @@ public class Rules {
         return rule;
     }
 
-    public static <T extends IRule> RuleType<T> registerRule(ResourceLocation id, IRuleFactory<T> factory) {
-        return registerRule(new RuleType<>(id, factory));
+    public static <T extends IRule> RuleType<T> registerRule(ResourceLocation id, IRuleFactory<T> factory, Supplier<IRuleWidgetBuilder<T>> builder) {
+        return registerRule(new RuleType<>(id, factory, builder));
     }
 
-    static <T extends IRule> RuleType<T> registerRule(String name, IRuleFactory<T> factory) {
-        return registerRule(ResourceLocation.fromNamespaceAndPath("extended_signals", name), factory);
+    private static <T extends IRule> RuleType<T> registerRule(String name, IRuleFactory<T> factory, Supplier<IRuleWidgetBuilder<T>> builder) {
+        return registerRule(ResourceLocation.fromNamespaceAndPath("extended_signals", name), factory, builder);
     }
 
     public static RuleType<?> getRule(ResourceLocation id) {
         return Objects.requireNonNull(RULES.get(id));
     }
 
-    public static RuleType<EmptyRule> RULE_EMPTY = registerRule("empty", EmptyRule::new);
-    public static RuleType<ConstantRule> RULE_CONSTANT = registerRule("constant", ConstantRule::new);
-    public static RuleType<NotRule> RULE_NOT = registerRule("invert", NotRule::new);
-    public static RuleType<AndRule> RULE_AND = registerRule("and", AndRule::new);
-    public static RuleType<OrRule> RULE_OR = registerRule("or", OrRule::new);
+    public static RuleType<EmptyRule> RULE_EMPTY = registerRule("empty", EmptyRule::new, null);
+    public static RuleType<ConstantRule> RULE_CONSTANT = registerRule("constant", ConstantRule::new, null);
+    public static RuleType<NotRule> RULE_NOT = registerRule("invert", NotRule::new, null);
+    public static RuleType<AndRule> RULE_AND = registerRule("and", AndRule::new, AndRuleWidget::new);
+    public static RuleType<OrRule> RULE_OR = registerRule("or", OrRule::new, null);
 
-    public static RuleType<PathLabelRule> RULE_PATH_LABEL = registerRule("path", PathLabelRule::new);
-    public static RuleType<CartCountRule> RULE_CART_COUNT = registerRule("cart_count", CartCountRule::new);
+    public static RuleType<PathLabelRule> RULE_PATH_LABEL = registerRule("path", PathLabelRule::new, null);
+    public static RuleType<CartCountRule> RULE_CART_COUNT = registerRule("cart_count", CartCountRule::new, null);
 
     public static final Codec<IRule> CODEC = RecordCodecBuilder.create(instance ->
             instance.group(
                     CompoundTag.CODEC.fieldOf("rule").forGetter(IRule::serialize)
-            ).apply(instance, IRule::deserialize));
+            ).apply(instance, IRule::deserialize)
+    );
+
+    public static final StreamCodec<FriendlyByteBuf, IRule> STREAM_CODEC = StreamCodec.of(
+            (b, v) -> b.writeNbt(v.serialize()),
+            (b) -> Rules.deserialize(b.readNbt())
+    );
 
     public static CompoundTag serialize(IRule instance) {
         CompoundTag serialized = new CompoundTag();
@@ -63,22 +74,22 @@ public class Rules {
         ResourceLocation id = NBTHelper.readResourceLocation(nbt, "type");
         CompoundTag data = nbt.getCompound("data");
 
-        IRule instance = getRule(id).create();
+        IRule instance = getRule(id).createRule();
         instance.readFromNbt(data);
         return instance;
     }
 
-    public static List<RuleGraphEntry> flatten(IRule instance) {
-        List<RuleGraphEntry> entries = new ReferenceArrayList<>();
+    public static List<RuleTreeEntry<? extends IRule>> flatten(IRule instance) {
+        List<RuleTreeEntry<?>> entries = new ReferenceArrayList<>();
         innerFlatten(instance, 0, entries);
 
         return entries;
     }
 
-    private static void innerFlatten(IRule instance, int currentDepth, List<RuleGraphEntry> result) {
+    private static void innerFlatten(IRule instance, int currentDepth, List<RuleTreeEntry<?>> result) {
         if (instance == null)
             return;
-        result.add(new RuleGraphEntry(instance, currentDepth));
+        result.add(new RuleTreeEntry<>(instance, currentDepth));
         if (instance instanceof ICompositeRule compositeRule) {
             for (IRule child : compositeRule.children()) {
                 innerFlatten(child, currentDepth + 1, result);
@@ -86,6 +97,6 @@ public class Rules {
         }
     }
 
-    public record RuleGraphEntry(IRule ruleInstance, int nesting) {
+    public record RuleTreeEntry<T extends IRule>(T ruleInstance, int nesting) {
     }
 }

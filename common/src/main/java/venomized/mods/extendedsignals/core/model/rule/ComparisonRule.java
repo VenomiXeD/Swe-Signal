@@ -20,7 +20,6 @@ public abstract class ComparisonRule<S extends IRule> extends Rule<S> {
      */
     @Override
     public void writeToNbt(CompoundTag tag) {
-        super.writeToNbt(tag);
         NBTHelper.writeEnum(tag, "comparison_operator", getComparisonOperator());
     }
 
@@ -29,7 +28,6 @@ public abstract class ComparisonRule<S extends IRule> extends Rule<S> {
      */
     @Override
     public void readFromNbt(CompoundTag tag) {
-        super.readFromNbt(tag);
         setComparisonOperator(NBTHelper.readEnum(tag, "comparison_operator", ComparisonOperator.class));
     }
 }

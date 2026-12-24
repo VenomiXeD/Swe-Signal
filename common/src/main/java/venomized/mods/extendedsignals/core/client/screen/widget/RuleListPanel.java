@@ -25,15 +25,15 @@ public class RuleListPanel extends ScrollPanel {
 
     public RuleListPanel(IRule rootRule, Minecraft client, int width, int height, int top, int left) {
         super(client, width, height, top, left);
-        this.root = Rules.RULE_AND.create();
-        ((AndRule) root).addRule(Rules.RULE_PATH_LABEL.create());
-        ((AndRule) root).addRule(Rules.RULE_PATH_LABEL.create());
+        this.root = Rules.RULE_AND.createRule();
+        ((AndRule) root).addRule(Rules.RULE_PATH_LABEL.createRule());
+        ((AndRule) root).addRule(Rules.RULE_PATH_LABEL.createRule());
 
         initializeEditor();
     }
 
     private void initializeEditor() {
-        List<Rules.RuleGraphEntry> flattenedView = Rules.flatten(root);
+        List<Rules.RuleTreeEntry<?>> flattenedView = Rules.flatten(root);
         flattenedView.forEach(entry -> {
             EditBox b;
             elements.add(b = new EditBox(
