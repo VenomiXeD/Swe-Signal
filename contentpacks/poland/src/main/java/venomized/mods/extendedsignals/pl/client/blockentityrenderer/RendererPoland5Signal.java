@@ -33,8 +33,8 @@ public class RendererPoland5Signal extends RendererSignal<BlockEntitySignal<IMai
             return;
         }
         double xOffset = switch (blockEntity.variantData().getVariants().get(selectedVariant).key()) {
-            case "left" -> -LIGHTBAR_SIDE_OFFSET;
-            case "right" -> LIGHTBAR_SIDE_OFFSET;
+            case "left" -> LIGHTBAR_SIDE_OFFSET;
+            case "right" -> -LIGHTBAR_SIDE_OFFSET;
             default -> 0d;
         };
         boolean doubleLightbar = blockEntity.variantData().getCheckboxOptionsTicked().contains("double_lightbar");

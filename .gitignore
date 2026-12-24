@@ -41,3 +41,9 @@ forge*changelog.txt
 **/generated/resources/.cache/
 
 runs/*
+/contentpacks/hungary/runs/junit/junit_jvm_args.txt
+/common/runs/junit/junit_jvm_args.txt
+/contentpacks/germany/runs/junit/junit_jvm_args.txt
+/contentpacks/netherlands/runs/junit/junit_jvm_args.txt
+/contentpacks/poland/runs/junit/junit_jvm_args.txt
+/contentpacks/sweden/runs/junit/junit_jvm_args.txt
