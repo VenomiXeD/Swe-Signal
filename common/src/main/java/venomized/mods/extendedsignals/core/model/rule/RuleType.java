@@ -10,20 +10,20 @@ import java.util.function.Supplier;
 public record RuleType<T extends IRule>(
         ResourceLocation id,
         IRuleFactory<T> ruleFactory,
-        Supplier<IRuleWidgetBuilder<T>> ruleWidgetBuilder
+        Supplier<Supplier<IRuleWidgetBuilder<T>>> ruleWidgetBuilder
 ) implements Supplier<T> {
     public T createRule() {
         return ruleFactory.create(this);
     }
 
     public void createWidget(IRuleWidgetBuilderContext context, IRule instance) {
-        if (ruleWidgetBuilder == null || ruleWidgetBuilder.get() == null) {
+        if (ruleWidgetBuilder == null || ruleWidgetBuilder.get() == null || ruleWidgetBuilder.get().get() == null) {
             ExtendedSignals.LOGGER.error("Rule Widget Builder or Rule Factory is null");
             return;
         }
 
         //noinspection unchecked
-        ruleWidgetBuilder.get().build(context, (T) instance);
+        ruleWidgetBuilder.get().get().build(context, (T) instance);
     }
 
 

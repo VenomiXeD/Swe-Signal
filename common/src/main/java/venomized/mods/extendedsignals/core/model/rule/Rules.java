@@ -27,11 +27,11 @@ public class Rules {
         return rule;
     }
 
-    public static <T extends IRule> RuleType<T> registerRule(ResourceLocation id, IRuleFactory<T> factory, Supplier<IRuleWidgetBuilder<T>> builder) {
+    public static <T extends IRule> RuleType<T> registerRule(ResourceLocation id, IRuleFactory<T> factory, Supplier<Supplier<IRuleWidgetBuilder<T>>> builder) {
         return registerRule(new RuleType<>(id, factory, builder));
     }
 
-    private static <T extends IRule> RuleType<T> registerRule(String name, IRuleFactory<T> factory, Supplier<IRuleWidgetBuilder<T>> builder) {
+    private static <T extends IRule> RuleType<T> registerRule(String name, IRuleFactory<T> factory, Supplier<Supplier<IRuleWidgetBuilder<T>>> builder) {
         return registerRule(ResourceLocation.fromNamespaceAndPath("extended_signals", name), factory, builder);
     }
 
@@ -42,7 +42,7 @@ public class Rules {
     public static RuleType<EmptyRule> RULE_EMPTY = registerRule("empty", EmptyRule::new, null);
     public static RuleType<ConstantRule> RULE_CONSTANT = registerRule("constant", ConstantRule::new, null);
     public static RuleType<NotRule> RULE_NOT = registerRule("invert", NotRule::new, null);
-    public static RuleType<AndRule> RULE_AND = registerRule("and", AndRule::new, AndRuleWidget::new);
+    public static RuleType<AndRule> RULE_AND = registerRule("and", AndRule::new, () -> AndRuleWidget::new);
     public static RuleType<OrRule> RULE_OR = registerRule("or", OrRule::new, null);
 
     public static RuleType<PathLabelRule> RULE_PATH_LABEL = registerRule("path", PathLabelRule::new, null);
@@ -66,6 +66,7 @@ public class Rules {
         CompoundTag ruleData = new CompoundTag();
         instance.writeToNbt(ruleData);
         serialized.put("data", ruleData);
+
 
         return serialized;
     }
