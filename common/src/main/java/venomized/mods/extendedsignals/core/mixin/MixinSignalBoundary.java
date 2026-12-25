@@ -397,7 +397,7 @@ public abstract class MixinSignalBoundary extends TrackEdgePoint implements ISig
         final UUID nextPoint = extendedSignals$nextSignalBoundaryEdgePointId.get(front);
         final boolean nextFront = extendedSignals$nextSignalBoundaryEdgePointFront.get(front);
 
-        boolean proceed = cachedStates.get(front) == SignalBlockEntity.SignalState.GREEN;
+        boolean proceed = cachedStates.get(front) != SignalBlockEntity.SignalState.RED;
         // cachedStates.get(front)== SignalBlockEntity.SignalState.GREEN
         extendedSignals$blockSignalState.set(front, ExtendedSignals.serverNetworkCache().prepareModification(this.id, front)
                 .setJourneyPermitted(proceed)
@@ -440,6 +440,7 @@ public abstract class MixinSignalBoundary extends TrackEdgePoint implements ISig
     @Override
     public void onSignalScout(Direction.AxisDirection direction, SignalStateNode newState, Train train, double distance) {
         extendedSignals$ticksUntilFallbackAutoBlockMode.set(direction == Direction.AxisDirection.POSITIVE, 20);
+        ISignal.super.onSignalScout(direction, newState, train, distance);
     }
 
     /**

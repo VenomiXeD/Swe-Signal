@@ -65,6 +65,7 @@ public class ExtendedSignalsNetworking {
         CHANNEL = event.registrar(NET_VERSION);
         registerClientBoundPackets();
         registerServerBoundPackets();
+        registerDualBoundPackets();
     }
 
     private static void registerServerBoundPackets() {
@@ -120,6 +121,9 @@ public class ExtendedSignalsNetworking {
                 ClientBoundMiscTrainDataPacket.CODEC,
                 ClientBoundMiscTrainDataPacket::handle
         );
+    }
+
+    private static void registerDualBoundPackets() {
         CHANNEL.playBidirectional(
                 DualBoundSyncISignalEdgePointExtraData.TYPE,
                 DualBoundSyncISignalEdgePointExtraData.CODEC,
