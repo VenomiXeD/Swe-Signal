@@ -1,4 +1,4 @@
-package venomized.mods.extendedsignals.pl.blockentity.signals;
+package venomized.mods.extendedsignals.pl.block.entity.signals;
 
 import dev.engine_room.flywheel.lib.model.baked.PartialModel;
 import net.minecraft.core.BlockPos;
@@ -7,8 +7,8 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import org.jetbrains.annotations.NotNull;
-import venomized.mods.extendedsignals.core.blockentity.LightContainer;
-import venomized.mods.extendedsignals.core.blockentity.VariantData;
+import venomized.mods.extendedsignals.core.block.entity.LightContainer;
+import venomized.mods.extendedsignals.core.block.entity.VariantData;
 import venomized.mods.extendedsignals.core.client.blockentityrenderer.SignalLight;
 import venomized.mods.extendedsignals.core.signalling.IMainSignalAspect;
 import venomized.mods.extendedsignals.core.signalling.SignalStateNode;
@@ -74,11 +74,11 @@ public class BlockEntityDistant2Signal extends BlockEntityPolandSignal<IMainSign
      */
     @Override
     public void configureSignalLights(LightContainer signalLights) {
-        final double z = -1.715d;
+        final float z = -1.715f;
         final float d = 2.95f;
         signalLights
-                .withLight("green", SignalLight.greenLightPx(0d, 79.15d, z, d, d, 0f))
-                .withLight("yellow", SignalLight.yellowLightPx(0d, 73.55d, z, d, d, 0f));
+                .withLight("green", SignalLight.greenLightPx(0f, 79.15f, z, d, d, 0f))
+                .withLight("yellow", SignalLight.yellowLightPx(0f, 73.55f, z, d, d, 0f));
 
     }
 
