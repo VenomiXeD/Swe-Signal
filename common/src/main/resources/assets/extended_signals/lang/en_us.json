@@ -97,5 +97,8 @@
   "train_map.extended_signals.signal.signalling_mode.block": "Block",
   "screens.extended_signals.create_signal.signal_label.label": "Signal Label",
   "menu.extended_signals.create_signal.title": "Signal: %s",
-  "train_map.extended_signals.signal.label.blank": "[Unlabeled]"
+  "train_map.extended_signals.signal.label.blank": "[Unlabeled]",
+  "screens.extended_signals.create_signal.reversion.label": "Reversion Delay",
+  "screens.extended_signals.create_signal.signal_label.tooltip": "A Label for this Signal, will be displayed on the map and can also be used for conditional signalling.",
+  "screens.extended_signals.create_signal.reversion.tooltip": "Ticks until the signal reverts to stop after a train has passed. -1 defaults to server config value."
 }

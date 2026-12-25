@@ -3,6 +3,7 @@ package venomized.mods.extendedsignals.core.network.packets;
 import com.simibubi.create.Create;
 import com.simibubi.create.content.trains.graph.EdgePointType;
 import com.simibubi.create.content.trains.graph.TrackGraph;
+import io.netty.util.Signal;
 import net.minecraft.core.UUIDUtil;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
@@ -19,8 +20,11 @@ import java.util.UUID;
 
 // ugly packet but it works
 public record DualBoundSyncISignalEdgePointExtraData(ResourceLocation edgePointTypeId, UUID point, boolean front,
-                                                     boolean mainSignal, boolean blockSignal,
-                                                     String signalLabel) implements CustomPacketPayload {
+                                                     SignalFlags flags) implements CustomPacketPayload {
+    public DualBoundSyncISignalEdgePointExtraData(ResourceLocation edgePointTypeId, UUID point, boolean front, boolean mainSignal, boolean blockSignal, int reversionDelay, String signalLabel) {
+        this(edgePointTypeId, point, front, new SignalFlags(mainSignal, blockSignal, reversionDelay, signalLabel));
+    }
+
     public static final Type<DualBoundSyncISignalEdgePointExtraData> TYPE = new Type<>(ExtendedSignals.res(DualBoundSyncISignalEdgePointExtraData.class.getSimpleName().toLowerCase(Locale.ROOT)));
 
     public static StreamCodec<FriendlyByteBuf, DualBoundSyncISignalEdgePointExtraData> CODEC = StreamCodec.composite(
@@ -30,14 +34,26 @@ public record DualBoundSyncISignalEdgePointExtraData(ResourceLocation edgePointT
             DualBoundSyncISignalEdgePointExtraData::point,
             ByteBufCodecs.BOOL,
             DualBoundSyncISignalEdgePointExtraData::front,
-            ByteBufCodecs.BOOL,
-            DualBoundSyncISignalEdgePointExtraData::mainSignal,
-            ByteBufCodecs.BOOL,
-            DualBoundSyncISignalEdgePointExtraData::blockSignal,
-            ByteBufCodecs.STRING_UTF8,
-            DualBoundSyncISignalEdgePointExtraData::signalLabel,
+            SignalFlags.STREAM_CODEC,
+            DualBoundSyncISignalEdgePointExtraData::flags,
             DualBoundSyncISignalEdgePointExtraData::new
     );
+
+    public record SignalFlags(boolean mainSignal, boolean blockSignal, int reversionDelay,
+                              String signalLabel) {
+
+        public static StreamCodec<FriendlyByteBuf, SignalFlags> STREAM_CODEC = StreamCodec.composite(
+                ByteBufCodecs.BOOL,
+                SignalFlags::mainSignal,
+                ByteBufCodecs.BOOL,
+                SignalFlags::blockSignal,
+                ByteBufCodecs.INT,
+                SignalFlags::reversionDelay,
+                ByteBufCodecs.STRING_UTF8,
+                SignalFlags::signalLabel,
+                SignalFlags::new
+        );
+    }
 
     /**
      * @return
@@ -50,11 +66,13 @@ public record DualBoundSyncISignalEdgePointExtraData(ResourceLocation edgePointT
     public void handle(final IPayloadContext context) {
         Level level = context.player().level();
 
+        SignalFlags flags = this.flags();
         for (TrackGraph trackGraph : Create.RAILWAYS.sided(level).trackNetworks.values()) {
             if (trackGraph.getPoint(EdgePointType.TYPES.get(edgePointTypeId), point) instanceof ISignal signalPoint) {
-                signalPoint.setMainSignal(level, front, mainSignal);
-                signalPoint.setBlockSignalMode(level, front, blockSignal);
-                signalPoint.setSignalLabel(level, front, signalLabel);
+                signalPoint.setMainSignal(level, front, flags.mainSignal());
+                signalPoint.setBlockSignalMode(level, front, flags.blockSignal());
+                signalPoint.setReversionDelay(level, front, flags.reversionDelay());
+                signalPoint.setSignalLabel(level, front, flags.signalLabel());
                 return;
             }
         }

@@ -190,8 +190,12 @@ public abstract class MixinTrain implements ITrainDoorData, ITrain {
                     .getSecond());// Objects.equals(enteringGroup, signalBoundary.groups.getFirst());
 
             if (trackEdgePoint instanceof IExtendedEdgePoint signalBoundary) {
+                int delay = signalBoundary instanceof ISignal isignal ? isignal.reversionDelay(front) : ExtendedSignalsConfig.SERVER.signalPassedStateChangeDelay.getAsInt();
+                if (delay <= -1)
+                    delay = ExtendedSignalsConfig.SERVER.signalPassedStateChangeDelay.getAsInt();
+
                 extendedSignals$backDelayedOnCrossedTriggering.add(
-                        new DelayedSignalCrossTrigger(ExtendedSignalsConfig.SERVER.signalPassedStateChangeDelay.getAsInt(), front, signalBoundary)
+                        new DelayedSignalCrossTrigger(delay, front, signalBoundary)
                 );
             }
 

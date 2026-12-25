@@ -81,6 +81,15 @@ public class RepeaterSignalEdgePoint extends DirectionalEdgePoint<RepeaterSignal
         this.signalLabel = signalLabel.strip();
     }
 
+    /**
+     * @param level
+     * @param front
+     * @param reversionDelay
+     */
+    @Override
+    public void setReversionDelay(LevelAccessor level, boolean front, int reversionDelay) {
+    }
+
     private void resyncExtraData(LevelAccessor level, boolean front) {
         if (level.isClientSide()) {
             return;
@@ -89,7 +98,7 @@ public class RepeaterSignalEdgePoint extends DirectionalEdgePoint<RepeaterSignal
         PacketDistributor.sendToAllPlayers(new DualBoundSyncISignalEdgePointExtraData(
                 getType().getId(),
                 getId(),
-                front, false, false, signalLabel
+                front, false, false, -1, signalLabel
         ));
     }
 

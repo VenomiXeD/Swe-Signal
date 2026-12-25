@@ -9,7 +9,9 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Inventory;
 import net.neoforged.neoforge.network.PacketDistributor;
+import org.apache.commons.lang3.math.NumberUtils;
 import venomized.mods.extendedsignals.core.ExtendedSignals;
+import venomized.mods.extendedsignals.core.client.screen.widget.NumericEditBox;
 import venomized.mods.extendedsignals.core.create.tracks.points.ISignal;
 import venomized.mods.extendedsignals.core.menu.MenuCreateSignal;
 import venomized.mods.extendedsignals.core.network.packets.DualBoundSyncISignalEdgePointExtraData;
@@ -19,6 +21,7 @@ public class ScreenCreateSignal extends AbstractContainerScreen<MenuCreateSignal
     private Checkbox checkboxBlockSignal;
 
     private EditBox editBoxSignalLabel;
+    private NumericEditBox editBoxReversionDelay;
 
     private static final ResourceLocation CONTAINER_TEX = ExtendedSignals.res("textures/gui/container/create_signal.png");
 
@@ -36,7 +39,7 @@ public class ScreenCreateSignal extends AbstractContainerScreen<MenuCreateSignal
     @Override
     protected void init() {
         imageWidth = 176;
-        imageHeight = 111;
+        imageHeight = 139;
         super.init();
 
         int i = leftPos + 8;
@@ -69,10 +72,31 @@ public class ScreenCreateSignal extends AbstractContainerScreen<MenuCreateSignal
         editBoxSignalLabel = addRenderableWidget(
                 new EditBox(minecraft.font, i, j, imageWidth - 8 - 8, 16, Component.empty())
         );
+        j += 8 + 8 + 4;
+        editBoxSignalLabel.setValue(((ISignal) menu.getSignalBlockEntity().edgePoint.getEdgePoint()).signalLabel(front()));
+        editBoxSignalLabel.setTooltip(Tooltip.create(Component.translatable("screens.extended_signals.create_signal.signal_label.tooltip")));
+        editBoxSignalLabel.setResponder(this::onSignalLabelChanged);
+
+        addRenderableWidget(new StringWidget(i, j, imageWidth - 8 - 8, 16, Component.translatable("screens.extended_signals.create_signal.reversion.label"), minecraft.font).alignLeft());
+        j += 8 + 8;
+
+        editBoxReversionDelay = addRenderableWidget(
+                new NumericEditBox(minecraft.font, i, j, imageWidth - 8 - 8, 16, Component.empty())
+        );
         j += 8 + 8 + 8;
 
-        editBoxSignalLabel.setValue(((ISignal) menu.getSignalBlockEntity().edgePoint.getEdgePoint()).signalLabel(front()));
-        editBoxSignalLabel.setResponder(this::onSignalLabelChanged);
+        editBoxReversionDelay.setValue(String.valueOf(((ISignal) menu.getSignalBlockEntity().edgePoint.getEdgePoint()).reversionDelay(front())));
+        editBoxReversionDelay.setTooltip(Tooltip.create(Component.translatable("screens.extended_signals.create_signal.reversion.tooltip")));
+        editBoxReversionDelay.setResponder(this::onSignalReversionChanged);
+    }
+
+    private void onSignalReversionChanged(String s) {
+        int delay = NumberUtils.toInt(s, -1);
+
+        ISignal signal = (ISignal) menu.getSignalBlockEntity().edgePoint.getEdgePoint();
+        signal.setReversionDelay(minecraft.level, front(), delay);
+
+        syncToServer();
     }
 
     private void onSignalLabelChanged(String s) {
@@ -104,6 +128,7 @@ public class ScreenCreateSignal extends AbstractContainerScreen<MenuCreateSignal
                 front(),
                 signal.isMainSignal(front()),
                 signal.isBlockSignalMode(front()),
+                signal.reversionDelay(front()),
                 signal.signalLabel(front())
         ));
     }

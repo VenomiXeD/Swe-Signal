@@ -5,6 +5,7 @@ import com.simibubi.create.content.trains.signal.TrackEdgePoint;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.LevelAccessor;
 import venomized.mods.extendedsignals.core.ExtendedSignals;
+import venomized.mods.extendedsignals.core.ExtendedSignalsConfig;
 import venomized.mods.extendedsignals.core.signalling.SignalStateNode;
 
 public interface ISignal extends IExtendedEdgePoint {
@@ -23,6 +24,12 @@ public interface ISignal extends IExtendedEdgePoint {
     String signalLabel(boolean front);
 
     void setSignalLabel(LevelAccessor level, boolean front, String signalLabel);
+
+    default int reversionDelay(boolean front) {
+        return ExtendedSignalsConfig.SERVER.signalPassedStateChangeDelay.getAsInt();
+    }
+
+    void setReversionDelay(LevelAccessor level, boolean front, int reversionDelay);
 
     /**
      * @param direction
