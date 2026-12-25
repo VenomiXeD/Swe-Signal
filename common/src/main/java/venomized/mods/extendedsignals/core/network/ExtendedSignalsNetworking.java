@@ -120,10 +120,10 @@ public class ExtendedSignalsNetworking {
                 ClientBoundMiscTrainDataPacket.CODEC,
                 ClientBoundMiscTrainDataPacket::handle
         );
-        CHANNEL.playToClient(
-                ClientBoundUpdateMainSignalEdgePointTagPacket.TYPE,
-                ClientBoundUpdateMainSignalEdgePointTagPacket.CODEC,
-                ClientBoundUpdateMainSignalEdgePointTagPacket::handle
+        CHANNEL.playBidirectional(
+                DualBoundSyncISignalEdgePointExtraData.TYPE,
+                DualBoundSyncISignalEdgePointExtraData.CODEC,
+                DualBoundSyncISignalEdgePointExtraData::handle
         );
     }
 }

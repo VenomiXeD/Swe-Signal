@@ -3,6 +3,7 @@ package venomized.mods.extendedsignals.core.create.tracks.points;
 import com.simibubi.create.content.trains.entity.Train;
 import com.simibubi.create.content.trains.signal.TrackEdgePoint;
 import net.minecraft.core.Direction;
+import net.minecraft.world.level.LevelAccessor;
 import venomized.mods.extendedsignals.core.ExtendedSignals;
 import venomized.mods.extendedsignals.core.signalling.SignalStateNode;
 
@@ -13,11 +14,15 @@ public interface ISignal extends IExtendedEdgePoint {
         return true;
     } // TODO: Allow signals to determine if they're a distant signal too
 
-    void setMainSignal(boolean front, boolean mainSignal);
+    void setMainSignal(LevelAccessor level, boolean front, boolean mainSignal);
 
     boolean isBlockSignalMode(boolean front);
 
-    void setBlockSignalMode(boolean front, boolean blockSignalMode);
+    void setBlockSignalMode(LevelAccessor level, boolean front, boolean blockSignalMode);
+
+    String signalLabel(boolean front);
+
+    void setSignalLabel(LevelAccessor level, boolean front, String signalLabel);
 
     /**
      * @param direction

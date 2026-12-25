@@ -3,7 +3,7 @@ package venomized.mods.extendedsignals.core.block.entity;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.item.context.UseOnContext;
 
-public interface ISignalTunerToolable {
+public interface ISignalItemInteractable {
     default boolean isSource() {
         return true;
     }
@@ -20,7 +20,7 @@ public interface ISignalTunerToolable {
      * @param useContext
      * @return
      */
-    default InteractionResult sourceBindingToReader(ISignalTunerToolable sourceBlockEntity, SignalTunerMode mode, UseOnContext useContext) {
+    default InteractionResult sourceBindingToReader(ISignalItemInteractable sourceBlockEntity, SignalTunerMode mode, UseOnContext useContext) {
         return InteractionResult.PASS;
     }
 
@@ -31,7 +31,7 @@ public interface ISignalTunerToolable {
      * @param mode
      * @param useContext
      */
-    default InteractionResult readerBindingToSource(ISignalTunerToolable targetBlockEntity, SignalTunerMode mode, UseOnContext useContext) {
+    default InteractionResult readerBindingToSource(ISignalItemInteractable targetBlockEntity, SignalTunerMode mode, UseOnContext useContext) {
         return InteractionResult.PASS;
     }
 

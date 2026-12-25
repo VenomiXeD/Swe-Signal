@@ -1,0 +1,147 @@
+package venomized.mods.extendedsignals.core.client.screen;
+
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.components.*;
+import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
+import net.minecraft.core.Direction;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.entity.player.Inventory;
+import net.neoforged.neoforge.network.PacketDistributor;
+import venomized.mods.extendedsignals.core.ExtendedSignals;
+import venomized.mods.extendedsignals.core.create.tracks.points.ISignal;
+import venomized.mods.extendedsignals.core.menu.MenuCreateSignal;
+import venomized.mods.extendedsignals.core.network.packets.DualBoundSyncISignalEdgePointExtraData;
+
+public class ScreenCreateSignal extends AbstractContainerScreen<MenuCreateSignal> {
+    private Checkbox checkboxPropogateSignal;
+    private Checkbox checkboxBlockSignal;
+
+    private EditBox editBoxSignalLabel;
+
+    private static final ResourceLocation CONTAINER_TEX = ExtendedSignals.res("textures/gui/container/create_signal.png");
+
+    public ScreenCreateSignal(MenuCreateSignal menu, Inventory playerInventory, Component title) {
+        super(menu, playerInventory, title);
+    }
+
+    private boolean front() {
+        return menu.getSignalBlockEntity().edgePoint.getTargetDirection() == Direction.AxisDirection.POSITIVE;
+    }
+
+    /**
+     *
+     */
+    @Override
+    protected void init() {
+        imageWidth = 176;
+        imageHeight = 111;
+        super.init();
+
+        int i = leftPos + 8;
+        int j = topPos + 8 + 8 + 4;
+
+        checkboxPropogateSignal = addRenderableWidget(
+                Checkbox.builder(Component.translatable("screens.extended_signals.create_signal.propogate_signal"), minecraft.font)
+                        .pos(i, j)
+                        .tooltip(Tooltip.create(Component.translatable("screens.extended_signals.create_signal.propogate_signal.tooltip")))
+                        .onValueChange(this::onPropogateSignalChanged)
+                        .selected(((ISignal) menu.getSignalBlockEntity().edgePoint.getEdgePoint()).isMainSignal(front()))
+                        .build()
+        );
+        j += 8 + 8 + 8;
+
+        checkboxBlockSignal = addRenderableWidget(
+                Checkbox.builder(Component.translatable("screens.extended_signals.create_signal.block_signal"), minecraft.font)
+                        .pos(i, j)
+                        .tooltip(Tooltip.create(Component.translatable("screens.extended_signals.create_signal.block_signal.tooltip")))
+                        .onValueChange(this::onBlockSignalChanged)
+                        .selected(((ISignal) menu.getSignalBlockEntity().edgePoint.getEdgePoint()).isBlockSignalMode(front()))
+                        .build()
+        );
+        j += 8 + 8 + 4;
+
+
+        addRenderableWidget(new StringWidget(i, j, imageWidth - 8 - 8, 16, Component.translatable("screens.extended_signals.create_signal.signal_label.label"), minecraft.font).alignLeft());
+        j += 8 + 8;
+
+        editBoxSignalLabel = addRenderableWidget(
+                new EditBox(minecraft.font, i, j, imageWidth - 8 - 8, 16, Component.empty())
+        );
+        j += 8 + 8 + 8;
+
+        editBoxSignalLabel.setValue(((ISignal) menu.getSignalBlockEntity().edgePoint.getEdgePoint()).signalLabel(front()));
+        editBoxSignalLabel.setResponder(this::onSignalLabelChanged);
+    }
+
+    private void onSignalLabelChanged(String s) {
+        ISignal signal = (ISignal) menu.getSignalBlockEntity().edgePoint.getEdgePoint();
+        signal.setSignalLabel(minecraft.level, front(), s);
+
+        syncToServer();
+    }
+
+    private void onBlockSignalChanged(Checkbox checkbox, boolean b) {
+        ISignal signal = (ISignal) menu.getSignalBlockEntity().edgePoint.getEdgePoint();
+        signal.setBlockSignalMode(minecraft.level, front(), b);
+
+        syncToServer();
+    }
+
+    private void onPropogateSignalChanged(Checkbox checkbox, boolean b) {
+        ISignal signal = (ISignal) menu.getSignalBlockEntity().edgePoint.getEdgePoint();
+        signal.setMainSignal(minecraft.level, front(), b);
+
+        syncToServer();
+    }
+
+    private void syncToServer() {
+        ISignal signal = (ISignal) menu.getSignalBlockEntity().edgePoint.getEdgePoint();
+        PacketDistributor.sendToServer(new DualBoundSyncISignalEdgePointExtraData(
+                menu.getSignalBlockEntity().edgePoint.getEdgePoint().getType().getId(),
+                menu.getSignalBlockEntity().edgePoint.getEdgePoint().id,
+                front(),
+                signal.isMainSignal(front()),
+                signal.isBlockSignalMode(front()),
+                signal.signalLabel(front())
+        ));
+    }
+
+    /**
+     * @param guiGraphics
+     * @param mouseX
+     * @param mouseY
+     */
+    @Override
+    protected void renderLabels(GuiGraphics guiGraphics, int mouseX, int mouseY) {
+        guiGraphics.drawString(this.font, this.title, this.titleLabelX, this.titleLabelY, 4210752, false);
+    }
+
+    /**
+     * @param guiGraphics
+     * @param partialTick
+     * @param mouseX
+     * @param mouseY
+     */
+    @Override
+    protected void renderBg(GuiGraphics guiGraphics, float partialTick, int mouseX, int mouseY) {
+        guiGraphics.blit(CONTAINER_TEX, leftPos, topPos, 0, 0, imageWidth, imageHeight);
+    }
+
+
+    /**
+     * @param keyCode   the key code of the pressed key.
+     * @param scanCode  the scan code of the pressed key.
+     * @param modifiers the keyboard modifiers.
+     * @return
+     */
+    @Override
+    public boolean keyPressed(int keyCode, int scanCode, int modifiers) {
+        if (keyCode == Minecraft.getInstance().options.keyInventory.getKey().getValue())
+            if (this.getFocused() instanceof EditBox)
+                return true;
+
+        return super.keyPressed(keyCode, scanCode, modifiers);
+    }
+}

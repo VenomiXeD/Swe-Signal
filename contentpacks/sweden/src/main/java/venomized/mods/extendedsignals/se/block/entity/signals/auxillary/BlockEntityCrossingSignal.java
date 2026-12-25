@@ -4,9 +4,9 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import venomized.mods.extendedsignals.core.block.entity.BlockEntityCrossingObject;
-import venomized.mods.extendedsignals.core.block.entity.ISignalTunerToolable;
+import venomized.mods.extendedsignals.core.block.entity.ISignalItemInteractable;
 
-public class BlockEntityCrossingSignal extends BlockEntityCrossingObject implements ISignalTunerToolable {
+public class BlockEntityCrossingSignal extends BlockEntityCrossingObject implements ISignalItemInteractable {
     public BlockEntityCrossingSignal(BlockEntityType<?> pType, BlockPos pPos, BlockState pBlockState) {
         super(pType, pPos, pBlockState);
     }

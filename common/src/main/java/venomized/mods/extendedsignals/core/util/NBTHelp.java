@@ -27,10 +27,10 @@ public final class NBTHelp {
     //     return NbtUtils.readBlockPos(tag.getCompound(name));
     // }
 //
-    // public static void safeWriteBlockPos(CompoundTag tag, @NotNull String name, @Nullable BlockPos value) {
-    //     if (value == null)
+    // public static void safeWriteBlockPos(CompoundTag tag, @NotNull String name, @Nullable BlockPos mainSignal) {
+    //     if (mainSignal == null)
     //         return;
 //
-    //     tag.put(name, NbtUtils.writeBlockPos(value));
+    //     tag.put(name, NbtUtils.writeBlockPos(mainSignal));
     // }
 }

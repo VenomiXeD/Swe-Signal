@@ -15,7 +15,7 @@ import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import org.jetbrains.annotations.NotNull;
-import venomized.mods.extendedsignals.core.block.entity.ISignalTunerToolable;
+import venomized.mods.extendedsignals.core.block.entity.ISignalItemInteractable;
 
 public class ItemSignalTuner extends Item implements IScrollableItem {
     private static final String TAG_MODE_NAME = "mode";
@@ -38,11 +38,11 @@ public class ItemSignalTuner extends Item implements IScrollableItem {
 
         CompoundTag tag = itemStack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag();
 
-        ISignalTunerToolable.SignalTunerMode currentMode = NBTHelper.readEnum(tag, TAG_MODE_NAME, ISignalTunerToolable.SignalTunerMode.class);
-        ISignalTunerToolable.SignalTunerMode newMode = ISignalTunerToolable
+        ISignalItemInteractable.SignalTunerMode currentMode = NBTHelper.readEnum(tag, TAG_MODE_NAME, ISignalItemInteractable.SignalTunerMode.class);
+        ISignalItemInteractable.SignalTunerMode newMode = ISignalItemInteractable
                 .SignalTunerMode.values()[
                 Math.clamp(currentMode.ordinal() + (up ? 1 : -1), 0,
-                        ISignalTunerToolable.SignalTunerMode.values().length - 1)
+                        ISignalItemInteractable.SignalTunerMode.values().length - 1)
                 ];
 
         NBTHelper.writeEnum(tag, TAG_MODE_NAME, newMode);
@@ -64,12 +64,12 @@ public class ItemSignalTuner extends Item implements IScrollableItem {
     @Override
     public @NotNull InteractionResult useOn(UseOnContext pContext) {
         final BlockEntity currentRightClickedBlockEntity = pContext.getLevel().getBlockEntity(pContext.getClickedPos());
-        if (!(currentRightClickedBlockEntity instanceof ISignalTunerToolable bindable)) {
+        if (!(currentRightClickedBlockEntity instanceof ISignalItemInteractable bindable)) {
             return InteractionResult.PASS;
         }
 
         CompoundTag tag = pContext.getItemInHand().getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag();
-        ISignalTunerToolable.SignalTunerMode mode = NBTHelper.readEnum(tag, TAG_MODE_NAME, ISignalTunerToolable.SignalTunerMode.class);
+        ISignalItemInteractable.SignalTunerMode mode = NBTHelper.readEnum(tag, TAG_MODE_NAME, ISignalItemInteractable.SignalTunerMode.class);
 
         InteractionResult result = bindable.onSignalToolInteract(mode, pContext);
 
@@ -104,7 +104,7 @@ public class ItemSignalTuner extends Item implements IScrollableItem {
                 final BlockEntity blockEntityReadingEntity =
                         NbtUtils.readBlockPos(tag, TAG_BLOCKENTITY_READER_NAME).map(pContext.getLevel()::getBlockEntity).orElse(null);
 
-                if (!(blockEntityReadingEntity instanceof ISignalTunerToolable)) {
+                if (!(blockEntityReadingEntity instanceof ISignalItemInteractable)) {
                     // TODO: inform player that the reader has been destroyed
                     pContext.getPlayer().displayClientMessage(Component.translatable("message.extended_signals.item.signalitem.reader_destroyed").withStyle(ChatFormatting.RED), true);
                     result = InteractionResult.FAIL;
@@ -114,11 +114,11 @@ public class ItemSignalTuner extends Item implements IScrollableItem {
 
                 final BlockEntity blockEntitySourceEntity = currentRightClickedBlockEntity;
 
-                final InteractionResult readerBindingResult = ((ISignalTunerToolable) blockEntityReadingEntity).readerBindingToSource(
-                        (ISignalTunerToolable) blockEntitySourceEntity, mode, pContext
+                final InteractionResult readerBindingResult = ((ISignalItemInteractable) blockEntityReadingEntity).readerBindingToSource(
+                        (ISignalItemInteractable) blockEntitySourceEntity, mode, pContext
                 );
-                final InteractionResult sourceBindingResult = ((ISignalTunerToolable) blockEntitySourceEntity).sourceBindingToReader(
-                        (ISignalTunerToolable) blockEntityReadingEntity, mode, pContext
+                final InteractionResult sourceBindingResult = ((ISignalItemInteractable) blockEntitySourceEntity).sourceBindingToReader(
+                        (ISignalItemInteractable) blockEntityReadingEntity, mode, pContext
                 );
 
                 tag.remove(TAG_BLOCKENTITY_READER_NAME);
@@ -141,7 +141,7 @@ public class ItemSignalTuner extends Item implements IScrollableItem {
         final ItemStack def = super.getDefaultInstance();
 
         final CompoundTag defaultTags = new CompoundTag();
-        NBTHelper.writeEnum(defaultTags, TAG_MODE_NAME, ISignalTunerToolable.SignalTunerMode.CONNECT);
+        NBTHelper.writeEnum(defaultTags, TAG_MODE_NAME, ISignalItemInteractable.SignalTunerMode.CONNECT);
 
         def.set(DataComponents.CUSTOM_DATA, CustomData.of(defaultTags));
 

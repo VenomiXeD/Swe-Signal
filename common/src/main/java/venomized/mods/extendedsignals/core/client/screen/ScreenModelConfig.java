@@ -17,7 +17,6 @@ import venomized.mods.extendedsignals.core.network.packets.ServerBoundModelConfi
 import java.util.List;
 
 public class ScreenModelConfig extends AbstractContainerScreen<MenuModelConfig> {
-
     private static final int WIDGET_WIDTH = 180;
     private static final int WIDGET_HEIGHT = 15;
 
@@ -694,6 +693,12 @@ public class ScreenModelConfig extends AbstractContainerScreen<MenuModelConfig> 
      */
     @Override
     protected void renderBg(GuiGraphics guiGraphics, float partialTick, int mouseX, int mouseY) {
+    }
 
+    /**
+     * @param guiGraphics
+     */
+    @Override
+    public void renderTransparentBackground(GuiGraphics guiGraphics) {
     }
 }

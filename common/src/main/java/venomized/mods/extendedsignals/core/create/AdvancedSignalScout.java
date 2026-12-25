@@ -296,7 +296,7 @@ public class AdvancedSignalScout {
                         .setShuntingPermitted(shuntingPermitted && isInRange)
                         .setObstacle(current.obstacle())
                         .setReservedBy(train.id)
-                        .setMaxProceedSpeed(Double.MAX_VALUE); // Reset the speed value to max, modifiers will end up clamping it
+                        .setMaxProceedSpeed(Double.MAX_VALUE); // Reset the speed mainSignal to max, modifiers will end up clamping it
 
                 for (ISignalStateModifier modifier : current.signalModifierSnapshot().stream().filter(Objects::nonNull).toList()) {
                     modifier.applyModifier(currentSignalState);

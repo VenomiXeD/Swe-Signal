@@ -30,7 +30,7 @@ import venomized.mods.extendedsignals.core.util.NBTHelp;
 import java.util.UUID;
 
 public abstract class BlockEntitySignal<T extends ISignalAspect> extends BlockEntityModelled
-        implements ISignalTunerToolable, ISignalInterpreter<T> {
+        implements ISignalItemInteractable, ISignalInterpreter<T> {
 
     @Getter
     private final LightContainer lightContainer;
@@ -92,7 +92,7 @@ public abstract class BlockEntitySignal<T extends ISignalAspect> extends BlockEn
      * @return
      */
     @Override
-    public InteractionResult readerBindingToSource(@UnknownNullability ISignalTunerToolable sourceBlockEntity, SignalTunerMode mode, UseOnContext useContext) {
+    public InteractionResult readerBindingToSource(@UnknownNullability ISignalItemInteractable sourceBlockEntity, SignalTunerMode mode, UseOnContext useContext) {
         if (sourceBlockEntity instanceof IEdgePointBlockEntity sb) {
             configureFromSignal(sb);
             if (this.targetEdgePointId == null)
@@ -108,7 +108,7 @@ public abstract class BlockEntitySignal<T extends ISignalAspect> extends BlockEn
             return InteractionResult.SUCCESS;
         }
 
-        return ISignalTunerToolable.super.sourceBindingToReader(sourceBlockEntity, mode, useContext);
+        return ISignalItemInteractable.super.sourceBindingToReader(sourceBlockEntity, mode, useContext);
     }
 
     /**
@@ -151,7 +151,7 @@ public abstract class BlockEntitySignal<T extends ISignalAspect> extends BlockEn
         if (this.level == null)
             return;
         if (signalProvider.getTrackTargetingBehavior().getEdgePoint() instanceof ISignal signal) {
-            signal.setMainSignal(front, hasMainSignalCapability());
+            signal.setMainSignal(level, front, hasMainSignalCapability());
         }
         signalSource.newTarget((BlockEntity) signalProvider);
 
@@ -180,7 +180,7 @@ public abstract class BlockEntitySignal<T extends ISignalAspect> extends BlockEn
             if (blockEntity instanceof IEdgePointBlockEntity signalEdgePointProvider) {
                 boolean front = signallingDirection == Direction.AxisDirection.POSITIVE;
                 if (signalEdgePointProvider.getTrackTargetingBehavior().getEdgePoint() instanceof ISignal signal) {
-                    signal.setMainSignal(front, false);
+                    signal.setMainSignal(level, front, false);
                 }
             }
             signalSource.newTarget(null);

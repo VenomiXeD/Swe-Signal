@@ -16,14 +16,14 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import venomized.mods.extendedsignals.core.ExtendedSignalsConfig;
-import venomized.mods.extendedsignals.core.block.entity.ISignalTunerToolable;
+import venomized.mods.extendedsignals.core.block.entity.ISignalItemInteractable;
 import venomized.mods.extendedsignals.core.create.tracks.points.CoreEdgePoints;
 import venomized.mods.extendedsignals.core.create.tracks.points.PathTrainDetector;
 import venomized.mods.extendedsignals.core.util.TrackedValue;
 
 import java.util.List;
 
-public class BlockEntityTrainPathObserver extends SmartBlockEntity implements ISignalTunerToolable, TransformableBlockEntity {
+public class BlockEntityTrainPathObserver extends SmartBlockEntity implements ISignalItemInteractable, TransformableBlockEntity {
     private final TrackedValue<Boolean> trainPresentDetector = new TrackedValue<>(false, this::trainPresenceChanged);
     public int redstoneOutput = 0;
     private TrackTargetingBehaviour<PathTrainDetector> pathTrainDetector;

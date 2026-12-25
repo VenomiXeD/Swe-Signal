@@ -12,5 +12,16 @@
   "item.extended_signals.signalitem": "Signalitem",
   "itemGroup.extended_signals.extended_signals": "Extended Signals",
   "extended_signals.schedule.signal_mode.summary": "Operation Mode",
-  "train_map.extended_signals.train.operating_mode": "Operating Mode:"
+  "train_map.extended_signals.train.operating_mode": "Operating Mode:",
+  "screens.extended_signals.create_signal.propogate_signal": "Propogate Signal State",
+  "screens.extended_signals.create_signal.propogate_signal.tooltip": "Determines whether this signal's state can be propagated downstream to distant signals.",
+  "screens.extended_signals.create_signal.block_signal": "Block Signal",
+  "screens.extended_signals.create_signal.block_signal.tooltip": "Determines if Extended Signals will apply a proceed aspect as long as the block is clear; Setting it to false will make it act similar to an interlocked signal and will default to stop until there's a train routed through it.",
+  "train_map.extended_signals.signal.is_block": "Block Signal: %s",
+  "train_map.extended_signals.signal.signalling_mode": "Signalling Mode: %s",
+  "train_map.extended_signals.signal.signalling_mode.interlocked": "Interlocked",
+  "train_map.extended_signals.signal.signalling_mode.block": "Block",
+  "screens.extended_signals.create_signal.signal_label.label": "Signal Label",
+  "menu.extended_signals.create_signal.title": "Signal: %s",
+  "train_map.extended_signals.signal.label.blank": "[Unlabeled]"
 }

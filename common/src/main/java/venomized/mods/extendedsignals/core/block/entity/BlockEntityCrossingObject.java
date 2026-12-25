@@ -12,7 +12,7 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.Optional;
 
-public abstract class BlockEntityCrossingObject extends BlockEntityModelled implements ISignalTunerToolable {
+public abstract class BlockEntityCrossingObject extends BlockEntityModelled implements ISignalItemInteractable {
     @Nullable
     public BlockPos railroadCrossingControllerPos;
 
@@ -46,7 +46,7 @@ public abstract class BlockEntityCrossingObject extends BlockEntityModelled impl
      * @return
      */
     @Override
-    public InteractionResult readerBindingToSource(ISignalTunerToolable targetBlockEntity, SignalTunerMode mode, UseOnContext useContext) {
+    public InteractionResult readerBindingToSource(ISignalItemInteractable targetBlockEntity, SignalTunerMode mode, UseOnContext useContext) {
         if (targetBlockEntity != null) {
             if (targetBlockEntity instanceof BlockEntityCrossingController crossingController) {
                 setRailroadCrossingControllerPos(crossingController.getBlockPos());

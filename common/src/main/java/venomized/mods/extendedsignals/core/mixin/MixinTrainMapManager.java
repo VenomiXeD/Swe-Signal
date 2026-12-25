@@ -23,6 +23,7 @@ import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.renderer.Rect2i;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.FormattedText;
+import net.minecraft.network.chat.Style;
 import net.minecraft.util.Mth;
 import net.minecraft.world.phys.Vec3;
 import org.spongepowered.asm.mixin.Mixin;
@@ -51,7 +52,7 @@ public abstract class MixinTrainMapManager {
         MiscTrainDataClientSync.TrainData trainData = MiscTrainDataClientSync.getTrainData(train.id);
 
 
-        original.add(Component.literal(" >> %.2f Km/h".formatted(MathHelp.KphFromMs(trainData.speed()))).withColor(blue));
+        original.add(Component.literal(" >> %.2f Km/h".formatted(MathHelp.KphFromMs(trainData.speed()))).withColor(darkBlue));
         original.add(
                 Component.literal(" >> ")
                         .append(Component.translatable("train_map.extended_signals.train.operating_mode")
@@ -170,11 +171,23 @@ public abstract class MixinTrainMapManager {
 
     @Unique
     private static void extendedSignals$populateSignalDetails(final List<FormattedText> text, ISignal signalNode, SignalStateNode state, boolean side, int depth) {
+        text.add(Component.literal("    ".repeat(depth)).append(signalNode.signalLabel(side).isBlank()
+                        ? Component.translatable("train_map.extended_signals.signal.label.blank")
+                        : Component.literal(signalNode.signalLabel(side)).withStyle(ChatFormatting.BOLD)
+                )
+        );
         text.add(Component.literal("    ".repeat(depth)).append(
                         Component.translatable(
                                 "train_map.extended_signals.signal.is_main",
                                 signalNode.isMainSignal(side) ?
                                         Component.translatable("train_map.extended_signals.signal.is_main.true").getString() : Component.translatable("train_map.extended_signals.signal.is_main.false").getString())
+                )
+        );
+        text.add(Component.literal("    ".repeat(depth)).append(
+                        Component.translatable(
+                                "train_map.extended_signals.signal.signalling_mode",
+                                signalNode.isBlockSignalMode(side) ?
+                                        Component.translatable("train_map.extended_signals.signal.signalling_mode.block").getString() : Component.translatable("train_map.extended_signals.signal.signalling_mode.interlocked").getString())
                 )
         );
         if (!signalNode.isMainSignal(side)) {
