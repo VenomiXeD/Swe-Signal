@@ -2,7 +2,6 @@ package venomized.mods.extendedsignals.core.model.rule;
 
 import lombok.Getter;
 import lombok.Setter;
-import lombok.With;
 import net.minecraft.nbt.CompoundTag;
 
 public class ConstantRule extends Rule<ConstantRule> {

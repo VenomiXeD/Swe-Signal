@@ -9,6 +9,7 @@ public abstract class Rule<S extends IRule> implements IRule {
     public ResourceLocation id() {
         return ruleType.id();
     }
+
     public Rule(RuleType<S> selfRuleType) {
         ruleType = selfRuleType;
     }

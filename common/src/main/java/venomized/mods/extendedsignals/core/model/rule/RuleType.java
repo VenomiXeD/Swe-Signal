@@ -5,7 +5,6 @@ import venomized.mods.extendedsignals.core.ExtendedSignals;
 import venomized.mods.extendedsignals.core.client.ui.rule.IRuleWidgetBuilder;
 import venomized.mods.extendedsignals.core.client.ui.rule.IRuleWidgetBuilderContext;
 
-import java.util.Objects;
 import java.util.function.Supplier;
 
 public record RuleType<T extends IRule>(

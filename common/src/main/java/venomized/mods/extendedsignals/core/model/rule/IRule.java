@@ -2,7 +2,6 @@ package venomized.mods.extendedsignals.core.model.rule;
 
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceLocation;
-import venomized.mods.extendedsignals.core.client.ui.rule.IRuleWidgetBuilder;
 
 public interface IRule {
     ResourceLocation id();
