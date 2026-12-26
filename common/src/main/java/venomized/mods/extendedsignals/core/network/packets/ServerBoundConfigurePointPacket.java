@@ -21,7 +21,7 @@ public record ServerBoundConfigurePointPacket(BlockPos targetBlockEntityPos,
     );
 
 
-    public static final StreamCodec<FriendlyByteBuf, ServerBoundConfigurePointPacket> CODEC = StreamCodec.composite(
+    public static final StreamCodec<FriendlyByteBuf, ServerBoundConfigurePointPacket> STREAM_CODEC = StreamCodec.composite(
             BlockPos.STREAM_CODEC,
             ServerBoundConfigurePointPacket::targetBlockEntityPos,
             ByteBufCodecs.COMPOUND_TAG,

@@ -20,22 +20,6 @@ public abstract class CompositeRule<S extends IRule> extends Rule<S> implements 
         return children;
     }
 
-    public void addRule(IRule rule) {
-        children.add(rule);
-    }
-
-    public IRule ruleAt(int index) {
-        return children.get(index);
-    }
-
-    public void removeRule(IRule rule) {
-        children.remove(rule);
-    }
-
-    public void removeRule(int index) {
-        children.remove(index);
-    }
-
     public CompositeRule<S> withRules(Rule<?>... rules) {
         Collections.addAll(children, rules);
         return this;

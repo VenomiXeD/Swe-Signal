@@ -1,6 +1,7 @@
 package venomized.mods.extendedsignals.core.item;
 
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
@@ -12,6 +13,9 @@ import venomized.mods.extendedsignals.core.item.component.ItemComponents;
 import venomized.mods.extendedsignals.core.item.component.RuleComponent;
 import venomized.mods.extendedsignals.core.menu.CoreMenus;
 import venomized.mods.extendedsignals.core.menu.MenuRuleEditor;
+import venomized.mods.extendedsignals.core.model.rule.Rules;
+
+import java.util.Optional;
 
 public class ItemRuleProgrammer extends Item {
     public ItemRuleProgrammer(Properties properties) {
@@ -39,9 +43,12 @@ public class ItemRuleProgrammer extends Item {
         if (player instanceof ServerPlayer serverPlayer) {
             CoreMenus.RULE_EDITOR.open(
                     serverPlayer,
-                    Component.translatable("PLACEHOLDER"),
-                    (id, inv, p) -> new MenuRuleEditor(CoreMenus.RULE_EDITOR.get(), id, inv, itemStack),
-                    data -> ItemStack.STREAM_CODEC.encode(data, itemStack)
+                    Component.translatable("menu.extended_signals.rule_editor.title"),
+                    (id, inv, p) -> new MenuRuleEditor(CoreMenus.RULE_EDITOR.get(), id, inv, usedHand),
+                    data -> {
+                        data.writeEnum(usedHand);
+                        Rules.STREAM_CODEC.apply(ByteBufCodecs::optional).encode(data, Optional.ofNullable(itemStack.get(ItemComponents.DYNAMIC_RULES).rootRule()));
+                    }
             );
         }
         return InteractionResultHolder.sidedSuccess(itemStack, level.isClientSide());

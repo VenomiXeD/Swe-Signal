@@ -14,4 +14,6 @@ public interface ITrainData {
     default EdgePointCollection<TrackEdgePoint> pathEdgePoints() {
         return new EdgePointCollection<>(Stream.concat(passedEdgePoints().stream(), scoutedEdgePoints().stream()).toList());
     }
+
+    String name();
 }

@@ -100,5 +100,14 @@
   "train_map.extended_signals.signal.label.blank": "[Unlabeled]",
   "screens.extended_signals.create_signal.reversion.label": "Reversion Delay",
   "screens.extended_signals.create_signal.signal_label.tooltip": "A Label for this Signal, will be displayed on the map and can also be used for conditional signalling.",
-  "screens.extended_signals.create_signal.reversion.tooltip": "Ticks until the signal reverts to stop after a train has passed. -1 defaults to server config value."
+  "screens.extended_signals.create_signal.reversion.tooltip": "Ticks until the signal reverts to stop after a train has passed. -1 defaults to server config value.",
+  "screens.extended_signals.rule_programmer.label.available_rule_list": "Rules",
+  "menu.extended_signals.rule_editor.title": "Rule Programmer",
+  "rule.extended_signals.or.name": "OR",
+  "rule.extended_signals.and.name": "AND",
+  "rule.extended_signals.invert.name": "NOT",
+  "rule.extended_signals.path.name": "Path Label",
+  "rule.extended_signals.constant.name": "Constant",
+  "rule.extended_signals.empty.name": "Empty",
+  "rule.extended_signals.cart_count.name": "Cart Count"
 }

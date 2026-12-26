@@ -26,7 +26,7 @@ public record DualBoundSyncISignalEdgePointExtraData(ResourceLocation edgePointT
 
     public static final Type<DualBoundSyncISignalEdgePointExtraData> TYPE = new Type<>(ExtendedSignals.res(DualBoundSyncISignalEdgePointExtraData.class.getSimpleName().toLowerCase(Locale.ROOT)));
 
-    public static StreamCodec<FriendlyByteBuf, DualBoundSyncISignalEdgePointExtraData> CODEC = StreamCodec.composite(
+    public static StreamCodec<FriendlyByteBuf, DualBoundSyncISignalEdgePointExtraData> STREAM_CODEC = StreamCodec.composite(
             ResourceLocation.STREAM_CODEC,
             DualBoundSyncISignalEdgePointExtraData::edgePointTypeId,
             UUIDUtil.STREAM_CODEC,

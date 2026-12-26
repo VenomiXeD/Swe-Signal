@@ -1,5 +1,6 @@
 package venomized.mods.extendedsignals.core.model.rule;
 
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import venomized.mods.extendedsignals.core.ExtendedSignals;
 import venomized.mods.extendedsignals.core.client.ui.rule.IRuleWidgetBuilder;
@@ -24,6 +25,10 @@ public record RuleType<T extends IRule>(
 
         //noinspection unchecked
         ruleWidgetBuilder.get().get().build(context, (T) instance);
+    }
+
+    public Component ruleTypeName() {
+        return Component.translatable("rule.%s.%s.name".formatted(id.getNamespace(), id.getPath()));
     }
 
 

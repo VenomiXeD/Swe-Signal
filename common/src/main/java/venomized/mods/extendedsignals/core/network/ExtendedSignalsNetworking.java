@@ -71,54 +71,60 @@ public class ExtendedSignalsNetworking {
     private static void registerServerBoundPackets() {
         CHANNEL.playToServer(
                 ServerBoundScrollItemPacket.TYPE,
-                ServerBoundScrollItemPacket.CODEC,
+                ServerBoundScrollItemPacket.STREAM_CODEC,
                 ServerBoundScrollItemPacket::handle
         );
 
         CHANNEL.playToServer(
                 ServerBoundTranslateBlockPacket.TYPE,
-                ServerBoundTranslateBlockPacket.CODEC,
+                ServerBoundTranslateBlockPacket.STREAM_CODEC,
                 ServerBoundTranslateBlockPacket::handle
         );
 
         CHANNEL.playToServer(
                 ServerBoundRequestShuntPacket.TYPE,
-                ServerBoundRequestShuntPacket.CODEC,
+                ServerBoundRequestShuntPacket.STREAM_CODEC,
                 ServerBoundRequestShuntPacket::handle
         );
 
         CHANNEL.playToServer(
                 ServerBoundModelConfigurePacket.TYPE,
-                ServerBoundModelConfigurePacket.CODEC,
+                ServerBoundModelConfigurePacket.STREAM_CODEC,
                 ServerBoundModelConfigurePacket::handle
         );
 
         CHANNEL.playToServer(
                 ServerBoundConfigurePointPacket.TYPE,
-                ServerBoundConfigurePointPacket.CODEC,
+                ServerBoundConfigurePointPacket.STREAM_CODEC,
                 ServerBoundConfigurePointPacket::handle
+        );
+
+        CHANNEL.playToServer(
+                ServerBoundConfigureRuleProgramPacket.TYPE,
+                ServerBoundConfigureRuleProgramPacket.STREAM_CODEC,
+                ServerBoundConfigureRuleProgramPacket::handle
         );
     }
 
     private static void registerClientBoundPackets() {
         CHANNEL.playToClient(
                 ClientBoundATCEventPacket.TYPE,
-                ClientBoundATCEventPacket.CODEC,
+                ClientBoundATCEventPacket.STREAM_CODEC,
                 ClientBoundATCEventPacket::handle
         );
         CHANNEL.playToClient(
                 ClientBoundSyncSignalStatePacket.TYPE,
-                ClientBoundSyncSignalStatePacket.CODEC,
+                ClientBoundSyncSignalStatePacket.STREAM_CODEC,
                 ClientBoundSyncSignalStatePacket::handle
         );
         CHANNEL.playToClient(
                 ClientBoundSyncSignalStatesPacket.TYPE,
-                ClientBoundSyncSignalStatesPacket.CODEC,
+                ClientBoundSyncSignalStatesPacket.STREAM_CODEC,
                 ClientBoundSyncSignalStatesPacket::handle
         );
         CHANNEL.playToClient(
                 ClientBoundMiscTrainDataPacket.TYPE,
-                ClientBoundMiscTrainDataPacket.CODEC,
+                ClientBoundMiscTrainDataPacket.STREAM_CODEC,
                 ClientBoundMiscTrainDataPacket::handle
         );
     }
@@ -126,7 +132,7 @@ public class ExtendedSignalsNetworking {
     private static void registerDualBoundPackets() {
         CHANNEL.playBidirectional(
                 DualBoundSyncISignalEdgePointExtraData.TYPE,
-                DualBoundSyncISignalEdgePointExtraData.CODEC,
+                DualBoundSyncISignalEdgePointExtraData.STREAM_CODEC,
                 DualBoundSyncISignalEdgePointExtraData::handle
         );
     }

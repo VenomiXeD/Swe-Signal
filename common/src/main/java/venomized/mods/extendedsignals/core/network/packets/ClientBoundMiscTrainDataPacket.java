@@ -22,7 +22,7 @@ public record ClientBoundMiscTrainDataPacket(UUID trainID, double trainSpeed,
                                              SignalPolicy signalPolicy) implements CustomPacketPayload {
     public static Type<ClientBoundMiscTrainDataPacket> TYPE = new Type<>(ExtendedSignals.res(ClientBoundMiscTrainDataPacket.class.getSimpleName().toLowerCase(Locale.ROOT)));
 
-    public static final StreamCodec<FriendlyByteBuf, ClientBoundMiscTrainDataPacket> CODEC = StreamCodec.composite(
+    public static final StreamCodec<FriendlyByteBuf, ClientBoundMiscTrainDataPacket> STREAM_CODEC = StreamCodec.composite(
             UUIDUtil.STREAM_CODEC,
             ClientBoundMiscTrainDataPacket::trainID,
             ByteBufCodecs.DOUBLE,

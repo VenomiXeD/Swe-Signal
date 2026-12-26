@@ -25,7 +25,6 @@ public interface IRule {
     }
 
     static IRule copy(IRule rule) {
-
         return deserialize(rule.serialize());
     }
 }

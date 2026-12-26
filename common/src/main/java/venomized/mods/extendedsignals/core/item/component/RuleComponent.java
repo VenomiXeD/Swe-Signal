@@ -8,7 +8,7 @@ import org.jetbrains.annotations.Nullable;
 import venomized.mods.extendedsignals.core.model.rule.IRule;
 import venomized.mods.extendedsignals.core.model.rule.Rules;
 
-public record RuleComponent(@Nullable IRule rootRule) {
+public record RuleComponent(IRule rootRule) {
     public static final Codec<RuleComponent> CODEC = RecordCodecBuilder.create(instance ->
             instance.group(
                     Rules.CODEC.fieldOf("root_rule").forGetter(RuleComponent::rootRule)

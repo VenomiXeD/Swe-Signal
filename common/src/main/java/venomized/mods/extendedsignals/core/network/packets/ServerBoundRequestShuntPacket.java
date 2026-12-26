@@ -20,7 +20,7 @@ public record ServerBoundRequestShuntPacket(UUID trainUUID, boolean front,
                                             float shuntRequestDistance) implements CustomPacketPayload {
     public static final Type<ServerBoundRequestShuntPacket> TYPE =
             new Type<>(ExtendedSignals.res(ServerBoundRequestShuntPacket.class.getSimpleName().toLowerCase(Locale.ROOT)));
-    public static final StreamCodec<? super RegistryFriendlyByteBuf, ServerBoundRequestShuntPacket> CODEC = StreamCodec.composite(
+    public static final StreamCodec<? super RegistryFriendlyByteBuf, ServerBoundRequestShuntPacket> STREAM_CODEC = StreamCodec.composite(
             UUIDUtil.STREAM_CODEC,
             ServerBoundRequestShuntPacket::trainUUID,
             ByteBufCodecs.BOOL,

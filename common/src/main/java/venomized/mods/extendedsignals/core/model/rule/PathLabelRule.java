@@ -8,11 +8,7 @@ import venomized.mods.extendedsignals.core.create.tracks.points.PathIdentifierEd
 
 import java.util.regex.Pattern;
 
-public class PathLabelRule extends Rule<PathLabelRule> {
-    @Getter
-    @Setter
-    private Pattern pathLabelPatternMatcher;
-
+public class PathLabelRule extends StringPatternRule<PathLabelRule> {
     public PathLabelRule(RuleType<PathLabelRule> selfRuleType) {
         super(selfRuleType);
     }
@@ -23,31 +19,15 @@ public class PathLabelRule extends Rule<PathLabelRule> {
      */
     @Override
     public boolean evaluate(IRuleEvaluationContext context) {
-        if (pathLabelPatternMatcher == null) {
+        if (getPattern() == null) {
             return false;
         }
 
         for (EdgePointSnapshot<PathIdentifierEdgePoint> edgePointSnapshot : context.trainData().pathEdgePoints().ofType(PathIdentifierEdgePoint.class)) {
-            if (pathLabelPatternMatcher.asMatchPredicate().test(edgePointSnapshot.point().getPathIdentifierKey()))
+            if (getPattern().asMatchPredicate().test(edgePointSnapshot.point().getPathIdentifierKey()))
                 return true;
         }
 
         return false;
-    }
-
-    /**
-     * @param tag
-     */
-    @Override
-    public void writeToNbt(CompoundTag tag) {
-        tag.putString("path_label_pattern_matcher", pathLabelPatternMatcher.pattern());
-    }
-
-    /**
-     * @param tag
-     */
-    @Override
-    public void readFromNbt(CompoundTag tag) {
-        setPathLabelPatternMatcher(Pattern.compile(tag.getString("path_label_pattern_matcher")));
     }
 }

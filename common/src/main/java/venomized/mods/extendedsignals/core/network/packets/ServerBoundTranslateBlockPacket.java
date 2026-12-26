@@ -18,7 +18,7 @@ public record ServerBoundTranslateBlockPacket(BlockPos blockEntityPos,
     public static final Type<ServerBoundTranslateBlockPacket> TYPE =
             new Type<>(ExtendedSignals.res(ServerBoundTranslateBlockPacket.class.getSimpleName().toLowerCase(Locale.ROOT)));
 
-    public static final StreamCodec<FriendlyByteBuf, ServerBoundTranslateBlockPacket> CODEC = StreamCodec.composite(
+    public static final StreamCodec<FriendlyByteBuf, ServerBoundTranslateBlockPacket> STREAM_CODEC = StreamCodec.composite(
             BlockPos.STREAM_CODEC,
             ServerBoundTranslateBlockPacket::blockEntityPos,
             Direction.STREAM_CODEC,
