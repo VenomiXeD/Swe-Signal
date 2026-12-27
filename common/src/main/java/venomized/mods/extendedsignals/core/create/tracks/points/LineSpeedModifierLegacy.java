@@ -15,7 +15,8 @@ import venomized.mods.extendedsignals.core.util.TrainHelp;
 
 import java.util.List;
 
-public class LineSpeedModifier extends TrackEdgePointSignalModifier<LineSpeedModifier> implements IConfigurableEdgePoint, ITrainSpeedModifier {
+@Deprecated
+public class LineSpeedModifierLegacy extends TrackEdgePointSignalModifier<LineSpeedModifierLegacy> implements IConfigurableEdgePoint, ITrainSpeedModifier {
     @Override
     public Component getName() {
         return Component.translatable("train_map.extended_signals.edgepoint.line_speed_modifier.name");
@@ -30,7 +31,7 @@ public class LineSpeedModifier extends TrackEdgePointSignalModifier<LineSpeedMod
      * @return
      */
     @Override
-    public void applyModifier(SignalStateNode stateToBeModified) {
+    public void modify(SignalStateNode stateToBeModified) {
         stateToBeModified.setMaxProceedSpeed(
                 Math.min(getSpeedModifierKph(), stateToBeModified.getMaxProceedSpeed())
         );
@@ -79,7 +80,7 @@ public class LineSpeedModifier extends TrackEdgePointSignalModifier<LineSpeedMod
      */
     @Override
     public void applySpeed(boolean front, List<CollectedEdgePoint> points, Train train) {
-        if (selfTrigger && onAction(front, points, train) == ModifierAction.APPLY) {
+        if (selfTrigger && shouldApply(front, points, train) == ModifierAction.APPLY) {
             TrainHelp.updateSpeed(train, speedModifierKph);
         }
     }

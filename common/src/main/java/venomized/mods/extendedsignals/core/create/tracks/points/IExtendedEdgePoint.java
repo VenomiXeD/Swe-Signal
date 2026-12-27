@@ -9,7 +9,7 @@ import venomized.mods.extendedsignals.core.signalling.SignalStateNode;
 
 import javax.annotation.Nullable;
 
-public interface IExtendedEdgePoint {
+public interface IExtendedEdgePoint extends ITrackEdgePoint {
     Component getName();
 
     default boolean facingDirections(boolean primary, TrackNode node) {

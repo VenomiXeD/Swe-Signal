@@ -20,7 +20,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public abstract class MixinAbstractContraptionEntity {
     @Inject(method = "handlePlayerInteraction", at = @At("HEAD"), cancellable = true)
     public void onPlayerInteract(Player player, BlockPos localPos, Direction side, InteractionHand interactionHand, CallbackInfoReturnable<Boolean> cir) {
-        if ((Object) this instanceof CarriageContraptionEntity cce && player.getItemInHand(interactionHand).is(Items.BARRIER)) {
+        //noinspection ConstantValue
+        if (player.getItemInHand(interactionHand).is(Items.BARRIER) && (Object) this instanceof CarriageContraptionEntity cce) {
             Train train = Create.RAILWAYS.sided(player.level()).trains.get(cce.trainId);
             if (train == null)
                 return;

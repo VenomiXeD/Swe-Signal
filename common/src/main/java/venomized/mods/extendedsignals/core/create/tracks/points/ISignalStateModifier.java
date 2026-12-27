@@ -7,9 +7,9 @@ import venomized.mods.extendedsignals.core.signalling.SignalStateNode;
 import java.util.List;
 
 public interface ISignalStateModifier {
-    void applyModifier(SignalStateNode stateToBeModified);
+    void modify(SignalStateNode stateToBeModified);
 
-    TrackEdgePointSignalModifier.ModifierAction onAction(boolean primary, List<CollectedEdgePoint> points, Train train);
+    TrackEdgePointSignalModifier.ModifierAction shouldApply(boolean primary, List<CollectedEdgePoint> points, Train train);
 
     enum ModifierAction {
         NONE,

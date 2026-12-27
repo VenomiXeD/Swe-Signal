@@ -206,7 +206,7 @@ public class AdvancedSignalScout {
                 continue;
 
             ISignalStateModifier.ModifierAction action =
-                    modifierPoint.onAction(value.front(), persistentCollectedEdgePoints, train);
+                    modifierPoint.shouldApply(value.front(), persistentCollectedEdgePoints, train);
 
             if (action == ISignalStateModifier.ModifierAction.APPLY)
                 predictedModifiers.put(key, value.modifier());
@@ -220,7 +220,7 @@ public class AdvancedSignalScout {
                 continue;
 
             if (boundary instanceof TrackEdgePointSignalModifier<?> modifierPoint) {
-                ISignalStateModifier.ModifierAction modifierAction = modifierPoint.onAction(
+                ISignalStateModifier.ModifierAction modifierAction = modifierPoint.shouldApply(
                         collected.signalDirection() == Direction.AxisDirection.POSITIVE,
                         persistentCollectedEdgePoints, train);
                 if (modifierAction == null) {
@@ -299,7 +299,7 @@ public class AdvancedSignalScout {
                         .setMaxProceedSpeed(Double.MAX_VALUE); // Reset the speed mainSignal to max, modifiers will end up clamping it
 
                 for (ISignalStateModifier modifier : current.signalModifierSnapshot().stream().filter(Objects::nonNull).toList()) {
-                    modifier.applyModifier(currentSignalState);
+                    modifier.modify(currentSignalState);
                 }
             }
 

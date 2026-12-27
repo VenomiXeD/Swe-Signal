@@ -51,8 +51,8 @@ public final class CoreBlocks {
             .item(TrackTargetingBlockItem.ofType(CoreEdgePoints.REPEATER))
             .build()
             .register();
-    public static final BlockEntry<BlockLocalSpeedModifier> LOCAL_SPEED_MODIFIER = registrate()
-            .block("local_speed_modifier", BlockLocalSpeedModifier::new)
+    public static final BlockEntry<BlockLocalSpeedModifierLegacy> LOCAL_SPEED_MODIFIER = registrate()
+            .block("local_speed_modifier", BlockLocalSpeedModifierLegacy::new)
             .properties(p -> BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_BLOCK))
             .lang("Local Speed Modifier")
             .blockstate((ctx, prov) -> {
@@ -62,8 +62,8 @@ public final class CoreBlocks {
             .build()
             .register();
 
-    public static final BlockEntry<BlockLineSpeedModifier> LINE_SPEED_MODIFIER = registrate()
-            .block("line_speed_modifier", BlockLineSpeedModifier::new)
+    public static final BlockEntry<BlockLineSpeedModifierLegacy> LINE_SPEED_MODIFIER = registrate()
+            .block("line_speed_modifier", BlockLineSpeedModifierLegacy::new)
             .properties(p -> BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_BLOCK))
             .lang("Line Speed Modifier")
             .blockstate((ctx, prov) -> {

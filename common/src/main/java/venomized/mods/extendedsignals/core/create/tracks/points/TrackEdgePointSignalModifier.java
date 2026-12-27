@@ -73,7 +73,7 @@ public abstract class TrackEdgePointSignalModifier<T extends TrackEdgePoint> ext
     /**
      * @return
      */
-    public ModifierAction onAction(boolean primary, List<CollectedEdgePoint> points, Train train) {
+    public ModifierAction shouldApply(boolean primary, List<CollectedEdgePoint> points, Train train) {
         if (!isAligned(primary))
             return ModifierAction.NONE;
 

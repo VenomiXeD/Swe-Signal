@@ -17,12 +17,12 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import org.jetbrains.annotations.NotNull;
 import venomized.mods.extendedsignals.core.block.entity.ISignalItemInteractable;
 
-public class ItemSignalTuner extends Item implements IScrollableItem {
+public class ItemProgrammer extends Item implements IScrollableItem {
     private static final String TAG_MODE_NAME = "mode";
 
     private static final String TAG_BLOCKENTITY_READER_NAME = "block_entity_pos_reader";
 
-    public ItemSignalTuner(Properties pProperties) {
+    public ItemProgrammer(Properties pProperties) {
         super(pProperties);
     }
 

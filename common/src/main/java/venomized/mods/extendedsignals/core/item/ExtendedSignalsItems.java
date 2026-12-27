@@ -12,8 +12,8 @@ public class ExtendedSignalsItems {
         return ExtendedSignals.REGISTRATE.get().item(iName, iFactory);
     }
 
-    public static final ItemEntry<ItemSignalTuner> SIGNAL_TUNER =
-            item("signalitem", ItemSignalTuner::new)
+    public static final ItemEntry<ItemProgrammer> SIGNAL_TUNER =
+            item("signalitem", ItemProgrammer::new)
                     .tab(ExtendedSignals.CREATIVE_TAB.getKey())
                     .register();
 

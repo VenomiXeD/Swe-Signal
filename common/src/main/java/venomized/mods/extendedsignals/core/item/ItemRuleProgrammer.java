@@ -8,6 +8,7 @@ import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.Level;
 import venomized.mods.extendedsignals.core.item.component.ItemComponents;
 import venomized.mods.extendedsignals.core.item.component.RuleComponent;
@@ -15,6 +16,7 @@ import venomized.mods.extendedsignals.core.menu.CoreMenus;
 import venomized.mods.extendedsignals.core.menu.MenuRuleEditor;
 import venomized.mods.extendedsignals.core.model.rule.Rules;
 
+import java.util.List;
 import java.util.Optional;
 
 public class ItemRuleProgrammer extends Item {
@@ -52,5 +54,20 @@ public class ItemRuleProgrammer extends Item {
             );
         }
         return InteractionResultHolder.sidedSuccess(itemStack, level.isClientSide());
+    }
+
+    /**
+     * @param stack
+     * @param context
+     * @param tooltipComponents
+     * @param tooltipFlag
+     */
+    @Override
+    public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltipComponents, TooltipFlag tooltipFlag) {
+        if (tooltipFlag.hasShiftDown()) {
+            Rules.flatten(stack.getOrDefault(ItemComponents.DYNAMIC_RULES, new RuleComponent(null)).rootRule()).forEach(entry -> {
+                tooltipComponents.add(Component.literal(" ".repeat(1 + entry.nesting())).append(entry.ruleInstance().type().ruleTypeName()));
+            });
+        }
     }
 }

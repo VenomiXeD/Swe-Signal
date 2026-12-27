@@ -120,8 +120,8 @@ public abstract class MixinTrain implements ITrainDoorData, ITrain {
                     if (mod == null)
                         return;
 
-                    if (mod.onAction(front, extendedSignals$currentScoutedEdgePoints(), (Train) (Object) this) == ISignalStateModifier.ModifierAction.APPLY)
-                        mod.applyModifier(signalState);
+                    if (mod.shouldApply(front, extendedSignals$currentScoutedEdgePoints(), (Train) (Object) this) == ISignalStateModifier.ModifierAction.APPLY)
+                        mod.modify(signalState);
                 });
             }
 

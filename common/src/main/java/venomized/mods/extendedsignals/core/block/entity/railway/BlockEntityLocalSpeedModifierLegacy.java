@@ -11,12 +11,13 @@ import net.minecraft.world.level.block.state.BlockState;
 import venomized.mods.extendedsignals.core.block.entity.dynamic.PointModifierProperties;
 import venomized.mods.extendedsignals.core.block.entity.dynamic.TextProperty;
 import venomized.mods.extendedsignals.core.create.tracks.points.CoreEdgePoints;
-import venomized.mods.extendedsignals.core.create.tracks.points.LocalSpeedModifier;
+import venomized.mods.extendedsignals.core.create.tracks.points.LocalSpeedModifierLegacy;
 
 import java.util.List;
 
-public class BlockEntityLocalSpeedModifier extends BlockEntityPointModifier<LocalSpeedModifier> {
-    public BlockEntityLocalSpeedModifier(BlockEntityType<?> type, BlockPos pos, BlockState state) {
+@Deprecated
+public class BlockEntityLocalSpeedModifierLegacy extends BlockEntityPointModifier<LocalSpeedModifierLegacy> {
+    public BlockEntityLocalSpeedModifierLegacy(BlockEntityType<?> type, BlockPos pos, BlockState state) {
         super(type, pos, state);
     }
 

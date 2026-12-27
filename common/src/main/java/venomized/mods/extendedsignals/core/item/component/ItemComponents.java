@@ -5,7 +5,7 @@ import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.Registries;
 import venomized.mods.extendedsignals.core.ExtendedSignals;
 
-public class ItemComponents {
+public final class ItemComponents {
     public static final RegistryEntry<DataComponentType<?>, DataComponentType<RuleComponent>> DYNAMIC_RULES = ExtendedSignals.REGISTRATE.get().simple("rule_program",
             Registries.DATA_COMPONENT_TYPE,
             DataComponentType

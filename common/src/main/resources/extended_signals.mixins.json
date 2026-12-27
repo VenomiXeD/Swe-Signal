@@ -20,6 +20,7 @@
     "MixinSignalBoundary",
     "MixinSignalEdgeGroup",
     "MixinSlidingDoorMovementBehavior",
+    "MixinTrackEdgePoint",
     "MixinTrain",
     "MixinTravellingPoint"
   ],
