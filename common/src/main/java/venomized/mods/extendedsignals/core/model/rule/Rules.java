@@ -5,19 +5,25 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 import it.unimi.dsi.fastutil.objects.Object2ReferenceArrayMap;
 import it.unimi.dsi.fastutil.objects.ReferenceArrayList;
 import net.createmod.catnip.nbt.NBTHelper;
+import net.minecraft.core.Registry;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.nbt.Tag;
 import net.minecraft.network.FriendlyByteBuf;
-import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
+import org.jetbrains.annotations.Nullable;
+import venomized.mods.extendedsignals.core.ExtendedSignals;
+import venomized.mods.extendedsignals.core.client.screen.widget.rule.CompositeRuleWidget;
+import venomized.mods.extendedsignals.core.client.screen.widget.rule.PatternRuleWidget;
 import venomized.mods.extendedsignals.core.client.ui.rule.IRuleWidgetBuilder;
-import venomized.mods.extendedsignals.core.client.ui.rule.widgets.AndRuleWidget;
+import venomized.mods.extendedsignals.core.model.rule.types.*;
 
 import java.util.*;
 import java.util.function.Supplier;
 
 public class Rules {
+    public static ResourceKey<Registry<RuleType<?>>> RULETYPE_RESOURCE_KEY = ResourceKey.createRegistryKey(ExtendedSignals.res("rules"));
+
     private static final Map<ResourceLocation, RuleType<?>> RULES = new Object2ReferenceArrayMap<>();
 
     public static <T extends IRule> RuleType<T> registerRule(RuleType<T> rule) {
@@ -27,31 +33,36 @@ public class Rules {
         return rule;
     }
 
-    public static <T extends IRule> RuleType<T> registerRule(ResourceLocation id, IRuleFactory<T> factory, Supplier<Supplier<IRuleWidgetBuilder<T>>> builder) {
+    public static <T extends IRule> RuleType<T> registerRule(ResourceLocation id, IRuleFactory<T> factory, Supplier<IRuleWidgetBuilder<T>> builder) {
         return registerRule(new RuleType<>(id, factory, builder));
     }
 
-    private static <T extends IRule> RuleType<T> registerRule(String name, IRuleFactory<T> factory, Supplier<Supplier<IRuleWidgetBuilder<T>>> builder) {
-        return registerRule(ResourceLocation.fromNamespaceAndPath("extended_signals", name), factory, builder);
+    private static <T extends IRule> RuleType<T> registerRule(String name, IRuleFactory<T> factory, Supplier<IRuleWidgetBuilder<T>> builder) {
+        return registerRule(ExtendedSignals.res(name), factory, builder);
     }
 
     public static RuleType<?> getRule(ResourceLocation id) {
-        return Objects.requireNonNull(RULES.get(id));
+        return RULES.get(id);
+    }
+
+    public static RuleType<?> getRule(IRule rule) {
+        return Objects.requireNonNull(RULES.get(rule.id()));
     }
 
     public static Collection<RuleType<?>> getRules() {
         return RULES.values();
     }
 
-    public static RuleType<EmptyRule> RULE_EMPTY = registerRule("empty", EmptyRule::new, null);
+    // public static RuleType<EmptyRule> RULE_EMPTY = registerRule("empty", EmptyRule::new, null);
     public static RuleType<ConstantRule> RULE_CONSTANT = registerRule("constant", ConstantRule::new, null);
     public static RuleType<NotRule> RULE_NOT = registerRule("invert", NotRule::new, null);
-    public static RuleType<AndRule> RULE_AND = registerRule("and", AndRule::new, () -> AndRuleWidget::new);
-    public static RuleType<OrRule> RULE_OR = registerRule("or", OrRule::new, null);
+    public static RuleType<AndRule> RULE_AND = registerRule("and", AndRule::new, () -> CompositeRuleWidget::new);
 
-    public static RuleType<PathLabelRule> RULE_PATH_LABEL = registerRule("path", PathLabelRule::new, null);
-    public static RuleType<CartCountRule> RULE_CART_COUNT = registerRule("cart_count", CartCountRule::new, null);
-    public static RuleType<TrainNameRule> RULE_TRAIN_NAME = registerRule("train_name", TrainNameRule::new, null);
+    public static RuleType<OrRule> RULE_OR = registerRule("or", OrRule::new, () -> CompositeRuleWidget::new);
+
+    public static RuleType<PathLabelRule> RULE_PATH_LABEL = registerRule("path", PathLabelRule::new, () -> PatternRuleWidget::new);
+    // public static RuleType<CartCountRule> RULE_CART_COUNT = registerRule("cart_count", CartCountRule::new, null);
+    public static RuleType<TrainNameRule> RULE_TRAIN_NAME = registerRule("train_name", TrainNameRule::new, () -> PatternRuleWidget::new);
 
     public static final Codec<IRule> CODEC = RecordCodecBuilder.create(instance ->
             instance.group(
@@ -86,29 +97,35 @@ public class Rules {
         ResourceLocation id = NBTHelper.readResourceLocation(nbt, "type");
         CompoundTag data = nbt.getCompound("data");
 
-        IRule instance = getRule(id).createRule();
+        RuleType<?> ruleType = RULES.get(id);
+        if (ruleType == null) {
+            ExtendedSignals.LOGGER.error("Missing rule type: " + id);
+            return null;
+        }
+        IRule instance = ruleType.createRule();
         instance.readFromNbt(data);
         return instance;
     }
 
-    public static List<RuleTreeEntry<? extends IRule>> flatten(IRule instance) {
-        List<RuleTreeEntry<?>> entries = new ReferenceArrayList<>();
-        innerFlatten(instance, 0, entries);
+    public static List<RuleTreeEntry> flatten(IRule instance) {
+        List<RuleTreeEntry> entries = new ReferenceArrayList<>();
+        innerFlatten(instance, null, 0, 0, entries);
 
         return entries;
     }
 
-    private static void innerFlatten(IRule instance, int currentDepth, List<RuleTreeEntry<?>> result) {
+    private static void innerFlatten(IRule instance, IRule parent, int idx, int currentDepth, List<RuleTreeEntry> result) {
         if (instance == null)
             return;
-        result.add(new RuleTreeEntry<>(instance, currentDepth));
+        result.add(new RuleTreeEntry(parent, instance, idx, currentDepth));
         if (instance instanceof ICompositeRule compositeRule) {
+            int i = 0;
             for (IRule child : compositeRule.children()) {
-                innerFlatten(child, currentDepth + 1, result);
+                innerFlatten(child, instance, i++, currentDepth + 1, result);
             }
         }
     }
 
-    public record RuleTreeEntry<T extends IRule>(T ruleInstance, int nesting) {
+    public record RuleTreeEntry(@Nullable IRule parent, IRule ruleInstance, int index, int nesting) {
     }
 }

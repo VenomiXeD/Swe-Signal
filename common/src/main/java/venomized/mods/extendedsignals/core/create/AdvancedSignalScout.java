@@ -158,7 +158,7 @@ public class AdvancedSignalScout {
         // Deque<SwitchSelection> scoutSwitchQueue = new ArrayDeque<>(switchSelections);
         List<Pair<Boolean, List<Map.Entry<TrackNode, TrackEdge>>>> switches = new ReferenceArrayList<>();
         if (((AccessorNavigation) navigation).signalScout().edge == null) {
-            ExtendedSignals.LOGGER.warn("Signal Scout Edge was null...? Should probably not happen; prevented crashing from NPE");
+            // ExtendedSignals.LOGGER.warn("Signal Scout Edge was null...? Should probably not happen; prevented crashing from NPE");
             return;
         }
 

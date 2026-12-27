@@ -1,10 +1,13 @@
-package venomized.mods.extendedsignals.core.model.rule;
+package venomized.mods.extendedsignals.core.model.rule.types;
 
 import it.unimi.dsi.fastutil.objects.ReferenceArrayList;
 import net.createmod.catnip.nbt.NBTHelper;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.Tag;
+import venomized.mods.extendedsignals.core.model.rule.IRule;
+import venomized.mods.extendedsignals.core.model.rule.RuleType;
+import venomized.mods.extendedsignals.core.model.rule.Rules;
 
 import java.util.Collections;
 import java.util.List;
@@ -47,6 +50,11 @@ public abstract class CompositeRule<S extends IRule> extends Rule<S> implements 
     @Override
     public void readFromNbt(CompoundTag tag) {
         children.clear();
-        NBTHelper.iterateCompoundList(tag.getList("rules", Tag.TAG_COMPOUND), ruleNBT -> children.add(IRule.deserialize(ruleNBT)));
+        NBTHelper.iterateCompoundList(tag.getList("rules", Tag.TAG_COMPOUND), ruleNBT -> {
+            IRule rule = Rules.deserialize(ruleNBT);
+            if (rule != null) {
+                children.add(rule);
+            }
+        });
     }
 }

@@ -41,13 +41,7 @@ public class MenuRuleEditor extends AbstractContainerMenu {
 
     public MenuRuleEditor(@Nullable MenuType<?> menuType, int containerId, Inventory inventory, RegistryFriendlyByteBuf extraData) {
         this(menuType, containerId, inventory, extraData.readEnum(InteractionHand.class));
-        // transientRule = Rules.STREAM_CODEC.apply(ByteBufCodecs::optional).decode(extraData).orElse(null);
-
-        transientRule = Rules.RULE_AND.createRule()
-                .withRules(
-                        Rules.RULE_CONSTANT.createRule().withConstant(true),
-                        Rules.RULE_CONSTANT.createRule().withConstant(true)
-                );
+        transientRule = Rules.STREAM_CODEC.apply(ByteBufCodecs::optional).decode(extraData).orElse(null);
     }
 
     /**
@@ -131,6 +125,13 @@ public class MenuRuleEditor extends AbstractContainerMenu {
             return;
         }
 
+        // transientRule = Rules.RULE_AND.createRule()
+        //         .withRules(
+        //                 Rules.RULE_AND.createRule().withRules(
+        //                         Rules.RULE_AND.createRule()
+        //                 ),
+        //                 Rules.RULE_AND.createRule()
+        //         );
         PacketDistributor.sendToServer(new ServerBoundConfigureRuleProgramPacket(interactionHand, Optional.ofNullable(transientRule)));
     }
 }

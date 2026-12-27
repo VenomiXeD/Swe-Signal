@@ -1,10 +1,12 @@
-package venomized.mods.extendedsignals.core.model.rule;
+package venomized.mods.extendedsignals.core.model.rule.types;
 
 import lombok.Getter;
 import lombok.Setter;
 import net.createmod.catnip.nbt.NBTHelper;
 import net.minecraft.nbt.CompoundTag;
 import venomized.mods.extendedsignals.core.model.ComparisonOperator;
+import venomized.mods.extendedsignals.core.model.rule.IRule;
+import venomized.mods.extendedsignals.core.model.rule.RuleType;
 
 public abstract class ComparisonRule<S extends IRule> extends Rule<S> {
     @Getter

@@ -1,14 +1,17 @@
-package venomized.mods.extendedsignals.core.model.rule;
+package venomized.mods.extendedsignals.core.model.rule.types;
 
 import lombok.Getter;
 import lombok.Setter;
 import net.minecraft.nbt.CompoundTag;
+import org.jetbrains.annotations.Nullable;
+import venomized.mods.extendedsignals.core.model.rule.RuleType;
 
 import java.util.regex.Pattern;
 
 public abstract class StringPatternRule<T extends StringPatternRule<T>> extends Rule<T> {
     @Getter
     @Setter
+    @Nullable
     private Pattern pattern;
 
     public StringPatternRule(RuleType<T> selfRuleType) {
@@ -20,7 +23,9 @@ public abstract class StringPatternRule<T extends StringPatternRule<T>> extends 
      */
     @Override
     public void writeToNbt(CompoundTag tag) {
-        tag.putString("pattern", pattern.pattern());
+        if (pattern != null) {
+            tag.putString("pattern", pattern.pattern());
+        }
     }
 
     /**
@@ -28,6 +33,6 @@ public abstract class StringPatternRule<T extends StringPatternRule<T>> extends 
      */
     @Override
     public void readFromNbt(CompoundTag tag) {
-        setPattern(Pattern.compile(tag.getString("pattern")));
+        setPattern(tag.contains("pattern") ? Pattern.compile(tag.getString("pattern")) : null);
     }
 }

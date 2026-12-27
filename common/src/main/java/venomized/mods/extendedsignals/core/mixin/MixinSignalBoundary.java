@@ -206,7 +206,7 @@ public abstract class MixinSignalBoundary extends TrackEdgePoint implements ISig
             extendedSignals$nextSignalBoundaryEdgePointFront.set(side, nbt.getBoolean("next_signal_front" + (side ? "0" : "1")));
             extendedSignals$blockSignalModeEnabled.set(side, nbt.getBoolean("block_signal_mode" + (side ? "0" : "1")));
             extendedSignals$signalLabelIdentifier.set(side, nbt.getString("signal_label" + (side ? "0" : "1")));
-            extendedSignals$reversionDelay.set(side, nbt.getInt("reversion_delay" + (side ? "0" : "1")));
+            extendedSignals$reversionDelay.set(side, nbt.contains("reversion_delay" + (side ? "0" : "1")) ? nbt.getInt("reversion_delay" + (side ? "0" : "1")) : -1);
         }
     }
 

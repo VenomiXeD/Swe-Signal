@@ -2,21 +2,21 @@ package venomized.mods.extendedsignals.core.client.screen;
 
 import lombok.Getter;
 import lombok.Setter;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.ComponentPath;
 import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.client.gui.components.Renderable;
+import net.minecraft.client.gui.components.Button;
+import net.minecraft.client.gui.components.EditBox;
+import net.minecraft.client.gui.components.ImageButton;
 import net.minecraft.client.gui.components.StringWidget;
-import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
-import net.minecraft.world.inventory.AbstractContainerMenu;
-import net.minecraft.world.inventory.ContainerListener;
-import net.minecraft.world.item.ItemStack;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 import org.lwjgl.glfw.GLFW;
 import venomized.mods.extendedsignals.core.client.screen.widget.RuleSelectionList;
-import venomized.mods.extendedsignals.core.client.ui.rule.IRuleWidgetBuilderContext;
+import venomized.mods.extendedsignals.core.client.screen.widget.rule.RuleTreeList;
 import venomized.mods.extendedsignals.core.menu.MenuRuleEditor;
 import venomized.mods.extendedsignals.core.model.rule.RuleType;
 import venomized.mods.extendedsignals.core.model.rule.Rules;
@@ -25,7 +25,10 @@ import venomized.mods.extendedsignals.core.model.rule.Rules;
 public class ScreenRuleEditor extends AbstractContainerScreen<MenuRuleEditor> {
     @Getter
     @Setter
-    private RuleType<?> currentAddingRule;
+    private RuleType<?> getCurrentCarryingRuleType;
+
+    private RuleTreeList ruleTreeList;
+
     /**
      * @param menu
      * @param playerInventory
@@ -38,12 +41,38 @@ public class ScreenRuleEditor extends AbstractContainerScreen<MenuRuleEditor> {
 
     @Override
     protected void init() {
-        imageWidth = 240;
-        imageHeight = 180;
+        imageWidth = 320;
+        imageHeight = 220;
         super.init();
 
         buildAvailableRuleList();
-        buildRuleWidgets();
+        buiildRuleTreeList();
+    }
+
+    private void buiildRuleTreeList() {
+        ruleTreeList = addRenderableWidget(new RuleTreeList(
+                this,
+                leftPos + imageWidth - 4 - 177, topPos + 4 + 8 * 4, 177, imageHeight - 40
+        ));
+
+        int j = ruleTreeList.getY();
+
+        Button saveButton = addRenderableWidget(Button.builder(Component.literal("SAVE"), null).bounds(
+                ruleTreeList.getX() - 24 - 4, j, 24, 24
+        ).build());
+        j += 24 + 4;
+
+        Button loadButton = addRenderableWidget(Button.builder(Component.literal("LOAD"), null).bounds(
+                ruleTreeList.getX() - 24 - 4, j, 24, 24
+        ).build());
+        j += 24 + 4;
+
+        Button clearButton = addRenderableWidget(ImageButton.builder(Component.literal("CLEAR"), null).bounds(
+                ruleTreeList.getX() - 24 - 4, j, 24, 24
+        ).build());
+
+        ruleTreeList.rebuildWidgets();
+
     }
 
     private void buildAvailableRuleList() {
@@ -52,10 +81,11 @@ public class ScreenRuleEditor extends AbstractContainerScreen<MenuRuleEditor> {
         addRenderableWidget(new StringWidget(i, j, 96, 16, Component.translatable("screens.extended_signals.rule_programmer.label.available_rule_list"), font).alignLeft());
         j += 8 + 8;
         RuleSelectionList list = addRenderableWidget(new RuleSelectionList(this, i, j, 96, imageHeight - (8 * 5)));
+        Rules.getRules().forEach(item -> list.children().add(new RuleSelectionList.Entry<>(this, item)));
+    }
 
-        Rules.getRules().forEach(item -> {
-            list.children().add(new RuleSelectionList.Entry<>(this, item));
-        });
+    public void onRuleTreeChanged() {
+        ruleTreeList.rebuildWidgets();
     }
 
     /**
@@ -68,13 +98,9 @@ public class ScreenRuleEditor extends AbstractContainerScreen<MenuRuleEditor> {
     public void render(GuiGraphics guiGraphics, int mouseX, int mouseY, float partialTick) {
         super.render(guiGraphics, mouseX, mouseY, partialTick);
 
-        if (currentAddingRule != null) {
-            guiGraphics.drawString(font, currentAddingRule.ruleTypeName(), mouseX + 4, mouseY + 4, 0xFFFFFF);
+        if (getCurrentCarryingRuleType != null) {
+            guiGraphics.drawString(font, getCurrentCarryingRuleType.ruleTypeName(), mouseX + 4, mouseY + 4, 0xFFFFFF);
         }
-    }
-
-    protected void buildRuleWidgets() {
-
     }
 
     /**
@@ -85,26 +111,13 @@ public class ScreenRuleEditor extends AbstractContainerScreen<MenuRuleEditor> {
      */
     @Override
     public boolean keyPressed(int keyCode, int scanCode, int modifiers) {
-        if (currentAddingRule != null && (keyCode == GLFW.GLFW_KEY_ESCAPE || keyCode == GLFW.GLFW_MOUSE_BUTTON_2)) {
-            currentAddingRule = null;
-            return true;
+        if (getCurrentCarryingRuleType != null) {
+            if (keyCode == GLFW.GLFW_KEY_ESCAPE) {
+                getCurrentCarryingRuleType = null;
+                return true;
+            }
         }
         return super.keyPressed(keyCode, scanCode, modifiers);
-    }
-
-    /**
-     * @param mouseX the X coordinate of the mouse.
-     * @param mouseY the Y coordinate of the mouse.
-     * @param button the button that was clicked.
-     * @return
-     */
-    @Override
-    public boolean mouseClicked(double mouseX, double mouseY, int button) {
-        if (currentAddingRule != null && button == GLFW.GLFW_MOUSE_BUTTON_2) {
-            currentAddingRule = null;
-            return true;
-        }
-        return super.mouseClicked(mouseX, mouseY, button);
     }
 
     /**

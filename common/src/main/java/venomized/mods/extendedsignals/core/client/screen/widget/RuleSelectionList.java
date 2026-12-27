@@ -5,7 +5,6 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.AbstractSelectionList;
 import net.minecraft.client.gui.components.ObjectSelectionList;
 import net.minecraft.client.gui.narration.NarrationElementOutput;
-import net.minecraft.client.gui.navigation.ScreenRectangle;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.neoforged.api.distmarker.Dist;
@@ -116,8 +115,8 @@ public class RuleSelectionList extends AbstractSelectionList<RuleSelectionList.E
          */
         @Override
         public boolean mouseClicked(double p_331676_, double p_330254_, int p_331536_) {
-            if (editor.getCurrentAddingRule() == null)
-                editor.setCurrentAddingRule(ruleType);
+            if (editor.getGetCurrentCarryingRuleType() == null)
+                editor.setGetCurrentCarryingRuleType(ruleType);
             return super.mouseClicked(p_331676_, p_330254_, p_331536_);
         }
     }

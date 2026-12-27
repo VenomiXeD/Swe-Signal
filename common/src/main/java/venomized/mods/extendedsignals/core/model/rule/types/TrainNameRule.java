@@ -1,6 +1,7 @@
-package venomized.mods.extendedsignals.core.model.rule;
+package venomized.mods.extendedsignals.core.model.rule.types;
 
-import net.minecraft.nbt.CompoundTag;
+import venomized.mods.extendedsignals.core.model.rule.IRuleEvaluationContext;
+import venomized.mods.extendedsignals.core.model.rule.RuleType;
 
 public class TrainNameRule extends StringPatternRule<TrainNameRule> {
     public TrainNameRule(RuleType<TrainNameRule> selfRuleType) {

@@ -8,6 +8,7 @@
     "AccessorNavigation",
     "AccessorSignalEdgeGroup",
     "AccessorTrackGraph",
+    "MixinAbstractContraptionEntity",
     "MixinBlockBreakingMovementBehaviour",
     "MixinCarriage",
     "MixinEdgePointStorage",

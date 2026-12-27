@@ -1,6 +1,7 @@
-package venomized.mods.extendedsignals.core.model.rule;
+package venomized.mods.extendedsignals.core.model.rule.types;
 
-import java.util.Collections;
+import venomized.mods.extendedsignals.core.model.rule.IRule;
+
 import java.util.List;
 
 public interface ICompositeRule extends IRule {
