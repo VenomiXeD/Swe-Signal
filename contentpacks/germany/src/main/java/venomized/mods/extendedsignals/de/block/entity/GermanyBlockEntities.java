@@ -2,7 +2,6 @@ package venomized.mods.extendedsignals.de.block.entity;
 
 import com.tterrag.registrate.Registrate;
 import com.tterrag.registrate.util.entry.BlockEntityEntry;
-import venomized.mods.extendedsignals.core.client.blockentityrenderer.RendererCrossingGate;
 import venomized.mods.extendedsignals.core.client.blockentityrenderer.RendererSignal;
 import venomized.mods.extendedsignals.core.util.RegistrateHelper;
 import venomized.mods.extendedsignals.de.ExtendedSignalsGermany;
@@ -16,9 +15,9 @@ import venomized.mods.extendedsignals.de.block.entity.ks.BlockEntityKsCombinedSi
 import venomized.mods.extendedsignals.de.block.entity.ks.BlockEntityKsDistantRepeaterSignal;
 import venomized.mods.extendedsignals.de.block.entity.ks.BlockEntityKsDistantSignal;
 import venomized.mods.extendedsignals.de.block.entity.ks.BlockEntityKsMainSignal;
-import venomized.mods.extendedsignals.de.block.entity.signs.BlockEntityLf6;
-import venomized.mods.extendedsignals.de.block.entity.signs.BlockEntityLf7;
-import venomized.mods.extendedsignals.de.client.blockentityrenderer.*;
+import venomized.mods.extendedsignals.de.client.blockentityrenderer.RendererHVk;
+import venomized.mods.extendedsignals.de.client.blockentityrenderer.RendererKs;
+import venomized.mods.extendedsignals.de.client.blockentityrenderer.RendererZs3CombinedSignal;
 
 public final class GermanyBlockEntities {
     // HV System

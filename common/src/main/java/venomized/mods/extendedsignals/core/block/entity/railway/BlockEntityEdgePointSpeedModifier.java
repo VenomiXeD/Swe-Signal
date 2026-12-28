@@ -1,7 +1,5 @@
 package venomized.mods.extendedsignals.core.block.entity.railway;
 
-import com.simibubi.create.foundation.blockEntity.SmartBlockEntity;
-import com.simibubi.create.foundation.blockEntity.behaviour.BlockEntityBehaviour;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.item.context.UseOnContext;
@@ -10,8 +8,6 @@ import net.minecraft.world.level.block.state.BlockState;
 import venomized.mods.extendedsignals.core.block.entity.ISignalItemInteractable;
 import venomized.mods.extendedsignals.core.create.tracks.points.CoreEdgePoints;
 import venomized.mods.extendedsignals.core.create.tracks.points.SpeedModifier;
-
-import java.util.List;
 
 public class BlockEntityEdgePointSpeedModifier extends BlockEntityTrackEdgePoint<SpeedModifier> implements ISignalItemInteractable {
     public BlockEntityEdgePointSpeedModifier(BlockEntityType<?> type, BlockPos pos, BlockState state) {

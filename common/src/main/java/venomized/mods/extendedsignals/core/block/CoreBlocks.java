@@ -11,7 +11,8 @@ import venomized.mods.extendedsignals.core.block.entity.railway.BlockEntityEdgeP
 import venomized.mods.extendedsignals.core.block.entity.railway.BlockEntityPathIdentifier;
 import venomized.mods.extendedsignals.core.block.entity.railway.BlockEntityRepeaterCreateSignal;
 import venomized.mods.extendedsignals.core.block.entity.railway.BlockEntityTrainPathObserver;
-import venomized.mods.extendedsignals.core.block.railway.*;
+import venomized.mods.extendedsignals.core.block.railway.BlockPathIdentifier;
+import venomized.mods.extendedsignals.core.block.railway.BlockPathTrainDetector;
 import venomized.mods.extendedsignals.core.create.tracks.points.CoreEdgePoints;
 import venomized.mods.extendedsignals.core.registry.BlockBlockEntityCoEntry;
 import venomized.mods.extendedsignals.core.registry.ExtendedSignalsRegistrate;

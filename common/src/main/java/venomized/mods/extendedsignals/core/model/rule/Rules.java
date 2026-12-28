@@ -18,7 +18,10 @@ import venomized.mods.extendedsignals.core.client.screen.widget.rule.PatternRule
 import venomized.mods.extendedsignals.core.client.ui.rule.IRuleWidgetBuilder;
 import venomized.mods.extendedsignals.core.model.rule.types.*;
 
-import java.util.*;
+import java.util.Collection;
+import java.util.List;
+import java.util.Map;
+import java.util.Objects;
 import java.util.function.Supplier;
 
 public class Rules {

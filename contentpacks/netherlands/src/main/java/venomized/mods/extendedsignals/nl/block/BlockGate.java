@@ -13,6 +13,7 @@ public class BlockGate extends BlockCrossingObject {
     public BlockGate(Properties properties) {
         super(properties);
     }
+
     /**
      * @param level
      * @param state

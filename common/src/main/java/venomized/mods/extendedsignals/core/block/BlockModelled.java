@@ -1,18 +1,13 @@
 package venomized.mods.extendedsignals.core.block;
 
-import com.tterrag.registrate.util.nullness.NonNullFunction;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.block.RenderShape;
-import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import venomized.mods.extendedsignals.core.block.entity.BlockEntityModelled;
-
-import java.util.function.BiFunction;
-import java.util.function.Supplier;
 
 public class BlockModelled extends BlockWithEntityWrapper<BlockEntityModelled> {
     /**

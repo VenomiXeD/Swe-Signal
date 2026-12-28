@@ -1,6 +1,5 @@
 package venomized.mods.extendedsignals.pl.client;
 
-import com.ibm.icu.text.MessagePattern;
 import dev.engine_room.flywheel.lib.model.baked.PartialModel;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;

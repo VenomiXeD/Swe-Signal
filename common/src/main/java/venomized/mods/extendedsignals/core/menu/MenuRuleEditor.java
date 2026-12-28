@@ -2,7 +2,6 @@ package venomized.mods.extendedsignals.core.menu;
 
 import lombok.Getter;
 import lombok.Setter;
-import mezz.jei.common.network.codecs.EnumStreamCodec;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.world.InteractionHand;

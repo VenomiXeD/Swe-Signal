@@ -9,7 +9,6 @@ import net.neoforged.neoforge.network.handling.IPayloadContext;
 import venomized.mods.extendedsignals.core.ExtendedSignals;
 import venomized.mods.extendedsignals.core.item.component.ItemComponents;
 import venomized.mods.extendedsignals.core.item.component.RuleComponent;
-import venomized.mods.extendedsignals.core.menu.MenuRuleEditor;
 import venomized.mods.extendedsignals.core.model.rule.IRule;
 import venomized.mods.extendedsignals.core.model.rule.Rules;
 

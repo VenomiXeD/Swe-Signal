@@ -1,8 +1,6 @@
 package venomized.mods.extendedsignals.core.client.screen.widget.rule;
 
-import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.client.gui.narration.NarrationElementOutput;
 import venomized.mods.extendedsignals.core.client.screen.ScreenRuleEditor;
 import venomized.mods.extendedsignals.core.model.rule.IRule;
 import venomized.mods.extendedsignals.core.model.rule.RuleType;

@@ -1,11 +1,7 @@
 package venomized.mods.extendedsignals.nl.block.entity;
 
 import com.tterrag.registrate.Registrate;
-import com.tterrag.registrate.util.entry.BlockEntityEntry;
-import venomized.mods.extendedsignals.core.util.RegistrateHelper;
 import venomized.mods.extendedsignals.nl.ExtendedSignalsNetherlands;
-import venomized.mods.extendedsignals.nl.block.NetherlandBlocks;
-import venomized.mods.extendedsignals.nl.client.renderer.RendererGate;
 
 public final class NetherlandBlockEntities {
     public static Registrate registrate() {

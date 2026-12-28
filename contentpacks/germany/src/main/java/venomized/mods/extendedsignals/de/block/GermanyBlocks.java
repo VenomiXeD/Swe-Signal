@@ -5,7 +5,6 @@ import net.minecraft.world.level.block.Block;
 import venomized.mods.extendedsignals.core.block.BlockModelled;
 import venomized.mods.extendedsignals.core.block.entity.BlockEntityModelled;
 import venomized.mods.extendedsignals.core.client.blockentityrenderer.RendererCrossingGate;
-import venomized.mods.extendedsignals.core.client.blockentityrenderer.RendererGeneric;
 import venomized.mods.extendedsignals.core.registry.BlockBlockEntityCoEntry;
 import venomized.mods.extendedsignals.core.registry.ExtendedSignalsRegistrate;
 import venomized.mods.extendedsignals.core.util.RegistrateHelper;

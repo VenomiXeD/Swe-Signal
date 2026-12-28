@@ -4,7 +4,6 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
-import org.jetbrains.annotations.Nullable;
 import venomized.mods.extendedsignals.core.model.rule.IRule;
 import venomized.mods.extendedsignals.core.model.rule.Rules;
 

@@ -7,10 +7,8 @@ import net.neoforged.api.distmarker.OnlyIn;
 import org.jetbrains.annotations.Nullable;
 import venomized.mods.extendedsignals.core.ExtendedSignals;
 import venomized.mods.extendedsignals.core.client.screen.ScreenRuleEditor;
-import venomized.mods.extendedsignals.core.client.screen.widget.rule.RuleTreeList;
 import venomized.mods.extendedsignals.core.client.screen.widget.rule.RuleWidget;
 import venomized.mods.extendedsignals.core.client.ui.rule.IRuleWidgetBuilder;
-import venomized.mods.extendedsignals.core.client.ui.rule.IRuleWidgetBuilderContext;
 
 import java.util.function.Supplier;
 

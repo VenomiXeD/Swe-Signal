@@ -1,10 +1,10 @@
 import net.minecraft.nbt.CompoundTag;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
-import venomized.mods.extendedsignals.core.model.rule.types.AndRule;
-import venomized.mods.extendedsignals.core.model.rule.types.ConstantRule;
 import venomized.mods.extendedsignals.core.model.rule.IRule;
 import venomized.mods.extendedsignals.core.model.rule.Rules;
+import venomized.mods.extendedsignals.core.model.rule.types.AndRule;
+import venomized.mods.extendedsignals.core.model.rule.types.ConstantRule;
 
 public class RuleTests {
     @Test
