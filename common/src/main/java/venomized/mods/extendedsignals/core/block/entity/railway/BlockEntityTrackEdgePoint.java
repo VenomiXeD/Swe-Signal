@@ -16,12 +16,10 @@ import venomized.mods.extendedsignals.core.block.entity.IEdgePointBlockEntity;
 import java.util.List;
 
 public abstract class BlockEntityTrackEdgePoint<T extends TrackEdgePoint> extends SmartBlockEntity implements IEdgePointBlockEntity<T>, TransformableBlockEntity {
-    private final EdgePointType<T> edgePointType;
     private TrackTargetingBehaviour<T> trackEdgePoint;
 
-    public BlockEntityTrackEdgePoint(BlockEntityType<?> type, BlockPos pos, BlockState state, EdgePointType<T> edgePointType) {
+    public BlockEntityTrackEdgePoint(BlockEntityType<?> type, BlockPos pos, BlockState state) {
         super(type, pos, state);
-        this.edgePointType = edgePointType;
     }
 
     /**
@@ -29,8 +27,10 @@ public abstract class BlockEntityTrackEdgePoint<T extends TrackEdgePoint> extend
      */
     @Override
     public void addBehaviours(List<BlockEntityBehaviour> behaviours) {
-        behaviours.add(trackEdgePoint = new TrackTargetingBehaviour<>(this, edgePointType));
+        behaviours.add(trackEdgePoint = new TrackTargetingBehaviour<>(this, getEdgePointType()));
     }
+
+    abstract public EdgePointType<T> getEdgePointType();
 
     /**
      * @return

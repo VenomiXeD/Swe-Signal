@@ -37,7 +37,7 @@ import venomized.mods.extendedsignals.core.trains.tracks.ISignalStateEvaluator;
 import venomized.mods.extendedsignals.core.trains.tracks.InterlockingManager;
 import venomized.mods.extendedsignals.core.trains.tracks.points.ISignal;
 import venomized.mods.extendedsignals.core.trains.tracks.points.ITrainSpeedModifier;
-import venomized.mods.extendedsignals.core.network.packets.DualBoundSyncISignalEdgePointExtraData;
+import venomized.mods.extendedsignals.core.network.packets.edgepoints.DualBoundSyncISignalEdgePointExtraData;
 import venomized.mods.extendedsignals.core.signalling.SignalStateNode;
 import venomized.mods.extendedsignals.core.util.TrainHelp;
 

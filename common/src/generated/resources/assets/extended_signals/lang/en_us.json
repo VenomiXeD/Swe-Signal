@@ -28,5 +28,6 @@
   "screens.extended_signals.create_signal.signal_label.tooltip": "A Label for this Signal, will be displayed on the map and can also be used for conditional signalling.",
   "screens.extended_signals.create_signal.reversion.tooltip": "Ticks until the signal reverts to stop after a train has passed. -1 defaults to server config value.",
   "screens.extended_signals.rule_programmer.label.available_rule_list": "Rules",
-  "menu.extended_signals.rule_editor.title": "Rule Programmer"
+  "menu.extended_signals.rule_editor.title": "Rule Programmer",
+  "screens.extended_signals.path_label_editor.title": "Path Label Identifier"
 }

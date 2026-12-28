@@ -17,7 +17,7 @@ import venomized.mods.extendedsignals.core.ExtendedSignals;
 import venomized.mods.extendedsignals.core.client.screen.widget.NumericEditBox;
 import venomized.mods.extendedsignals.core.trains.tracks.points.ISignal;
 import venomized.mods.extendedsignals.core.menu.MenuCreateSignal;
-import venomized.mods.extendedsignals.core.network.packets.DualBoundSyncISignalEdgePointExtraData;
+import venomized.mods.extendedsignals.core.network.packets.edgepoints.DualBoundSyncISignalEdgePointExtraData;
 
 public class ScreenCreateSignal extends AbstractContainerScreen<MenuCreateSignal> {
     private Checkbox checkboxPropogateSignal;

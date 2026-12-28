@@ -1,7 +1,9 @@
 package venomized.mods.extendedsignals.core.model.rule.types;
 
+import venomized.mods.extendedsignals.core.api.ITrackEdgePointReference;
 import venomized.mods.extendedsignals.core.model.rule.IRuleEvaluationContext;
 import venomized.mods.extendedsignals.core.model.rule.RuleType;
+import venomized.mods.extendedsignals.core.trains.tracks.points.PathIdentifierEdgePoint;
 
 public class PathLabelRule extends StringPatternRule<PathLabelRule> {
     public PathLabelRule(RuleType<PathLabelRule> selfRuleType) {
@@ -18,11 +20,12 @@ public class PathLabelRule extends StringPatternRule<PathLabelRule> {
             return false;
         }
 
-        // for (ITrackEdgePointReference p : context.trainData().signalScout().allPoints().stream().filter(e->e.reference() instanceof PathIdentifierEdgePoint).map(e->e.reference() ).toList()) {
-        //     if (getPattern().asMatchPredicate().test(p.reference().()))
-        //         return true;
-        // }
-
+        for (ITrackEdgePointReference p : context.trainData().journeyEdgePoints()) {
+            if (!(p.reference() instanceof PathIdentifierEdgePoint idEdgePoint)) {
+                continue;
+            }
+            return getPattern().asMatchPredicate().test(idEdgePoint.getPathKey());
+        }
         return false;
     }
 }

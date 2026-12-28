@@ -109,5 +109,6 @@
   "rule.extended_signals.type.path.name": "Path Label",
   "rule.extended_signals.type.constant.name": "Constant",
   "rule.extended_signals.type.empty.name": "Empty",
-  "rule.extended_signals.type.cart_count.name": "Cart Count"
+  "rule.extended_signals.type.cart_count.name": "Cart Count",
+  "screens.extended_signals.path_label_editor.title": "Path Label Identifier"
 }

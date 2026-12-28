@@ -208,5 +208,6 @@ public abstract class MixinTrainMapManager {
     private static void extendedSignals$commonExtendedPointDetails(final List<FormattedText> text, IExtendedEdgePoint point) {
         text.add(point.getName().copy().withStyle(ChatFormatting.BOLD));
         text.add(Component.literal(((TrackEdgePoint) point).getId().toString()).withStyle(ChatFormatting.GRAY));
+        text.add(point.getDescription());
     }
 }

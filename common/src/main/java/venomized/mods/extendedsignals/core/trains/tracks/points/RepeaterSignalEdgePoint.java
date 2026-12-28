@@ -7,7 +7,7 @@ import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.level.LevelAccessor;
 import net.neoforged.neoforge.network.PacketDistributor;
-import venomized.mods.extendedsignals.core.network.packets.DualBoundSyncISignalEdgePointExtraData;
+import venomized.mods.extendedsignals.core.network.packets.edgepoints.DualBoundSyncISignalEdgePointExtraData;
 
 public class RepeaterSignalEdgePoint extends DirectionalEdgePoint<RepeaterSignalEdgePoint> implements ISignal {
     private String signalLabel = "";

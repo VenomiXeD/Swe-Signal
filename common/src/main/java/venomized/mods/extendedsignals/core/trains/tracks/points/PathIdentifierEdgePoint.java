@@ -3,12 +3,13 @@ package venomized.mods.extendedsignals.core.trains.tracks.points;
 import com.simibubi.create.content.trains.graph.DimensionPalette;
 import lombok.Getter;
 import lombok.Setter;
+import net.minecraft.ChatFormatting;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.chat.Component;
-import venomized.mods.extendedsignals.core.block.entity.dynamic.PointModifierProperties;
 
-public class PathIdentifierEdgePoint extends DirectionalEdgePoint<PathIdentifierEdgePoint> implements IExtendedEdgePoint, IConfigurableEdgePoint {
+public class PathIdentifierEdgePoint extends DirectionalEdgePoint<PathIdentifierEdgePoint> implements IExtendedEdgePoint {
     /**
      * @return
      */
@@ -18,9 +19,17 @@ public class PathIdentifierEdgePoint extends DirectionalEdgePoint<PathIdentifier
 
     }
 
+    /**
+     * @return
+     */
+    @Override
+    public Component getDescription() {
+        return Component.literal(pathKey).withStyle(ChatFormatting.BOLD);
+    }
+
     @Getter
     @Setter
-    private String pathIdentifierKey = "";
+    private String pathKey = "";
 
     /**
      * @param nbt
@@ -30,7 +39,27 @@ public class PathIdentifierEdgePoint extends DirectionalEdgePoint<PathIdentifier
     @Override
     public void write(CompoundTag nbt, HolderLookup.Provider registries, DimensionPalette dimensions) {
         super.write(nbt, registries, dimensions);
-        nbt.putString("path_key", this.pathIdentifierKey);
+        nbt.putString("path_key", pathKey);
+    }
+
+    /**
+     * @param buffer
+     * @param dimensions
+     */
+    @Override
+    public void write(FriendlyByteBuf buffer, DimensionPalette dimensions) {
+        super.write(buffer, dimensions);
+        buffer.writeUtf(pathKey);
+    }
+
+    /**
+     * @param buffer
+     * @param dimensions
+     */
+    @Override
+    public void read(FriendlyByteBuf buffer, DimensionPalette dimensions) {
+        super.read(buffer, dimensions);
+        pathKey = buffer.readUtf();
     }
 
     /**
@@ -42,14 +71,23 @@ public class PathIdentifierEdgePoint extends DirectionalEdgePoint<PathIdentifier
     @Override
     public void read(CompoundTag nbt, HolderLookup.Provider registries, boolean migration, DimensionPalette dimensions) {
         super.read(nbt, registries, migration, dimensions);
-        pathIdentifierKey = nbt.getString("path_key");
+        pathKey = nbt.getString("path_key");
+    }
+
+
+    /**
+     * @param tag
+     */
+    @Override
+    public void writeRuntimeSyncData(CompoundTag tag) {
+        tag.putString("path_key", pathKey);
     }
 
     /**
-     * @param properties
+     * @param tag
      */
     @Override
-    public void refreshPointProperties(PointModifierProperties properties) {
-        pathIdentifierKey = (String) properties.getProperty("path_key").getValue();
+    public void readRuntimeSyncData(CompoundTag tag) {
+        pathKey = tag.getString("path_key");
     }
 }

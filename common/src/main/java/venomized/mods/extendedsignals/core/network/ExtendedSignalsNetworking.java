@@ -4,6 +4,8 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 import net.neoforged.neoforge.network.registration.PayloadRegistrar;
 import venomized.mods.extendedsignals.core.network.packets.*;
+import venomized.mods.extendedsignals.core.network.packets.edgepoints.DualBoundResyncEdgePointData;
+import venomized.mods.extendedsignals.core.network.packets.edgepoints.DualBoundSyncISignalEdgePointExtraData;
 
 public class ExtendedSignalsNetworking {
     private static final String NET_VERSION = "3.3";
@@ -128,6 +130,12 @@ public class ExtendedSignalsNetworking {
                 DualBoundSyncISignalEdgePointExtraData.TYPE,
                 DualBoundSyncISignalEdgePointExtraData.STREAM_CODEC,
                 DualBoundSyncISignalEdgePointExtraData::handle
+        );
+
+        CHANNEL.playBidirectional(
+                DualBoundResyncEdgePointData.TYPE,
+                DualBoundResyncEdgePointData.STREAM_CODEC,
+                DualBoundResyncEdgePointData::handle
         );
     }
 }

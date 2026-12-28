@@ -1,4 +1,4 @@
-package venomized.mods.extendedsignals.core.network.packets;
+package venomized.mods.extendedsignals.core.network.packets.edgepoints;
 
 import com.simibubi.create.Create;
 import com.simibubi.create.content.trains.graph.EdgePointType;

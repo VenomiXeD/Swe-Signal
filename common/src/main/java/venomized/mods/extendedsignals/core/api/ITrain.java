@@ -29,7 +29,7 @@ public interface ITrain {
         return signalScout().scoutedEdgePoints().stream().map(ITrackEdgePointReference.class::cast).toList();
     }
 
-    default Collection<ITrackEdgePointReference> pathEdgePoints() {
+    default Collection<ITrackEdgePointReference> journeyEdgePoints() {
         return signalScout().allPoints();
     }
 

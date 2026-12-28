@@ -10,10 +10,10 @@ public final class CoreEdgePoints {
     public static final EdgePointType<SpeedModifier> SPEED_MODIFIER = EdgePointType.register(
             ExtendedSignals.res("speed"), SpeedModifier::new
     );
-    public static EdgePointType<PathTrainDetector> PATH_TRAIN_DETECTOR = EdgePointType.register(
+    public static final EdgePointType<PathTrainDetector> PATH_TRAIN_DETECTOR = EdgePointType.register(
             ExtendedSignals.res("path_train_detector"), PathTrainDetector::new
     );
-    public static EdgePointType<PathIdentifierEdgePoint> PATH_IDENTIFIER = EdgePointType.register(
+    public static final EdgePointType<PathIdentifierEdgePoint> PATH_IDENTIFIER = EdgePointType.register(
             ExtendedSignals.res("path_identifier"), PathIdentifierEdgePoint::new
     );
 
