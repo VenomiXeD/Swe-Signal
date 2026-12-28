@@ -11,19 +11,9 @@ import venomized.mods.extendedsignals.core.block.railway.BlockCrossingObject;
 import venomized.mods.extendedsignals.se.block.entity.SwedenBlockEntities;
 import venomized.mods.extendedsignals.se.block.entity.crossing.BlockEntityCrossingGate;
 
-public class BlockCrossingGate extends BlockCrossingObject<BlockEntityCrossingGate> {
+public class BlockCrossingGate extends BlockCrossingObject {
     public BlockCrossingGate(Properties properties) {
         super(properties);
-    }
-
-    /**
-     * @param pos
-     * @param state
-     * @return
-     */
-    @Override
-    public @Nullable BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
-        return SwedenBlockEntities.CROSSING_GATE.create(pos, state);
     }
 
     /**
@@ -35,7 +25,7 @@ public class BlockCrossingGate extends BlockCrossingObject<BlockEntityCrossingGa
      */
     @Override
     public <S extends BlockEntity> BlockEntityTicker<S> getTicker(Level p_153212_, BlockState p_153213_, BlockEntityType<S> p_153214_) {
-        return !p_153212_.isClientSide() && p_153214_ == SwedenBlockEntities.CROSSING_GATE.get() ? BlockEntityCrossingGate::serverTick : null;
+        return !p_153212_.isClientSide() && p_153214_.isValid(p_153213_) ? BlockEntityCrossingGate::serverTick : null;
     }
 
     // @Override

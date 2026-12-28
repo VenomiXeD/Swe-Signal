@@ -4,15 +4,13 @@ import com.simibubi.create.foundation.block.IBE;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import org.jetbrains.annotations.Nullable;
 import venomized.mods.extendedsignals.core.ExtendedSignals;
 
-import java.util.function.BiFunction;
-import java.util.function.Supplier;
-
-public class BlockWithEntityWrapper extends ExtendedSignalsBlock implements IAutoBlockEntityBlock {
-    protected Supplier<BiFunction<BlockPos, BlockState, BlockEntity>> blockEntityFactory;
+public class BlockWithEntityWrapper<E extends BlockEntity> extends ExtendedSignalsBlock implements IAutoBlockEntityBlock<E>, IBE<E> {
+    protected BlockEntityType<E> blockEntityType;
 
 
     /**
@@ -26,12 +24,28 @@ public class BlockWithEntityWrapper extends ExtendedSignalsBlock implements IAut
      * @param factory
      */
     @Override
-    public void setBlockEntityType(BiFunction<BlockPos, BlockState, BlockEntity> factory) {
-        if (this.blockEntityFactory != null) {
+    public void setBlockEntityType(BlockEntityType<E> blockEntityType) {
+        if (this.blockEntityType != null) {
             throw new IllegalStateException("Already initialized with a BlockEntityFactory");
         }
-        ExtendedSignals.LOGGER.info("Attached BlockEntityFactory to BlockModelled");
-        blockEntityFactory = () -> factory;
+        ExtendedSignals.LOGGER.info("Attached BlockEntityFactory to BlockWithEntityWrapper<{}>", blockEntityType);
+        this.blockEntityType = blockEntityType;
+    }
+
+    /**
+     * @return
+     */
+    @Override
+    public Class getBlockEntityClass() {
+        return BlockEntity.class;
+    }
+
+    /**
+     * @return
+     */
+    @Override
+    public BlockEntityType<E> getBlockEntityType() {
+        return blockEntityType;
     }
 
     /**
@@ -41,11 +55,11 @@ public class BlockWithEntityWrapper extends ExtendedSignalsBlock implements IAut
      */
     @Override
     public @Nullable BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
-        if (blockEntityFactory == null) {
+        if (blockEntityType == null) {
             ExtendedSignals.LOGGER.fatal("BlockEntityFactory for a BlockWithEntityWrapper is null; This shouldn't happen!");
             return null;
         }
-        return blockEntityFactory.get().apply(pos, state);
+        return blockEntityType.create(pos, state);
     }
 
     /**

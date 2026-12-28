@@ -11,6 +11,7 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.neoforge.data.event.GatherDataEvent;
 import venomized.mods.extendedsignals.core.data.SoundEventDataGenerator;
+import venomized.mods.extendedsignals.core.registry.ExtendedSignalsRegistrate;
 import venomized.mods.extendedsignals.de.block.GermanyBlocks;
 import venomized.mods.extendedsignals.de.block.entity.GermanyBlockEntities;
 
@@ -18,7 +19,7 @@ import venomized.mods.extendedsignals.de.block.entity.GermanyBlockEntities;
 public class ExtendedSignalsGermany {
     public static final String MOD_ID = "extended_signals_de";
 
-    public static final NonNullSupplier<Registrate> REGISTRATE = NonNullSupplier.lazy(() -> Registrate.create(MOD_ID));
+    public static final NonNullSupplier<ExtendedSignalsRegistrate> REGISTRATE = NonNullSupplier.lazy(() -> ExtendedSignalsRegistrate.create(MOD_ID));
 
     public static final RegistryEntry<CreativeModeTab, ?> CREATIVE_TAB = REGISTRATE.get()
             .defaultCreativeTab(MOD_ID, builder -> builder.icon(() -> new ItemStack(GermanyBlocks.HVBlocks.HV_MAIN_SIGNAL.asItem())))

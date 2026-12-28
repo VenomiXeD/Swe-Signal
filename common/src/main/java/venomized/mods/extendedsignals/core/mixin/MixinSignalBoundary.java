@@ -449,7 +449,7 @@ public abstract class MixinSignalBoundary extends TrackEdgePoint implements ISig
      * @param train
      */
     @Override
-    public void applySpeed(boolean front, List<CollectedEdgePoint> points, Train train) {
+    public void applySpeedForTrain(boolean front, List<CollectedEdgePoint> points, Train train) {
         if (isMainSignal(front))
             TrainHelp.updateSpeed(train, currentSignalState(front).getMaxProceedSpeed());
     }

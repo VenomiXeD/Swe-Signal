@@ -30,8 +30,7 @@ import venomized.mods.extendedsignals.core.create.tracks.ISignalStateEvaluator;
 import venomized.mods.extendedsignals.core.create.tracks.InterlockingManager;
 import venomized.mods.extendedsignals.core.create.tracks.points.IExtendedEdgePoint;
 import venomized.mods.extendedsignals.core.create.tracks.points.ISignal;
-import venomized.mods.extendedsignals.core.create.tracks.points.ISignalStateModifier;
-import venomized.mods.extendedsignals.core.create.tracks.points.TrackEdgePointSignalModifier;
+import venomized.mods.extendedsignals.core.create.tracks.points.ISignalSpeedModifier;
 import venomized.mods.extendedsignals.core.mixin.AccessorNavigation;
 import venomized.mods.extendedsignals.core.mixin_interfaces.INavigation;
 import venomized.mods.extendedsignals.core.network.packets.ClientBoundMiscTrainDataPacket;
@@ -197,47 +196,47 @@ public class AdvancedSignalScout {
         persistentCollectedEdgePoints.clear();
         persistentCollectedEdgePoints.addAll(collectedEdgePoints);
 
-        final Map<ResourceLocation, ISignalStateModifier> predictedModifiers = new Object2ReferenceArrayMap<>();
-        for (Map.Entry<ResourceLocation, EncounteredPoint> entry : activeModifiers.entrySet()) {
-            ResourceLocation key = entry.getKey();
-            EncounteredPoint value = entry.getValue();
-            ISignalStateModifier modifierPoint = value.modifier();
-            if (modifierPoint == null)
-                continue;
+        final Map<ResourceLocation, ISignalSpeedModifier> predictedModifiers = new Object2ReferenceArrayMap<>();
+        // for (Map.Entry<ResourceLocation, EncounteredPoint> entry : activeModifiers.entrySet()) {
+        //     ResourceLocation key = entry.getKey();
+        //     EncounteredPoint value = entry.getValue();
+        //     ISignalSpeedModifier modifierPoint = value.modifier();
+        //     if (modifierPoint == null)
+        //         continue;
+// 
+        //     ISignalSpeedModifier.ModifierAction action =
+        //             modifierPoint.shouldApply(value.front(), persistentCollectedEdgePoints, train);
+// 
+        //     if (action == ISignalSpeedModifier.ModifierAction.APPLY)
+        //         predictedModifiers.put(key, value.modifier());
+        //     else if (action == ISignalSpeedModifier.ModifierAction.DISCARD)
+        //         predictedModifiers.remove(key);
+        // }
 
-            ISignalStateModifier.ModifierAction action =
-                    modifierPoint.shouldApply(value.front(), persistentCollectedEdgePoints, train);
-
-            if (action == ISignalStateModifier.ModifierAction.APPLY)
-                predictedModifiers.put(key, value.modifier());
-            else if (action == ISignalStateModifier.ModifierAction.DISCARD)
-                predictedModifiers.remove(key);
-        }
-
-        for (CollectedEdgePoint collected : collectedEdgePoints) {
-            IExtendedEdgePoint boundary = collected.boundary().get();
-            if (boundary == null)
-                continue;
-
-            if (boundary instanceof TrackEdgePointSignalModifier<?> modifierPoint) {
-                ISignalStateModifier.ModifierAction modifierAction = modifierPoint.shouldApply(
-                        collected.signalDirection() == Direction.AxisDirection.POSITIVE,
-                        persistentCollectedEdgePoints, train);
-                if (modifierAction == null) {
-                    ExtendedSignals.LOGGER.info("A Signal modifier returned *null* as an action. This is undefined behavior: {}", modifierPoint.getClass().getName());
-                    continue;
-                }
-
-                switch (modifierAction) {
-                    case APPLY -> predictedModifiers
-                            .put(modifierPoint.getType().getId(), modifierPoint);
-                    case DISCARD -> predictedModifiers
-                            .remove(modifierPoint.getType().getId());
-                }
-            }
-
-            collected.signalModifierSnapshot().addAll(predictedModifiers.values());
-        }
+        // for (CollectedEdgePoint collected : collectedEdgePoints) {
+        //     IExtendedEdgePoint boundary = collected.boundary().get();
+        //     if (boundary == null)
+        //         continue;
+//
+        //     if (boundary instanceof TrackEdgePointSignalModifier<?> modifierPoint) {
+        //         ISignalSpeedModifier.ModifierAction modifierAction = modifierPoint.shouldApply(
+        //                 collected.signalDirection() == Direction.AxisDirection.POSITIVE,
+        //                 persistentCollectedEdgePoints, train);
+        //         if (modifierAction == null) {
+        //             ExtendedSignals.LOGGER.info("A Signal modifier returned *null* as an action. This is undefined behavior: {}", modifierPoint.getClass().getName());
+        //             continue;
+        //         }
+//
+        //         switch (modifierAction) {
+        //             case APPLY -> predictedModifiers
+        //                     .put(modifierPoint.getType().getId(), modifierPoint);
+        //             case DISCARD -> predictedModifiers
+        //                     .remove(modifierPoint.getType().getId());
+        //         }
+        //     }
+//
+        //     collected.signalModifierSnapshot().addAll(predictedModifiers.values());
+        // }
 
         processForwardSignals(lookAheadDistance);
     }
@@ -298,9 +297,9 @@ public class AdvancedSignalScout {
                         .setReservedBy(train.id)
                         .setMaxProceedSpeed(Double.MAX_VALUE); // Reset the speed mainSignal to max, modifiers will end up clamping it
 
-                for (ISignalStateModifier modifier : current.signalModifierSnapshot().stream().filter(Objects::nonNull).toList()) {
-                    modifier.modify(currentSignalState);
-                }
+                // for (ISignalSpeedModifier modifier : current.signalModifierSnapshot().stream().filter(Objects::nonNull).toList()) {
+                //     modifier.modify(currentSignalState);
+                // }
             }
 
 

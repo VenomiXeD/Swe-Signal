@@ -15,6 +15,7 @@ public class PathIdentifierEdgePoint extends DirectionalEdgePoint<PathIdentifier
     @Override
     public Component getName() {
         return Component.translatable("train_map.extended_signals.edgepoint.path_label.name");
+
     }
 
     @Getter

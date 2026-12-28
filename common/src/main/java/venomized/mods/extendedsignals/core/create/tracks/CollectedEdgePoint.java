@@ -2,7 +2,7 @@ package venomized.mods.extendedsignals.core.create.tracks;
 
 import net.minecraft.core.Direction;
 import venomized.mods.extendedsignals.core.create.tracks.points.IExtendedEdgePoint;
-import venomized.mods.extendedsignals.core.create.tracks.points.ISignalStateModifier;
+import venomized.mods.extendedsignals.core.create.tracks.points.ISignalSpeedModifier;
 
 import java.lang.ref.WeakReference;
 import java.util.List;
@@ -12,6 +12,6 @@ public record CollectedEdgePoint(
         Direction.AxisDirection signalDirection,
         boolean obstacle,
         double distance,
-        List<ISignalStateModifier> signalModifierSnapshot
+        List<ISignalSpeedModifier> signalModifierSnapshot
 ) {
 }

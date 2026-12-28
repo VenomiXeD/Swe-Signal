@@ -27,6 +27,7 @@ import venomized.mods.extendedsignals.core.ExtendedSignals;
 import venomized.mods.extendedsignals.core.block.BlockSignal;
 import venomized.mods.extendedsignals.core.block.IAutoBlockEntityBlock;
 import venomized.mods.extendedsignals.core.block.entity.BlockEntitySignal;
+import venomized.mods.extendedsignals.core.client.blockentityrenderer.RendererGeneric;
 import venomized.mods.extendedsignals.core.client.blockentityrenderer.RendererSignal;
 import venomized.mods.extendedsignals.core.signalling.ISignalAspect;
 
@@ -58,7 +59,7 @@ public class ExtendedSignalsRegistrate extends Registrate {
         return ret;
     }
 
-    public <B extends Block & IAutoBlockEntityBlock, E extends BlockEntity> BlockBlockEntityCoBuilder<B, E, ExtendedSignalsRegistrate> blockWithBlockEntityAttached(
+    public <B extends Block & IAutoBlockEntityBlock, E extends BlockEntity> BlockBlockEntityCoBuilder<B, E, ExtendedSignalsRegistrate> blockWithEntity(
             String name,
             NonNullFunction<BlockBehaviour.Properties, B> blockFactory,
             BlockEntityBuilder.BlockEntityFactory<E> blockEntityFactory
@@ -74,12 +75,12 @@ public class ExtendedSignalsRegistrate extends Registrate {
                 .build();
 
         blockEntityBuilder.validBlock(blockBuilder.asSupplier());
-        blockBuilder.onRegisterAfter(blockEntityBuilder.getRegistryKey(), b -> b.setBlockEntityType(blockEntityBuilder.getEntry()::create));
+        blockBuilder.onRegisterAfter(blockEntityBuilder.getRegistryKey(), b -> b.setBlockEntityType(blockEntityBuilder.getEntry()));
 
         return new BlockBlockEntityCoBuilder<>(blockBuilder, blockEntityBuilder);
     }
 
-    public <B extends Block & IAutoBlockEntityBlock, E extends BlockEntity> BlockBlockEntityCoBuilder<B, E, ExtendedSignalsRegistrate> blockWithBlockEntityAttached(
+    public <B extends Block & IAutoBlockEntityBlock, E extends BlockEntity> BlockBlockEntityCoBuilder<B, E, ExtendedSignalsRegistrate> blockWithEntity(
             String nation,
             String assetType,
             String name,
@@ -97,12 +98,12 @@ public class ExtendedSignalsRegistrate extends Registrate {
                 .build();
 
         blockEntityBuilder.validBlock(signalBlockBuilder.asSupplier());
-        signalBlockBuilder.onRegisterAfter(blockEntityBuilder.getRegistryKey(), b -> b.setBlockEntityType(blockEntityBuilder.getEntry()::create));
+        signalBlockBuilder.onRegisterAfter(blockEntityBuilder.getRegistryKey(), b -> b.setBlockEntityType(blockEntityBuilder.getEntry()));
 
         return new BlockBlockEntityCoBuilder<>(signalBlockBuilder, blockEntityBuilder);
     }
 
-    public <B extends Block & IAutoBlockEntityBlock, E extends BlockEntity> BlockBlockEntityCoBuilder<B, E, ExtendedSignalsRegistrate> blockWithBlockEntityAttached(
+    public <B extends Block & IAutoBlockEntityBlock, E extends BlockEntity> BlockBlockEntityCoBuilder<B, E, ExtendedSignalsRegistrate> blockWithEntity(
             String nation,
             String assetType,
             String name,
@@ -110,8 +111,24 @@ public class ExtendedSignalsRegistrate extends Registrate {
             BlockEntityBuilder.BlockEntityFactory<E> blockEntityFactory,
             NonNullSupplier<NonNullFunction<Context, BlockEntityRenderer<E>>> renderer
     ) {
-        return blockWithBlockEntityAttached(nation, assetType, name, blockFactory, blockEntityFactory)
+        return blockWithEntity(nation, assetType, name, blockFactory, blockEntityFactory)
                 .actOnRight(e -> e.renderer(() -> ctx -> renderer.get().apply(ctx)));
+    }
+
+    public <B extends Block & IAutoBlockEntityBlock, E extends BlockEntity> BlockBlockEntityCoBuilder<B, E, ExtendedSignalsRegistrate> blockWithEntity(
+            String nation,
+            String assetType,
+            String name,
+            NonNullFunction<BlockBehaviour.Properties, B> blockFactory,
+            BlockEntityBuilder.BlockEntityFactory<E> blockEntityFactory,
+            boolean defaultRenderer
+    ) {
+
+        BlockBlockEntityCoBuilder<B, E, ExtendedSignalsRegistrate> builder = blockWithEntity(nation, assetType, name, blockFactory, blockEntityFactory);
+        if (defaultRenderer) {
+            builder.actOnRight(be -> be.renderer(() -> RendererGeneric::new));
+        }
+        return builder;
     }
 
     public <S extends ISignalAspect> BlockBlockEntityCoBuilder<BlockSignal, BlockEntitySignal<S>, ExtendedSignalsRegistrate> blockSignal(
@@ -130,7 +147,7 @@ public class ExtendedSignalsRegistrate extends Registrate {
             String name,
             BlockEntityBuilder.BlockEntityFactory<BlockEntitySignal<S>> blockEntityFactory,
             NonNullSupplier<NonNullFunction<Context, BlockEntityRenderer<BlockEntitySignal<S>>>> renderer) {
-        return blockWithBlockEntityAttached(
+        return blockWithEntity(
                 nation, assetType, name, BlockSignal::new, blockEntityFactory, renderer
         );
     }

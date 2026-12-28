@@ -114,19 +114,19 @@ public abstract class MixinTrain implements ITrainDoorData, ITrain {
 
             SignalStateNode signalState = ExtendedSignals.serverNetworkCache().getSignalState(trackEdgePoint.getId(), front);
 
-            if (signalState != null && trackEdgePoint instanceof ISignal) {
-                extendedSignals$encounteredPoints().values().forEach(e -> {
-                    ISignalStateModifier mod = e.modifier();
-                    if (mod == null)
-                        return;
-
-                    if (mod.shouldApply(front, extendedSignals$currentScoutedEdgePoints(), (Train) (Object) this) == ISignalStateModifier.ModifierAction.APPLY)
-                        mod.modify(signalState);
-                });
-            }
+            // if (signalState != null && trackEdgePoint instanceof ISignal) {
+            //     extendedSignals$encounteredPoints().values().forEach(e -> {
+            //         ISignalSpeedModifier mod = e.modifier();
+            //         if (mod == null)
+            //             return;
+//
+            //         if (mod.shouldApply(front, extendedSignals$currentScoutedEdgePoints(), (Train) (Object) this) == ISignalSpeedModifier.ModifierAction.APPLY)
+            //             mod.modify(signalState);
+            //     });
+            // }
 
             if (trackEdgePoint instanceof ITrainSpeedModifier speedPoint) {
-                speedPoint.applySpeed(front, extendedSignals$currentScoutedEdgePoints(), ((Train) (Object) this));
+                speedPoint.applySpeedForTrain(front, extendedSignals$currentScoutedEdgePoints(), ((Train) (Object) this));
             }
 
             if (trackEdgePoint instanceof IExtendedEdgePoint signalBoundary) {
@@ -138,15 +138,15 @@ public abstract class MixinTrain implements ITrainDoorData, ITrain {
                 }
 
 
-                if (trackEdgePoint instanceof TrackEdgePointSignalModifier<?> modifierPoint) {
-                    if (modifierPoint.isAligned(front)) {
-                        if (modifierPoint.isDiscardMode()) {
-                            extendedSignals$encounteredPoints().remove(modifierPoint.getType().getId());
-                        } else {
-                            extendedSignals$encounteredPoints().put(modifierPoint.getType().getId(), new EncounteredPoint(front, modifierPoint));
-                        }
-                    }
-                }
+                // if (trackEdgePoint instanceof TrackEdgePointSignalModifier<?> modifierPoint) {
+                //     if (modifierPoint.isAligned(front)) {
+                //         if (modifierPoint.isDiscardMode()) {
+                //             extendedSignals$encounteredPoints().remove(modifierPoint.getType().getId());
+                //         } else {
+                //             extendedSignals$encounteredPoints().put(modifierPoint.getType().getId(), new EncounteredPoint(front, modifierPoint));
+                //         }
+                //     }
+                // }
             }
 
 

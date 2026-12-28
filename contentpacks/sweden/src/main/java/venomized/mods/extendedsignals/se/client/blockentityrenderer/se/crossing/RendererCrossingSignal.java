@@ -4,7 +4,7 @@ import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import venomized.mods.extendedsignals.core.client.blockentityrenderer.RendererGeneric;
 import venomized.mods.extendedsignals.se.block.entity.signals.auxillary.BlockEntityCrossingSignal;
 
-public class RendererCrossingSignal<T extends BlockEntityCrossingSignal> extends RendererGeneric<T> {
+public class RendererCrossingSignal extends RendererGeneric<BlockEntityCrossingSignal> {
     public RendererCrossingSignal(BlockEntityRendererProvider.Context context) {
         super(context);
     }

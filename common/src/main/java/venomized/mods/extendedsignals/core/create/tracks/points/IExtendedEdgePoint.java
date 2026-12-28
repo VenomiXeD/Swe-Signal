@@ -12,6 +12,10 @@ import javax.annotation.Nullable;
 public interface IExtendedEdgePoint extends ITrackEdgePoint {
     Component getName();
 
+    default Component getDescription() {
+        return Component.empty();
+    }
+
     default boolean facingDirections(boolean primary, TrackNode node) {
         return false;
     }

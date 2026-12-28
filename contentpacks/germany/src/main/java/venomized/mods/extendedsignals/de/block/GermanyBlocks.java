@@ -1,14 +1,18 @@
 package venomized.mods.extendedsignals.de.block;
 
-import com.tterrag.registrate.Registrate;
 import com.tterrag.registrate.util.entry.BlockEntry;
 import net.minecraft.world.level.block.Block;
 import venomized.mods.extendedsignals.core.block.BlockModelled;
 import venomized.mods.extendedsignals.core.block.entity.BlockEntityModelled;
+import venomized.mods.extendedsignals.core.client.blockentityrenderer.RendererCrossingGate;
+import venomized.mods.extendedsignals.core.client.blockentityrenderer.RendererGeneric;
+import venomized.mods.extendedsignals.core.registry.BlockBlockEntityCoEntry;
+import venomized.mods.extendedsignals.core.registry.ExtendedSignalsRegistrate;
 import venomized.mods.extendedsignals.core.util.RegistrateHelper;
 import venomized.mods.extendedsignals.de.ExtendedSignalsGermany;
 import venomized.mods.extendedsignals.de.block.entity.BlockEntityCrossbuck;
-import venomized.mods.extendedsignals.de.block.entity.GermanyBlockEntities;
+import venomized.mods.extendedsignals.de.block.entity.BlockEntityCrossingLight;
+import venomized.mods.extendedsignals.de.block.entity.BlockEntityGate;
 import venomized.mods.extendedsignals.de.block.entity.signs.*;
 import venomized.mods.extendedsignals.de.block.signals.hv.BlockHVCombinedSignal;
 import venomized.mods.extendedsignals.de.block.signals.hv.BlockHVDistantSignal;
@@ -19,6 +23,8 @@ import venomized.mods.extendedsignals.de.block.signals.ks.BlockKsCombinedSignal;
 import venomized.mods.extendedsignals.de.block.signals.ks.BlockKsDistantRepeaterSignal;
 import venomized.mods.extendedsignals.de.block.signals.ks.BlockKsDistantSignal;
 import venomized.mods.extendedsignals.de.block.signals.ks.BlockKsMainSignal;
+import venomized.mods.extendedsignals.de.client.blockentityrenderer.RendererCrossingLight;
+import venomized.mods.extendedsignals.de.client.blockentityrenderer.RendererLf;
 
 public final class GermanyBlocks {
     // HV System
@@ -110,41 +116,32 @@ public final class GermanyBlocks {
     }
 
     public static final class SignBlocks {
-        public static BlockEntry<BlockModelled> LF_6 = RegistrateHelper
-                .blockEntityAttached(registrate(), "de", "signs", "lf_6", BlockModelled::blockEntity, () -> GermanyBlockEntities.SignBlockEntities.SIGN_LF6::create)
+        public static BlockBlockEntityCoEntry<BlockModelled, BlockEntityLf6> LF_6 = registrate().blockWithEntity("de", "signs", "lf_6", BlockModelled::new, BlockEntityLf6::new, true)
+                .actOnRight(be -> be.renderer(() -> RendererLf::new))
                 .register();
-
-        public static BlockEntry<BlockModelled> LF_7 = RegistrateHelper
-                .blockEntityAttached(registrate(), "de", "signs", "lf_7", BlockModelled::blockEntity, () -> GermanyBlockEntities.SignBlockEntities.SIGN_LF7::create)
+        public static BlockBlockEntityCoEntry<BlockModelled, BlockEntityLf7> LF_7 = registrate().blockWithEntity("de", "signs", "lf_7", BlockModelled::new, BlockEntityLf7::new, true)
+                .actOnRight(be -> be.renderer(() -> RendererLf::new))
                 .register();
-
-        public static BlockEntry<BlockModelled> NE_1 = RegistrateHelper
-                .modelledBlock(registrate(), "de", "signs", "ne_1", BlockModelled::modelBlockEntity, BlockEntityModelled::new)
-                .lang("Auxiliary Sign [Ne 1]")
+        public static BlockBlockEntityCoEntry<BlockModelled, BlockEntityModelled> NE_1 = registrate().blockWithEntity("de", "signs", "ne_1", BlockModelled::new, BlockEntityModelled::new, true)
+                .actOnLeft(b -> b.lang("Auxiliary Sign [Ne 1]"))
                 .register();
-        public static BlockEntry<BlockModelled> NE_2 = RegistrateHelper
-                .modelledBlock(registrate(), "de", "signs", "ne_2_west", BlockModelled::modelBlockEntity, BlockEntityNe2::new)
-                .lang("Auxiliary Sign [Ne 2]")
+        public static BlockBlockEntityCoEntry<BlockModelled, BlockEntityNe2> NE_2 = registrate().blockWithEntity("de", "signs", "ne_2_west", BlockModelled::new, BlockEntityNe2::new, true)
+                .actOnLeft(b -> b.lang("Auxiliary Sign [Ne 2]"))
                 .register();
-        public static BlockEntry<BlockModelled> NE_2_SMALL = RegistrateHelper
-                .modelledBlock(registrate(), "de", "signs", "ne_2_small_west", BlockModelled::modelBlockEntity, BlockEntityNe2Small::new)
-                .lang("Auxiliary Sign [Ne 2, Small]")
+        public static BlockBlockEntityCoEntry<BlockModelled, BlockEntityNe2Small> NE_2_SMALL = registrate().blockWithEntity("de", "signs", "ne_2_small_west", BlockModelled::new, BlockEntityNe2Small::new, true)
+                .actOnLeft(b -> b.lang("Auxiliary Sign [Ne 2, Small]"))
                 .register();
-        public static BlockEntry<BlockModelled> NE_3 = RegistrateHelper
-                .modelledBlock(registrate(), "de", "signs", "ne_3", BlockModelled::modelBlockEntity, BlockEntityNe3::new)
-                .lang("Auxiliary Sign [Ne 3]")
+        public static BlockBlockEntityCoEntry<BlockModelled, BlockEntityNe3> NE_3 = registrate().blockWithEntity("de", "signs", "ne_3", BlockModelled::new, BlockEntityNe3::new, true)
+                .actOnLeft(b -> b.lang("Auxiliary Sign [Ne 3]"))
                 .register();
-        public static BlockEntry<BlockModelled> NE_4 = RegistrateHelper
-                .modelledBlock(registrate(), "de", "signs", "ne_4_west", BlockModelled::modelBlockEntity, BlockEntityModelled::new)
-                .lang("Auxiliary Sign [Ne 4]")
+        public static BlockBlockEntityCoEntry<BlockModelled, BlockEntityModelled> NE_4 = registrate().blockWithEntity("de", "signs", "ne_4_west", BlockModelled::new, BlockEntityModelled::new, true)
+                .actOnLeft(b -> b.lang("Auxiliary Sign [Ne 4]"))
                 .register();
-        public static BlockEntry<BlockModelled> NE_5 = RegistrateHelper
-                .modelledBlock(registrate(), "de", "signs", "ne_5_west", BlockModelled::modelBlockEntity, BlockEntityNe5::new)
-                .lang("Auxiliary Sign [Ne 5]")
+        public static BlockBlockEntityCoEntry<BlockModelled, BlockEntityNe5> NE_5 = registrate().blockWithEntity("de", "signs", "ne_5_west", BlockModelled::new, BlockEntityNe5::new, true)
+                .actOnLeft(b -> b.lang("Auxiliary Sign [Ne 5]"))
                 .register();
-        public static BlockEntry<BlockModelled> NE_5_SMALL = RegistrateHelper
-                .modelledBlock(registrate(), "de", "signs", "ne_5_small_west", BlockModelled::modelBlockEntity, BlockEntityNe5Small::new)
-                .lang("Auxiliary Sign [Ne 5, Small]")
+        public static BlockBlockEntityCoEntry<BlockModelled, BlockEntityNe5Small> NE_5_SMALL = registrate().blockWithEntity("de", "signs", "ne_5_small_west", BlockModelled::new, BlockEntityNe5Small::new, true)
+                .actOnLeft(b -> b.lang("Auxiliary Sign [Ne 5, Small]"))
                 .register();
 
         public static void init() {
@@ -152,23 +149,20 @@ public final class GermanyBlocks {
     }
 
     // MISC
-    public static BlockEntry<BlockGate> CROSSING_GATE = RegistrateHelper
-            .modelledBlock(registrate(), "de", "crossings", "gate", BlockGate::new)
-            .lang("Railway Crossing Gate")
+    public static BlockBlockEntityCoEntry<BlockGate, BlockEntityGate> CROSSING_GATE = registrate().blockWithEntity("de", "crossings", "gate", BlockGate::new, BlockEntityGate::new, () -> RendererCrossingGate::new)
+            .actOnLeft(b -> b.lang("Railway Crossing Gate"))
             .register();
 
-    public static BlockEntry<BlockCrossingLight> CROSSING_LIGHT = RegistrateHelper
-            .modelledBlock(registrate(), "de", "crossings", "crossing_light", BlockCrossingLight::new)
-            .lang("Railway Crossing Light")
+    public static BlockBlockEntityCoEntry<BlockCrossingLight, BlockEntityCrossingLight> CROSSING_LIGHT = registrate().blockWithEntity("de", "crossings", "crossing_light", BlockCrossingLight::new, BlockEntityCrossingLight::new, () -> RendererCrossingLight::new)
+            .actOnLeft(b -> b.lang("Railway Crossing Light"))
             .register();
 
-    public static BlockEntry<BlockModelled> CROSSBUCKS = RegistrateHelper
-            .modelledBlock(registrate(), "de", "crossings", "crossbuck", BlockModelled::modelBlockEntity, BlockEntityCrossbuck::new)
-            .lang("Crossbucks")
+    public static BlockBlockEntityCoEntry<BlockModelled, BlockEntityCrossbuck> CROSSBUCKS = registrate().blockWithEntity("de", "crossings", "crossbuck", BlockModelled::new, BlockEntityCrossbuck::new, true)
+            .actOnLeft(b -> b.lang("Crossbucks"))
             .register();
 
 
-    public static Registrate registrate() {
+    public static ExtendedSignalsRegistrate registrate() {
         return ExtendedSignalsGermany.REGISTRATE.get();
     }
 

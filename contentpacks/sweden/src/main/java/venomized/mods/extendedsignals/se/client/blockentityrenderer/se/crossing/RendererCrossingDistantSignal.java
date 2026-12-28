@@ -1,10 +1,10 @@
 package venomized.mods.extendedsignals.se.client.blockentityrenderer.se.crossing;
 
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
+import venomized.mods.extendedsignals.core.block.entity.BlockEntityCrossingObject;
 import venomized.mods.extendedsignals.core.client.blockentityrenderer.RendererGeneric;
-import venomized.mods.extendedsignals.se.block.entity.signals.auxillary.BlockEntityCrossingDistantSignal;
 
-public class RendererCrossingDistantSignal<T extends BlockEntityCrossingDistantSignal> extends RendererGeneric<T> {
+public class RendererCrossingDistantSignal extends RendererGeneric<BlockEntityCrossingObject> {
     public RendererCrossingDistantSignal(BlockEntityRendererProvider.Context context) {
         super(context);
     }

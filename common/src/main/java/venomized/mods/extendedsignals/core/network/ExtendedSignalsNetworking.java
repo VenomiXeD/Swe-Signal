@@ -94,12 +94,6 @@ public class ExtendedSignalsNetworking {
         );
 
         CHANNEL.playToServer(
-                ServerBoundConfigurePointPacket.TYPE,
-                ServerBoundConfigurePointPacket.STREAM_CODEC,
-                ServerBoundConfigurePointPacket::handle
-        );
-
-        CHANNEL.playToServer(
                 ServerBoundConfigureRuleProgramPacket.TYPE,
                 ServerBoundConfigureRuleProgramPacket.STREAM_CODEC,
                 ServerBoundConfigureRuleProgramPacket::handle

@@ -6,5 +6,5 @@ import venomized.mods.extendedsignals.core.create.tracks.CollectedEdgePoint;
 import java.util.List;
 
 public interface ITrainSpeedModifier {
-    void applySpeed(boolean front, List<CollectedEdgePoint> points, Train train);
+    void applySpeedForTrain(boolean front, List<CollectedEdgePoint> points, Train train);
 }

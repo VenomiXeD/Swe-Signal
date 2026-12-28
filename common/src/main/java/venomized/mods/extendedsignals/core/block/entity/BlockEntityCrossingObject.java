@@ -12,7 +12,7 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.Optional;
 
-public abstract class BlockEntityCrossingObject extends BlockEntityModelled implements ISignalItemInteractable {
+public class BlockEntityCrossingObject extends BlockEntityModelled implements ISignalItemInteractable {
     @Nullable
     public BlockPos railroadCrossingControllerPos;
 

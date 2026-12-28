@@ -39,7 +39,7 @@ public class RegistrateHelper {
 
     @Deprecated
     /**
-     * @deprecated Use {@link venomized.mods.extendedsignals.core.registry.ExtendedSignalsRegistrate#blockWithBlockEntityAttached(String, String, String, NonNullFunction, BlockEntityBuilder.BlockEntityFactory)}
+     * @deprecated Use {@link venomized.mods.extendedsignals.core.registry.ExtendedSignalsRegistrate#blockWithEntity(String, String, String, NonNullFunction, BlockEntityBuilder.BlockEntityFactory)}
      */
     public static <T extends Block> BlockBuilder<T, Registrate> modelledBlock(Registrate registrateInstance, String name, NonNullFunction<BlockBehaviour.Properties, T> blockCreator) {
         return registrateInstance
@@ -87,7 +87,7 @@ public class RegistrateHelper {
 
     @Deprecated
     /**
-     * @deprecated Use {@link venomized.mods.extendedsignals.core.registry.ExtendedSignalsRegistrate#blockWithBlockEntityAttached(String, String, String, NonNullFunction, BlockEntityBuilder.BlockEntityFactory)}
+     * @deprecated Use {@link venomized.mods.extendedsignals.core.registry.ExtendedSignalsRegistrate#blockWithEntity(String, String, String, NonNullFunction, BlockEntityBuilder.BlockEntityFactory)}
      */
     public static <T extends Block> BlockBuilder<T, Registrate> modelledBlock(Registrate registrateInstance, String nation, String assetType, String name, NonNullFunction<BlockBehaviour.Properties, T> blockCreator) {
         String properName = name.replaceAll("(\\d+)l", "$1 Light")
@@ -130,7 +130,7 @@ public class RegistrateHelper {
 
     @Deprecated
     /**
-     * @deprecated Use {@link venomized.mods.extendedsignals.core.registry.ExtendedSignalsRegistrate#blockWithBlockEntityAttached(String, String, String, NonNullFunction, BlockEntityBuilder.BlockEntityFactory)}
+     * @deprecated Use {@link venomized.mods.extendedsignals.core.registry.ExtendedSignalsRegistrate#blockWithEntity(String, String, String, NonNullFunction, BlockEntityBuilder.BlockEntityFactory)}
      */
     public static <T extends BlockModelled> BlockBuilder<T, Registrate> modelledBlock(Registrate registrateInstance, String nation, String assetType, String name, Function<Supplier<BiFunction<BlockPos, BlockState, BlockEntity>>, NonNullFunction<BlockBehaviour.Properties, T>> blockFactory, BlockEntityBuilder.BlockEntityFactory<? extends BlockEntityModelled> blockEntityFactory) {
         String properName = name.replaceAll("(\\d+)l", "$1 Light")
@@ -165,7 +165,7 @@ public class RegistrateHelper {
 
     @Deprecated
     /**
-     * @deprecated Use {@link venomized.mods.extendedsignals.core.registry.ExtendedSignalsRegistrate#blockWithBlockEntityAttached(String, String, String, NonNullFunction, BlockEntityBuilder.BlockEntityFactory)}
+     * @deprecated Use {@link venomized.mods.extendedsignals.core.registry.ExtendedSignalsRegistrate#blockWithEntity(String, String, String, NonNullFunction, BlockEntityBuilder.BlockEntityFactory)}
      */
     public static <T extends BlockModelled> BlockBuilder<T, Registrate> defaultSignalBlock(
             Registrate registrateInstance,
@@ -207,7 +207,7 @@ public class RegistrateHelper {
 
     @Deprecated
     /**
-     * @deprecated Use {@link venomized.mods.extendedsignals.core.registry.ExtendedSignalsRegistrate#blockWithBlockEntityAttached(String, String, String, NonNullFunction, BlockEntityBuilder.BlockEntityFactory)}
+     * @deprecated Use {@link venomized.mods.extendedsignals.core.registry.ExtendedSignalsRegistrate#blockWithEntity(String, String, String, NonNullFunction, BlockEntityBuilder.BlockEntityFactory)}
      */
     public static <T extends BlockModelled, E extends BlockEntity> BlockBuilder<T, Registrate> blockEntityAttached(Registrate registrateInstance, String nation, String assetType, String name, Function<Supplier<BiFunction<BlockPos, BlockState, E>>, NonNullFunction<BlockBehaviour.Properties, T>> blockFactory, Supplier<NonNullBiFunction<BlockPos, BlockState, E>> blockEntityCreator) {
         String properName = name.replaceAll("(\\d+)l", "$1 Light")
@@ -276,7 +276,7 @@ public class RegistrateHelper {
 
     @Deprecated
     /**
-     * @deprecated Use {@link venomized.mods.extendedsignals.core.registry.ExtendedSignalsRegistrate#blockWithBlockEntityAttached(String, String, String, NonNullFunction, BlockEntityBuilder.BlockEntityFactory)}
+     * @deprecated Use {@link venomized.mods.extendedsignals.core.registry.ExtendedSignalsRegistrate#blockWithEntity(String, String, String, NonNullFunction, BlockEntityBuilder.BlockEntityFactory)}
      */
     @SafeVarargs
     public static <T extends BlockEntity> BlockEntityBuilder<T, Registrate> simpleBlockEntity(Registrate registrateInstance, String beName, BlockEntityBuilder.BlockEntityFactory<T> beFactory, NonNullSupplier<? extends Block>... validBlock) {

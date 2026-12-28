@@ -19,15 +19,8 @@ public class BlockSignal extends BlockModelled {
         super(pProperties);
     }
 
-    /**
-     * @param pLevel
-     * @param pState
-     * @param pBlockEntityType
-     * @param <T>
-     * @return
-     */
     @Override
-    public @Nullable <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level pLevel, BlockState pState, BlockEntityType<T> pBlockEntityType) {
+    public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level pLevel, BlockState pState, BlockEntityType<T> pBlockEntityType) {
         if (pLevel.isClientSide() && pBlockEntityType.isValid(pState)) {
             return (level, pos, state, be) -> {
                 BlockEntitySignal.clientTick((BlockEntitySignal<?>) be, pLevel, pos, state);

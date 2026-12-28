@@ -14,24 +14,7 @@ import venomized.mods.extendedsignals.core.block.entity.BlockEntityModelled;
 import java.util.function.BiFunction;
 import java.util.function.Supplier;
 
-public class BlockModelled extends BlockWithEntityWrapper {
-    public static NonNullFunction<Properties, BlockModelled> modelBlockEntity(Supplier<BiFunction<BlockPos, BlockState, BlockEntity>> blockEntityFactory) {
-        return (prop) -> {
-            BlockModelled block = new BlockModelled(prop);
-            block.blockEntityFactory = blockEntityFactory;
-            return block;
-        };
-    }
-
-
-    public static <E extends BlockEntityModelled> NonNullFunction<Properties, BlockModelled> blockEntity(Supplier<BiFunction<BlockPos, BlockState, E>> blockEntityFactory) {
-        return (prop) -> {
-            BlockModelled block = new BlockModelled(prop);
-            block.blockEntityFactory = () -> blockEntityFactory.get()::apply;
-            return block;
-        };
-    }
-
+public class BlockModelled extends BlockWithEntityWrapper<BlockEntityModelled> {
     /**
      * @param pProperties
      */

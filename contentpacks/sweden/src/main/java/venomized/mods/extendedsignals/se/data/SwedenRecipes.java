@@ -42,47 +42,47 @@ public class SwedenRecipes extends RecipeProvider {
                 .addStep(DeployerApplicationRecipe::new, rb -> rb.require(AllItems.ELECTRON_TUBE))
                 .addStep(PressingRecipe::new, rb -> rb)
                 .loops(1)
-                .addOutput(SwedenBlocks.SIGNAL_ENDPOINT.asItem(), 1)
+                .addOutput(SwedenBlocks.SIGNAL_ENDPOINT.left().asItem(), 1)
                 .build(p_recipeOutput);
 
         new SequencedAssemblyRecipeBuilder(ExtendedSignalsSweden.res("2_signal"))
-                .require(SwedenBlocks.SIGNAL_ENDPOINT.asItem())
+                .require(SwedenBlocks.SIGNAL_ENDPOINT.left().asItem())
                 .transitionTo(SwedenItems.INCOMPLETE_SIGNAL.get())
                 .addStep(DeployerApplicationRecipe::new, rb -> rb.require(CommonMetal.IRON.plates))
                 .addStep(DeployerApplicationRecipe::new, rb -> rb.require(AllItems.ELECTRON_TUBE))
                 .addStep(PressingRecipe::new, rb -> rb)
                 .loops(1)
-                .addOutput(SwedenBlocks.SIGNAL_MAIN_2_MODERN.asItem(), 1)
+                .addOutput(SwedenBlocks.SIGNAL_MAIN_2_MODERN.left().asItem(), 1)
                 .build(p_recipeOutput);
 
         new SequencedAssemblyRecipeBuilder(ExtendedSignalsSweden.res("3_signal"))
-                .require(SwedenBlocks.SIGNAL_MAIN_2_MODERN.asItem())
+                .require(SwedenBlocks.SIGNAL_MAIN_2_MODERN.left().asItem())
                 .transitionTo(SwedenItems.INCOMPLETE_SIGNAL.get())
                 .addStep(DeployerApplicationRecipe::new, rb -> rb.require(CommonMetal.IRON.plates))
                 .addStep(DeployerApplicationRecipe::new, rb -> rb.require(AllItems.ELECTRON_TUBE))
                 .addStep(PressingRecipe::new, rb -> rb)
                 .loops(1)
-                .addOutput(SwedenBlocks.SIGNAL_MAIN_3_MODERN.asItem(), 1)
+                .addOutput(SwedenBlocks.SIGNAL_MAIN_3_MODERN.left().asItem(), 1)
                 .build(p_recipeOutput);
 
         new SequencedAssemblyRecipeBuilder(ExtendedSignalsSweden.res("4_signal"))
-                .require(SwedenBlocks.SIGNAL_MAIN_3_MODERN.asItem())
+                .require(SwedenBlocks.SIGNAL_MAIN_3_MODERN.left().asItem())
                 .transitionTo(SwedenItems.INCOMPLETE_SIGNAL.get())
                 .addStep(DeployerApplicationRecipe::new, rb -> rb.require(CommonMetal.IRON.plates))
                 .addStep(DeployerApplicationRecipe::new, rb -> rb.require(AllItems.ELECTRON_TUBE))
                 .addStep(PressingRecipe::new, rb -> rb)
                 .loops(1)
-                .addOutput(SwedenBlocks.SIGNAL_COMBINED_4_MODERN.asItem(), 1)
+                .addOutput(SwedenBlocks.SIGNAL_COMBINED_4_MODERN.left().asItem(), 1)
                 .build(p_recipeOutput);
 
         new SequencedAssemblyRecipeBuilder(ExtendedSignalsSweden.res("5_signal"))
-                .require(SwedenBlocks.SIGNAL_COMBINED_4_MODERN.asItem())
+                .require(SwedenBlocks.SIGNAL_COMBINED_4_MODERN.left().asItem())
                 .transitionTo(SwedenItems.INCOMPLETE_SIGNAL.get())
                 .addStep(DeployerApplicationRecipe::new, rb -> rb.require(CommonMetal.IRON.plates))
                 .addStep(DeployerApplicationRecipe::new, rb -> rb.require(AllItems.ELECTRON_TUBE))
                 .addStep(PressingRecipe::new, rb -> rb)
                 .loops(1)
-                .addOutput(SwedenBlocks.SIGNAL_COMBINED_5_MODERN.asItem(), 1)
+                .addOutput(SwedenBlocks.SIGNAL_COMBINED_5_MODERN.left().asItem(), 1)
                 .build(p_recipeOutput);
 
         new SequencedAssemblyRecipeBuilder(ExtendedSignalsSweden.res("dwarf_signal"))
@@ -96,11 +96,11 @@ public class SwedenRecipes extends RecipeProvider {
                 .addStep(DeployerApplicationRecipe::new, rb -> rb.require(AllItems.ELECTRON_TUBE))
                 .addStep(PressingRecipe::new, rb -> rb)
                 .loops(1)
-                .addOutput(SwedenBlocks.SIGNAL_DWARF_MODERN.asItem(), 1)
+                .addOutput(SwedenBlocks.SIGNAL_DWARF_MODERN.left().asItem(), 1)
                 .build(p_recipeOutput);
 
         new SequencedAssemblyRecipeBuilder(ExtendedSignalsSweden.res("main_dwarf_signal"))
-                .require(SwedenBlocks.SIGNAL_DWARF_MODERN.asItem())
+                .require(SwedenBlocks.SIGNAL_DWARF_MODERN.left().asItem())
                 .transitionTo(SwedenItems.INCOMPLETE_SIGNAL.get())
                 .addStep(DeployerApplicationRecipe::new, rb -> rb.require(CommonMetal.IRON.plates))
                 .addStep(DeployerApplicationRecipe::new, rb -> rb.require(CommonMetal.IRON.nuggets))
@@ -109,7 +109,7 @@ public class SwedenRecipes extends RecipeProvider {
                 .addStep(DeployerApplicationRecipe::new, rb -> rb.require(AllItems.ELECTRON_TUBE))
                 .addStep(PressingRecipe::new, rb -> rb)
                 .loops(1)
-                .addOutput(SwedenBlocks.SIGNAL_MAIN_DWARF_MODERN.asItem(), 1)
+                .addOutput(SwedenBlocks.SIGNAL_MAIN_DWARF_MODERN.left().asItem(), 1)
                 .build(p_recipeOutput);
 
         new SequencedAssemblyRecipeBuilder(ExtendedSignalsSweden.res("distant_3_signal"))
@@ -122,7 +122,7 @@ public class SwedenRecipes extends RecipeProvider {
                 .addStep(DeployerApplicationRecipe::new, rb -> rb.require(AllItems.ELECTRON_TUBE))
                 .addStep(PressingRecipe::new, rb -> rb)
                 .loops(1)
-                .addOutput(SwedenBlocks.SIGNAL_DISTANT_3_MODERN.asItem(), 1)
+                .addOutput(SwedenBlocks.SIGNAL_DISTANT_3_MODERN.left().asItem(), 1)
                 .build(p_recipeOutput);
 
         new SequencedAssemblyRecipeBuilder(ExtendedSignalsSweden.res("crossing_lights"))
@@ -134,7 +134,7 @@ public class SwedenRecipes extends RecipeProvider {
                 .addStep(DeployerApplicationRecipe::new, rb -> rb.require(AllItems.ELECTRON_TUBE))
                 .addStep(PressingRecipe::new, rb -> rb)
                 .loops(1)
-                .addOutput(SwedenBlocks.CROSSING_LIGHTS_MODERN.asItem(), 1)
+                .addOutput(SwedenBlocks.CROSSING_LIGHTS_MODERN.left().asItem(), 1)
                 .build(p_recipeOutput);
 
         new SequencedAssemblyRecipeBuilder(ExtendedSignalsSweden.res("crossing_gate"))
@@ -148,7 +148,7 @@ public class SwedenRecipes extends RecipeProvider {
                 .addStep(DeployerApplicationRecipe::new, rb -> rb.require(Tags.Items.FENCES))
                 .addStep(DeployerApplicationRecipe::new, rb -> rb.require(Tags.Items.FENCES))
                 .loops(1)
-                .addOutput(SwedenBlocks.CROSSING_GATE_MODERN.asItem(), 1)
+                .addOutput(SwedenBlocks.CROSSING_GATE_MODERN.left().asItem(), 1)
                 .build(p_recipeOutput);
     }
 }

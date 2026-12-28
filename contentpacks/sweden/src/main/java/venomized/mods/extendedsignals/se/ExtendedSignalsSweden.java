@@ -23,7 +23,7 @@ public class ExtendedSignalsSweden {
     public static final NonNullSupplier<ExtendedSignalsRegistrate> REGISTRATE = NonNullSupplier.lazy(() -> ExtendedSignalsRegistrate.create(MOD_ID));
 
     public static final RegistryEntry<CreativeModeTab, ?> CREATIVE_TAB = REGISTRATE.get()
-            .defaultCreativeTab(MOD_ID, builder -> builder.icon(() -> new ItemStack(SwedenBlocks.SIGNAL_MAIN_2_MODERN.asItem())))
+            .defaultCreativeTab(MOD_ID, builder -> builder.icon(() -> new ItemStack(SwedenBlocks.SIGNAL_MAIN_2_MODERN.left().asItem())))
             .register();
 
     public ExtendedSignalsSweden(ModContainer mod) {

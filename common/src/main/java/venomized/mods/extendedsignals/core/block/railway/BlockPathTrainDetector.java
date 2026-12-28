@@ -3,34 +3,19 @@ package venomized.mods.extendedsignals.core.block.railway;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import org.jetbrains.annotations.Nullable;
-import venomized.mods.extendedsignals.core.block.entity.CoreBlockEntities;
-import venomized.mods.extendedsignals.core.block.entity.railway.BlockEntityTrainPathObserver;
+import venomized.mods.extendedsignals.core.block.BlockWithEntityWrapper;
+import venomized.mods.extendedsignals.core.block.CoreBlocks;
 
-public class BlockPathTrainDetector extends EdgePointBlock<BlockEntityTrainPathObserver> {
+public class BlockPathTrainDetector extends BlockWithEntityWrapper {
     /**
      * @param pProperties
      */
     public BlockPathTrainDetector(Properties pProperties) {
         super(pProperties);
-    }
-
-    /**
-     * @return
-     */
-    @Override
-    public Class<BlockEntityTrainPathObserver> getBlockEntityClass() {
-        return BlockEntityTrainPathObserver.class;
-    }
-
-    /**
-     * @return
-     */
-    @Override
-    public BlockEntityType<BlockEntityTrainPathObserver> getBlockEntityType() {
-        return CoreBlockEntities.PATH_TRAIN_DETECTOR.get();
     }
 
     /**
@@ -63,8 +48,16 @@ public class BlockPathTrainDetector extends EdgePointBlock<BlockEntityTrainPathO
      */
     @Override
     public int getSignal(BlockState pState, BlockGetter pLevel, BlockPos pPos, Direction pDirection) {
-        return pLevel.getBlockEntity(pPos, getBlockEntityType())
+        return pLevel.getBlockEntity(pPos, CoreBlocks.PATH_TRAIN_DETECTOR.right().get())
                 .map(e -> e.redstoneOutput)
                 .orElse(0);
+    }
+
+    /**
+     * @return
+     */
+    @Override
+    public Class getBlockEntityClass() {
+        return BlockPathTrainDetector.class;
     }
 }

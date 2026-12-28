@@ -100,30 +100,9 @@ public final class GermanyBlockEntities {
     }
 
     public static final class SignBlockEntities {
-        public static BlockEntityEntry<BlockEntityLf6> SIGN_LF6 = RegistrateHelper
-                .simpleBlockEntity(registrate(), "lf_6", BlockEntityLf6::new, GermanyBlocks.SignBlocks.LF_6)
-                .renderer(() -> RendererLf::new)
-                .register();
-        public static BlockEntityEntry<BlockEntityLf7> SIGN_LF7 = RegistrateHelper
-                .simpleBlockEntity(registrate(), "lf_7", BlockEntityLf7::new, GermanyBlocks.SignBlocks.LF_7)
-                .renderer(() -> RendererLf::new)
-                .register();
-
         public static void init() {
         }
     }
-
-
-    // Misc
-    public static BlockEntityEntry<BlockEntityGate> CROSSING_GATE = RegistrateHelper
-            .simpleBlockEntity(registrate(), "crossing_gate", BlockEntityGate::new, GermanyBlocks.CROSSING_GATE)
-            .renderer(() -> RendererCrossingGate::new)
-            .register();
-
-    public static BlockEntityEntry<BlockEntityCrossingLight> CROSSING_LIGHT = RegistrateHelper
-            .simpleBlockEntity(registrate(), "crossing_light", BlockEntityCrossingLight::new, GermanyBlocks.CROSSING_LIGHT)
-            .renderer(() -> RendererCrossingLight::new)
-            .register();
 
     public static Registrate registrate() {
         return ExtendedSignalsGermany.REGISTRATE.get();

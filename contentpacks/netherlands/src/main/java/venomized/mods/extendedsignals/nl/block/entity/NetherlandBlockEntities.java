@@ -8,13 +8,6 @@ import venomized.mods.extendedsignals.nl.block.NetherlandBlocks;
 import venomized.mods.extendedsignals.nl.client.renderer.RendererGate;
 
 public final class NetherlandBlockEntities {
-    public static BlockEntityEntry<BlockEntityGate> GATE = RegistrateHelper
-            .simpleBlockEntity(
-                    registrate(), "gate", BlockEntityGate::new, NetherlandBlocks.CROSSING_GATE
-            )
-            .renderer(() -> RendererGate::new)
-            .register();
-
     public static Registrate registrate() {
         return ExtendedSignalsNetherlands.REGISTRATE.get();
     }
