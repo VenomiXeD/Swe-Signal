@@ -2,4 +2,4 @@ dependencies {
     implementation(project(":common"))
 }
 
-version = "0.0.1.5a-beta-devbuild"
+version = "0.0.1.5b-beta-devbuild"
