@@ -5,8 +5,8 @@ import com.simibubi.create.foundation.blockEntity.behaviour.BlockEntityBehaviour
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
-import venomized.mods.extendedsignals.core.create.tracks.points.CoreEdgePoints;
-import venomized.mods.extendedsignals.core.create.tracks.points.PathIdentifierEdgePoint;
+import venomized.mods.extendedsignals.core.trains.tracks.points.CoreEdgePoints;
+import venomized.mods.extendedsignals.core.trains.tracks.points.PathIdentifierEdgePoint;
 
 import java.util.List;
 

@@ -257,7 +257,7 @@ public class SignalStateNode {
         return !this.journeyPermitted;
     }
 
-    public SignalStateNode passed() {
+    public SignalStateNode toStop() {
         this.journeyPermitted = false;
         this.maxProceedSpeed = Double.MAX_VALUE;
         this.miscTags.clear();

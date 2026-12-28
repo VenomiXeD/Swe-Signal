@@ -70,10 +70,10 @@ public record ServerBoundRequestShuntPacket(UUID trainUUID, boolean front,
     public void handle(IPayloadContext iPayloadContext) {
         iPayloadContext.enqueueWork(() -> {
             ITrain train = (ITrain) Create.RAILWAYS.trains.get(trainUUID);
-            if (train == null)
-                return;
+            if (train == null) {
+            }
 //
-            train.requestShunting(new ShuntRequest(iPayloadContext.player(), front, shuntRequestDistance));
+            // train.requestShunting(new ShuntRequest(iPayloadContext.player(), front, shuntRequestDistance));
         });
     }
 }

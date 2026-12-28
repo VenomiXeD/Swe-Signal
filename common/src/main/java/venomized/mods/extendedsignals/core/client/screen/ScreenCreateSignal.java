@@ -15,7 +15,7 @@ import net.neoforged.neoforge.network.PacketDistributor;
 import org.apache.commons.lang3.math.NumberUtils;
 import venomized.mods.extendedsignals.core.ExtendedSignals;
 import venomized.mods.extendedsignals.core.client.screen.widget.NumericEditBox;
-import venomized.mods.extendedsignals.core.create.tracks.points.ISignal;
+import venomized.mods.extendedsignals.core.trains.tracks.points.ISignal;
 import venomized.mods.extendedsignals.core.menu.MenuCreateSignal;
 import venomized.mods.extendedsignals.core.network.packets.DualBoundSyncISignalEdgePointExtraData;
 

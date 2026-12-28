@@ -25,7 +25,7 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import venomized.mods.extendedsignals.core.block.entity.IEdgePointBlockEntity;
 import venomized.mods.extendedsignals.core.block.entity.ISignalItemInteractable;
-import venomized.mods.extendedsignals.core.create.tracks.points.ISignal;
+import venomized.mods.extendedsignals.core.trains.tracks.points.ISignal;
 import venomized.mods.extendedsignals.core.menu.CoreMenus;
 import venomized.mods.extendedsignals.core.menu.MenuCreateSignal;
 import venomized.mods.extendedsignals.core.mixin_interfaces.ISignalBlockEntity;

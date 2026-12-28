@@ -5,7 +5,7 @@ import com.simibubi.create.content.trains.entity.Train;
 import com.simibubi.create.content.trains.graph.TrackEdge;
 import com.simibubi.create.content.trains.graph.TrackNode;
 import org.jetbrains.annotations.NotNull;
-import venomized.mods.extendedsignals.core.create.NavigationDistanceValuesSnapshot;
+import venomized.mods.extendedsignals.core.trains.NavigationDistanceValuesSnapshot;
 
 public interface INavigation {
     @NotNull

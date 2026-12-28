@@ -6,8 +6,8 @@ import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import venomized.mods.extendedsignals.core.block.entity.ISignalItemInteractable;
-import venomized.mods.extendedsignals.core.create.tracks.points.CoreEdgePoints;
-import venomized.mods.extendedsignals.core.create.tracks.points.SpeedModifier;
+import venomized.mods.extendedsignals.core.trains.tracks.points.CoreEdgePoints;
+import venomized.mods.extendedsignals.core.trains.tracks.points.SpeedModifier;
 
 public class BlockEntityEdgePointSpeedModifier extends BlockEntityTrackEdgePoint<SpeedModifier> implements ISignalItemInteractable {
     public BlockEntityEdgePointSpeedModifier(BlockEntityType<?> type, BlockPos pos, BlockState state) {

@@ -26,9 +26,9 @@ import org.spongepowered.asm.mixin.injection.*;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import venomized.mods.extendedsignals.core.ExtendedSignalsConfig;
-import venomized.mods.extendedsignals.core.create.AdvancedSignalScout;
-import venomized.mods.extendedsignals.core.create.NavigationDistanceValuesSnapshot;
-import venomized.mods.extendedsignals.core.create.tracks.InterlockingManager;
+import venomized.mods.extendedsignals.core.trains.signals.SignalScout;
+import venomized.mods.extendedsignals.core.trains.NavigationDistanceValuesSnapshot;
+import venomized.mods.extendedsignals.core.trains.tracks.InterlockingManager;
 import venomized.mods.extendedsignals.core.mixin_interfaces.INavigation;
 
 import java.util.Map;
@@ -136,7 +136,7 @@ public abstract class MixinNavigation implements INavigation {
 
     @ModifyConstant(method = "tick", constant = @Constant(doubleValue = 4.5))
     public double extendedSignals$increaseMinScanDistance(double constant) {
-        return AdvancedSignalScout.from(train).bypassesRedSignals() ? 0 : ExtendedSignalsConfig.SERVER.defaultMinScanDistance.get();
+        return SignalScout.from(train).bypassesRedSignals() ? 0 : ExtendedSignalsConfig.SERVER.defaultMinScanDistance.get();
     }
 
     @Inject(
@@ -159,7 +159,7 @@ public abstract class MixinNavigation implements INavigation {
 
     @Inject(method = "startNavigation", at = @At("HEAD"))
     public void extendedSignals$onStartNavigation(DiscoveredPath pathTo, CallbackInfoReturnable<Double> cir) {
-        AdvancedSignalScout.from(train).setSignalScoutCooldown(0);
+        SignalScout.from(train).setSignalScoutCooldown(0);
     }
 
     @Inject(method = "reserveChain", at = @At("HEAD"))
@@ -204,7 +204,7 @@ public abstract class MixinNavigation implements INavigation {
     @Expression("targetDistance")
     @Inject(method = "tick", at = @At(value = "MIXINEXTRAS:EXPRESSION", ordinal = 0))
     public void extendedSignals$tick(Level level, CallbackInfo ci, @Local(name = "targetDistance") LocalDoubleRef targetDistance) {
-        if (waitingForSignal != null && AdvancedSignalScout.from(train).bypassesRedSignals()) {
+        if (waitingForSignal != null && SignalScout.from(train).bypassesRedSignals()) {
             targetDistance.set(distanceToDestination);
         }
     }

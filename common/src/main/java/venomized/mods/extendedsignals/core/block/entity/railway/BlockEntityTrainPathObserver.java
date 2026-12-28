@@ -17,8 +17,8 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import venomized.mods.extendedsignals.core.ExtendedSignalsConfig;
 import venomized.mods.extendedsignals.core.block.entity.ISignalItemInteractable;
-import venomized.mods.extendedsignals.core.create.tracks.points.CoreEdgePoints;
-import venomized.mods.extendedsignals.core.create.tracks.points.PathTrainDetector;
+import venomized.mods.extendedsignals.core.trains.tracks.points.CoreEdgePoints;
+import venomized.mods.extendedsignals.core.trains.tracks.points.PathTrainDetector;
 import venomized.mods.extendedsignals.core.util.TrackedValue;
 
 import java.util.List;

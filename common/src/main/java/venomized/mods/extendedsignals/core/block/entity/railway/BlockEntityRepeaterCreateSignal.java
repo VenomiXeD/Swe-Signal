@@ -19,8 +19,8 @@ import net.minecraft.world.phys.Vec3;
 import venomized.mods.extendedsignals.core.ExtendedSignalsConfig;
 import venomized.mods.extendedsignals.core.block.entity.IEdgePointBlockEntity;
 import venomized.mods.extendedsignals.core.block.entity.ISignalItemInteractable;
-import venomized.mods.extendedsignals.core.create.tracks.points.CoreEdgePoints;
-import venomized.mods.extendedsignals.core.create.tracks.points.RepeaterSignalEdgePoint;
+import venomized.mods.extendedsignals.core.trains.tracks.points.CoreEdgePoints;
+import venomized.mods.extendedsignals.core.trains.tracks.points.RepeaterSignalEdgePoint;
 
 import java.util.List;
 

@@ -17,6 +17,7 @@ import venomized.mods.extendedsignals.core.signalling.ISignalNetwork;
 import venomized.mods.extendedsignals.core.signalling.SignalStateNode;
 
 import java.util.*;
+import java.util.function.Consumer;
 
 /**
  * A class that represents the signal network for both the client and server.
@@ -139,6 +140,17 @@ public class ServerSignalNetworkCache extends SavedData implements ISignalNetwor
             // entry.newState().setLastNetworkSync(ServerLifecycleHooks.getCurrentServer().overworld().getGameTime());
             PacketDistributor.sendToAllPlayers(new ClientBoundSyncSignalStatePacket(entry.id(), entry.direction(), entry.newState()));
         }
+    }
+
+    /**
+     * @param id
+     * @param direction
+     * @param modifier
+     */
+    @Override
+    public void modifyState(UUID id, boolean direction, Consumer<SignalStateNode> modifier) {
+        ISignalNetwork.super.modifyState(id, direction, modifier);
+        synchronize(id, direction);
     }
 
     private record SignalSyncEntry(UUID id, boolean direction, SignalStateNode newState, int newStateHash) {

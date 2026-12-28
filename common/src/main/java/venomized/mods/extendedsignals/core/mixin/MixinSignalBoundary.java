@@ -15,7 +15,6 @@ import com.simibubi.create.content.trains.signal.TrackEdgePoint;
 import net.createmod.catnip.data.Couple;
 import net.createmod.catnip.data.Iterate;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.FriendlyByteBuf;
@@ -32,11 +31,12 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import venomized.mods.extendedsignals.core.ExtendedSignals;
 import venomized.mods.extendedsignals.core.ExtendedSignalsConfig;
-import venomized.mods.extendedsignals.core.create.tracks.CollectedEdgePoint;
-import venomized.mods.extendedsignals.core.create.tracks.ISignalStateEvaluator;
-import venomized.mods.extendedsignals.core.create.tracks.InterlockingManager;
-import venomized.mods.extendedsignals.core.create.tracks.points.ISignal;
-import venomized.mods.extendedsignals.core.create.tracks.points.ITrainSpeedModifier;
+import venomized.mods.extendedsignals.core.api.ITrain;
+import venomized.mods.extendedsignals.core.api.ITrackEdgePointReference;
+import venomized.mods.extendedsignals.core.trains.tracks.ISignalStateEvaluator;
+import venomized.mods.extendedsignals.core.trains.tracks.InterlockingManager;
+import venomized.mods.extendedsignals.core.trains.tracks.points.ISignal;
+import venomized.mods.extendedsignals.core.trains.tracks.points.ITrainSpeedModifier;
 import venomized.mods.extendedsignals.core.network.packets.DualBoundSyncISignalEdgePointExtraData;
 import venomized.mods.extendedsignals.core.signalling.SignalStateNode;
 import venomized.mods.extendedsignals.core.util.TrainHelp;
@@ -140,18 +140,17 @@ public abstract class MixinSignalBoundary extends TrackEdgePoint implements ISig
      * @return
      */
     @Override
-    public SignalStateNode evaluateSignalState(Direction.AxisDirection direction, SignalStateNode upcomingSignal, Train train) {
-        boolean primary = direction == Direction.AxisDirection.POSITIVE;
-        if (extendedSignals$blockSignalModeEnabled.get(primary) && extendedSignals$ticksUntilFallbackAutoBlockMode.get(primary) <= 0) {
-            return extendedSignals$blockSignalState.get(primary);
+    public SignalStateNode evaluateSignalState(boolean direction, SignalStateNode upcomingSignal, ITrain train) {
+        if (extendedSignals$blockSignalModeEnabled.get(direction) && extendedSignals$ticksUntilFallbackAutoBlockMode.get(direction) <= 0) {
+            return extendedSignals$blockSignalState.get(direction);
         }
-        SignalEdgeGroup entering = Create.RAILWAYS.signalEdgeGroups.get(groups.get(primary));
-        if (isForcedRed(primary))
-            return ExtendedSignals.serverNetworkCache().getSignalState(id, primary).setJourneyPermitted(false);
+        SignalEdgeGroup entering = Create.RAILWAYS.signalEdgeGroups.get(groups.get(direction));
+        if (isForcedRed(direction))
+            return ExtendedSignals.serverNetworkCache().getSignalState(id, direction).setJourneyPermitted(false);
         if (InterlockingManager.trainOwnsGroupIntersecting(train, entering) == InterlockingManager.ReservationResult.CONFLICT)
-            return ExtendedSignals.serverNetworkCache().getSignalState(id, primary).setJourneyPermitted(false);
+            return ExtendedSignals.serverNetworkCache().getSignalState(id, direction).setJourneyPermitted(false);
 
-        return ExtendedSignals.serverNetworkCache().getSignalState(id, primary).setJourneyPermitted(true);
+        return ExtendedSignals.serverNetworkCache().getSignalState(id, direction).setJourneyPermitted(true);
     }
 
     @Inject(method = "write(Lnet/minecraft/network/FriendlyByteBuf;Lcom/simibubi/create/content/trains/graph/DimensionPalette;)V", at = @At("TAIL"))
@@ -287,10 +286,6 @@ public abstract class MixinSignalBoundary extends TrackEdgePoint implements ISig
      */
     @Override
     public void setMainSignal(LevelAccessor level, boolean front, boolean mainSignal) {
-        if (extendedSignals$isMainSignal.get(front) == mainSignal) {
-            return;
-        }
-
         extendedSignals$isMainSignal.set(front, mainSignal);
         extendedSignals$resyncExtraData(level, front);
     }
@@ -302,6 +297,9 @@ public abstract class MixinSignalBoundary extends TrackEdgePoint implements ISig
      */
     @Override
     public void setBlockSignalMode(LevelAccessor level, boolean front, boolean blockSignalMode) {
+        if (!blockSignalMode)
+            ExtendedSignals.sidedNetwork(level).modifyState(id, front, SignalStateNode::toStop);
+
         extendedSignals$blockSignalModeEnabled.set(front, blockSignalMode);
         sidesToUpdate.set(front, true);
 
@@ -413,10 +411,10 @@ public abstract class MixinSignalBoundary extends TrackEdgePoint implements ISig
      * @param train
      */
     @Override
-    public void onSignalCrossedImmediate(Direction.AxisDirection direction, SignalStateNode signalState, Train train) {
+    public void onSignalCrossedImmediate(boolean direction, SignalStateNode signalState, ITrain train) {
         for (boolean side : Iterate.trueAndFalse)
             extendedSignals$blockSignalMarkedProceed.set(side, false);
-        extendedSignals$frontPassed.set(direction == Direction.AxisDirection.POSITIVE, true);
+        extendedSignals$frontPassed.set(direction, true);
         ISignal.super.onSignalCrossedImmediate(direction, signalState, train);
     }
 
@@ -426,8 +424,8 @@ public abstract class MixinSignalBoundary extends TrackEdgePoint implements ISig
      * @param train
      */
     @Override
-    public void onSignalCrossedLate(Direction.AxisDirection direction, SignalStateNode signalState, Train train) {
-        extendedSignals$frontPassed.set(direction == Direction.AxisDirection.POSITIVE, false);
+    public void onSignalCrossedLate(boolean direction, SignalStateNode signalState, ITrain train) {
+        extendedSignals$frontPassed.set(direction, false);
         ISignal.super.onSignalCrossedLate(direction, signalState, train);
     }
 
@@ -438,8 +436,8 @@ public abstract class MixinSignalBoundary extends TrackEdgePoint implements ISig
      * @param distance
      */
     @Override
-    public void onSignalScout(Direction.AxisDirection direction, SignalStateNode newState, Train train, double distance) {
-        extendedSignals$ticksUntilFallbackAutoBlockMode.set(direction == Direction.AxisDirection.POSITIVE, 20);
+    public void onSignalScout(boolean direction, SignalStateNode newState, ITrain train, double distance) {
+        extendedSignals$ticksUntilFallbackAutoBlockMode.set(direction, 20);
         ISignal.super.onSignalScout(direction, newState, train, distance);
     }
 
@@ -449,7 +447,7 @@ public abstract class MixinSignalBoundary extends TrackEdgePoint implements ISig
      * @param train
      */
     @Override
-    public void applySpeedForTrain(boolean front, List<CollectedEdgePoint> points, Train train) {
+    public void applySpeedForTrain(boolean front, List<ITrackEdgePointReference> points, Train train) {
         if (isMainSignal(front))
             TrainHelp.updateSpeed(train, currentSignalState(front).getMaxProceedSpeed());
     }
