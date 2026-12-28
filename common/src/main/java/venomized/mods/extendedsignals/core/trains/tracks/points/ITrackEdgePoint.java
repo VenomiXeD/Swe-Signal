@@ -4,7 +4,7 @@ import com.simibubi.create.content.trains.signal.TrackEdgePoint;
 import net.minecraft.nbt.CompoundTag;
 
 public interface ITrackEdgePoint {
-    default TrackEdgePoint self() {
+    default TrackEdgePoint cast() {
         return (TrackEdgePoint) this;
     }
 

@@ -25,7 +25,7 @@
     "MixinTravellingPoint"
   ],
   "client": [
-    "MixinTrainMapManager",
+    "client.MixinTrainMapManager",
     "client.MixinCarriageSounds",
     "client.MixinSignalVisual",
     "client.MixinSoundEngine"

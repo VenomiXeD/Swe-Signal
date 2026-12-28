@@ -1,4 +1,4 @@
-package venomized.mods.extendedsignals.core.mixin;
+package venomized.mods.extendedsignals.core.mixin.client;
 
 import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 import com.llamalad7.mixinextras.sugar.Local;
@@ -100,7 +100,7 @@ public abstract class MixinTrainMapManager {
         Vec3 diff = edge.getDirectionAt(tLength)
                 .normalize();
         for (boolean side : Iterate.falseAndTrue) {
-            if (!extendedEdgePoint.facingDirections(side, side ? node : other))
+            if (!extendedEdgePoint.aligned(side))
                 continue;
             int rotation = Mth.positiveModulo(Mth.floor(0.5
                             + (Math.atan2(diff.z, diff.x) * Mth.RAD_TO_DEG + 90 + (!side ? 180 : 0)) / 45),

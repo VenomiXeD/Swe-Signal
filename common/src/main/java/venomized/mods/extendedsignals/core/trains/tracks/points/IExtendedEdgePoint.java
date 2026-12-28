@@ -1,7 +1,6 @@
 package venomized.mods.extendedsignals.core.trains.tracks.points;
 
 
-import com.simibubi.create.content.trains.graph.TrackNode;
 import net.minecraft.network.chat.Component;
 import venomized.mods.extendedsignals.core.api.ITrain;
 import venomized.mods.extendedsignals.core.signalling.SignalStateNode;
@@ -15,7 +14,7 @@ public interface IExtendedEdgePoint extends ITrackEdgePoint {
         return Component.empty();
     }
 
-    default boolean facingDirections(boolean primary, TrackNode node) {
+    default boolean aligned(boolean direction) {
         return false;
     }
 

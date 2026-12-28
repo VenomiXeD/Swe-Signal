@@ -1,7 +1,6 @@
 package venomized.mods.extendedsignals.core.trains.tracks.points;
 
 import com.simibubi.create.content.trains.graph.DimensionPalette;
-import com.simibubi.create.content.trains.graph.TrackNode;
 import com.simibubi.create.content.trains.signal.TrackEdgePoint;
 import lombok.Getter;
 import lombok.Setter;
@@ -18,13 +17,12 @@ public abstract class DirectionalEdgePoint<T extends TrackEdgePoint> extends Tra
     private boolean front;
 
     /**
-     * @param primary
-     * @param node
+     * @param direction
      * @return
      */
     @Override
-    public boolean facingDirections(boolean primary, TrackNode node) {
-        return front == primary;
+    public boolean aligned(boolean direction) {
+        return front == direction;
     }
 
     /**

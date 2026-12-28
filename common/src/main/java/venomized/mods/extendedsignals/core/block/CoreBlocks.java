@@ -13,6 +13,8 @@ import venomized.mods.extendedsignals.core.block.entity.railway.BlockEntityRepea
 import venomized.mods.extendedsignals.core.block.entity.railway.BlockEntityTrainPathObserver;
 import venomized.mods.extendedsignals.core.block.railway.BlockPathIdentifier;
 import venomized.mods.extendedsignals.core.block.railway.BlockPathTrainDetector;
+import venomized.mods.extendedsignals.core.client.CoreModels;
+import venomized.mods.extendedsignals.core.client.blockentityrenderer.RendererTrackEdgePointOverlay;
 import venomized.mods.extendedsignals.core.trains.tracks.points.CoreEdgePoints;
 import venomized.mods.extendedsignals.core.registry.BlockBlockEntityCoEntry;
 import venomized.mods.extendedsignals.core.registry.ExtendedSignalsRegistrate;
@@ -65,6 +67,7 @@ public final class CoreBlocks {
 
     public static final BlockBlockEntityCoEntry<BlockSpeedModifier, BlockEntityEdgePointSpeedModifier> SPEED_MODIFIER = registrate()
             .blockWithEntity("speed_modifier", BlockSpeedModifier::new, BlockEntityEdgePointSpeedModifier::new)
+            .actOnRight(b -> b.renderer(() -> RendererTrackEdgePointOverlay.partialModel(() -> CoreModels.OVERLAY_MODIFIER)))
             .actOnLeft(b -> b.item(TrackTargetingBlockItem.ofType(CoreEdgePoints.SPEED_MODIFIER)).build())
             .register();
 

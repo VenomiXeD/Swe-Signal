@@ -8,6 +8,7 @@ import com.simibubi.create.content.trains.graph.TrackGraph;
 import com.simibubi.create.content.trains.schedule.ScheduleRuntime;
 import com.simibubi.create.content.trains.signal.TrackEdgePoint;
 import com.simibubi.create.content.trains.station.GlobalStation;
+import it.unimi.dsi.fastutil.objects.Object2ReferenceArrayMap;
 import it.unimi.dsi.fastutil.objects.ReferenceArrayList;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
@@ -27,10 +28,7 @@ import venomized.mods.extendedsignals.core.mixin_interfaces.INavigation;
 import venomized.mods.extendedsignals.core.trains.signals.*;
 import venomized.mods.extendedsignals.core.trains.ITrainDoorData;
 import venomized.mods.extendedsignals.core.trains.tracks.InterlockingManager;
-import venomized.mods.extendedsignals.core.trains.tracks.points.IExtendedEdgePoint;
-import venomized.mods.extendedsignals.core.trains.tracks.points.ISignal;
-import venomized.mods.extendedsignals.core.trains.tracks.points.ITrackEdgePoint;
-import venomized.mods.extendedsignals.core.trains.tracks.points.ITrainSpeedModifier;
+import venomized.mods.extendedsignals.core.trains.tracks.points.*;
 import venomized.mods.extendedsignals.core.network.packets.ClientBoundMiscTrainDataPacket;
 import venomized.mods.extendedsignals.core.signalling.SignalStateNode;
 import venomized.mods.extendedsignals.core.util.TrackedValue;
@@ -49,7 +47,9 @@ public abstract class MixinTrain implements ITrainDoorData, ITrain {
     @Unique
     private SignalScout extendedSignals$advancedSignalScout;
     @Unique
-    private List<PassedEdgePoint> passedEdgePoints;
+    private List<PassedEdgePoint> extendedSignals$passedEdgePoints;
+
+    private Map<String, ISpeedCondition> extendedSignals$passedSpeedConditions;
 
     /**
      * @return
@@ -94,7 +94,8 @@ public abstract class MixinTrain implements ITrainDoorData, ITrain {
         extendedSignals$backDelayedOnCrossedTriggering = new ReferenceArrayList<>();
         extendedSignals$frontDelayedOnCrossedTriggering = new ReferenceArrayList<>();
 
-        passedEdgePoints = new ReferenceArrayList<>();
+        extendedSignals$passedEdgePoints = new ReferenceArrayList<>();
+        extendedSignals$passedSpeedConditions = new Object2ReferenceArrayMap<>();
 
         extendedSignals$advancedSignalScout = new SignalScout(this, (INavigation) navigation);
     }
@@ -112,24 +113,23 @@ public abstract class MixinTrain implements ITrainDoorData, ITrain {
             boolean front = trackEdgePoint.isPrimary(couple.getSecond()
                     .getSecond());// Objects.equals(enteringGroup, signalBoundary.groups.getFirst());
 
-            SignalStateNode signalState = ExtendedSignals.serverNetworkCache().getSignalState(trackEdgePoint.getId(), front);
+            if (trackEdgePoint instanceof SpeedModifier speedModifier) {
+                speedModifier.getSpeedRules().forEach(speedRule -> {
+                    extendedSignals$passedSpeedConditions.put(speedRule.tag(), speedRule);
+                });
 
-            // if (signalState != null && trackEdgePoint instanceof ISignal) {
-            //     extendedSignals$encounteredPoints().values().forEach(e -> {
-            //         ISignalSpeedModifier mod = e.modifier();
-            //         if (mod == null)
-            //             return;
-//
-            //         if (mod.shouldApply(front, extendedSignals$currentScoutedEdgePoints(), (Train) (Object) this) == ISignalSpeedModifier.ModifierAction.APPLY)
-            //             mod.modify(signalState);
-            //     });
-            // }
+                speedModifier.getDiscardConditions().forEach(discardCondition -> {
+                    if (discardCondition.condition(new SignalScoutRuleEvaluationContext(front, this)))
+                        extendedSignals$passedSpeedConditions.remove(discardCondition.tag());
+                });
+            }
 
             if (trackEdgePoint instanceof ITrainSpeedModifier speedPoint) {
                 speedPoint.applySpeedForTrain(front, signalScout().allPoints(), ((Train) (Object) this));
             }
 
             if (trackEdgePoint instanceof IExtendedEdgePoint signalBoundary) {
+                SignalStateNode signalState = ExtendedSignals.serverNetworkCache().getSignalState(trackEdgePoint.getId(), front);
                 signalBoundary.onSignalCrossedImmediate(front, signalState, this);
                 if (navigation.distanceToSignal != 0 || isManual()) {
                     extendedSignals$frontDelayedOnCrossedTriggering.add(
@@ -149,7 +149,7 @@ public abstract class MixinTrain implements ITrainDoorData, ITrain {
                 // }
             }
 
-            passedEdgePoints.add(new PassedEdgePoint((ITrackEdgePoint) trackEdgePoint, front));
+            extendedSignals$passedEdgePoints.add(new PassedEdgePoint((ITrackEdgePoint) trackEdgePoint, front));
 
 
             return original.test(distance, couple);
@@ -161,7 +161,8 @@ public abstract class MixinTrain implements ITrainDoorData, ITrain {
         ClientBoundMiscTrainDataPacket.broadcastTrainUpdate(this, true);
 
         InterlockingManager.clearReservationsForTrain((Train) (Object) this);
-        passedEdgePoints.clear();
+        extendedSignals$passedEdgePoints.clear();
+        extendedSignals$passedSpeedConditions.clear();
     }
 
     @Inject(method = "crash", at = @At("RETURN"))
@@ -169,7 +170,8 @@ public abstract class MixinTrain implements ITrainDoorData, ITrain {
         ClientBoundMiscTrainDataPacket.broadcastTrainUpdate(this, true);
 
         InterlockingManager.clearReservationsForTrain((Train) (Object) this);
-        passedEdgePoints.clear();
+        extendedSignals$passedEdgePoints.clear();
+        extendedSignals$passedSpeedConditions.clear();
     }
 
     @ModifyReturnValue(method = "backSignalListener", at = @At("RETURN"))
@@ -373,7 +375,15 @@ public abstract class MixinTrain implements ITrainDoorData, ITrain {
      */
     @Override
     public Collection<ITrackEdgePointReference> passedEdgePoints() {
-        return passedEdgePoints.stream().map(ITrackEdgePointReference.class::cast).toList();
+        return extendedSignals$passedEdgePoints.stream().map(ITrackEdgePointReference.class::cast).toList();
+    }
+
+    /**
+     * @return
+     */
+    @Override
+    public Map<String, ISpeedCondition> passedSpeedConditions() {
+        return extendedSignals$passedSpeedConditions;
     }
 }
 

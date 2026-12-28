@@ -33,7 +33,7 @@ public class TrainHelp {
 
     public static void updateSpeed(Train train, double speedInKph) {
         double old = train.throttle;
-        if (!ITrain.createTrain(train).isManual())
+        if (!ITrain.castCreateTrain(train).isManual())
             train.throttle = TrainHelp.trainSpeedPercentFromKph(speedInKph, train, train.manualTick);
 
         if (train.throttle <= 0) {

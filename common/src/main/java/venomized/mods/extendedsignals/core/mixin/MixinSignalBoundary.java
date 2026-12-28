@@ -124,12 +124,11 @@ public abstract class MixinSignalBoundary extends TrackEdgePoint implements ISig
     }
 
     /**
-     * @param primary
-     * @param node
+     * @param direction
      * @return
      */
     @Override
-    public boolean facingDirections(boolean primary, TrackNode node) {
+    public boolean aligned(boolean direction) {
         //return extendedSignals$clientFacingDirections.get(primary);
         return true;
     }
@@ -451,4 +450,6 @@ public abstract class MixinSignalBoundary extends TrackEdgePoint implements ISig
         if (isMainSignal(front))
             TrainHelp.updateSpeed(train, currentSignalState(front).getMaxProceedSpeed());
     }
+
+
 }

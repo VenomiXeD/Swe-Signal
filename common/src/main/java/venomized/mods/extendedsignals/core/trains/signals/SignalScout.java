@@ -15,26 +15,23 @@ import lombok.Setter;
 import net.createmod.catnip.data.Pair;
 import net.createmod.catnip.nbt.NBTHelper;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import net.minecraft.world.level.Level;
 import venomized.mods.extendedsignals.core.ExtendedSignals;
 import venomized.mods.extendedsignals.core.ExtendedSignalsConfig;
 import venomized.mods.extendedsignals.core.api.ITrackEdgePointReference;
 import venomized.mods.extendedsignals.core.api.ITrain;
+import venomized.mods.extendedsignals.core.model.rule.IRuleEvaluationContext;
 import venomized.mods.extendedsignals.core.trains.NavigationDistanceValuesSnapshot;
 import venomized.mods.extendedsignals.core.trains.SignalPolicy;
 import venomized.mods.extendedsignals.core.trains.SwitchSelection;
 import venomized.mods.extendedsignals.core.trains.tracks.ISignalStateEvaluator;
 import venomized.mods.extendedsignals.core.trains.tracks.InterlockingManager;
-import venomized.mods.extendedsignals.core.trains.tracks.points.IExtendedEdgePoint;
-import venomized.mods.extendedsignals.core.trains.tracks.points.ISignal;
-import venomized.mods.extendedsignals.core.trains.tracks.points.ISignalSpeedModifier;
+import venomized.mods.extendedsignals.core.trains.tracks.points.*;
 import venomized.mods.extendedsignals.core.mixin.AccessorNavigation;
 import venomized.mods.extendedsignals.core.mixin_interfaces.INavigation;
 import venomized.mods.extendedsignals.core.network.packets.ClientBoundMiscTrainDataPacket;
 import venomized.mods.extendedsignals.core.signalling.SignalStateNode;
-import venomized.mods.extendedsignals.core.trains.tracks.points.ITrackEdgePoint;
 
 import java.util.*;
 import java.util.stream.Stream;
@@ -50,7 +47,7 @@ public class SignalScout {
     private final ReferenceArrayList<ScoutedEdgePoint> transientScoutedEdgePoints = new ReferenceArrayList<>();
     private final ReferenceArrayList<ScoutedEdgePoint> scoutedEdgePoints = new ReferenceArrayList<>();
 
-    private final ReferenceArrayList<PassedEdgePoint> passedEdgePoints = new ReferenceArrayList<>();
+    private final Map<String, ISpeedCondition> transientSpeedModifiers = new Object2ReferenceArrayMap<>();
 
     @Getter
     @Setter
@@ -68,7 +65,7 @@ public class SignalScout {
     }
 
     public static SignalScout from(Train train) {
-        return ITrain.createTrain(train).signalScout();
+        return ITrain.castCreateTrain(train).signalScout();
     }
 
     public Collection<ScoutedEdgePoint> scoutedEdgePoints() {
@@ -139,11 +136,14 @@ public class SignalScout {
                     Math.min(navigationSnapshot.distanceToDestination(), navigationSnapshot.distanceToSignal())
             );
 
-            if (train.name().equals("DBG"))
+            if (train.name().equals("DBG")) {
                 ExtendedSignals.LOGGER.debug("look dist: {} {} {}(clamp, dest, sign), speedmod: {}", lookAheadDistance, navigationSnapshot.distanceToDestination(), navigationSnapshot.distanceToSignal(), speedMod);
+            }
         }
+        IRuleEvaluationContext ctx = new SignalScoutRuleEvaluationContext(speedMod > 0, train);
 
         transientScoutedEdgePoints.clear();
+        transientSpeedModifiers.clear();
 
         // Deque<SwitchSelection> scoutSwitchQueue = new ArrayDeque<>(switchSelections);
         List<Pair<Boolean, List<Map.Entry<TrackNode, TrackEdge>>>> switches = new ReferenceArrayList<>();
@@ -157,6 +157,7 @@ public class SignalScout {
                 (lookAheadDistance + 50f) * speedMod,
                 navigationSnapshot.iTrackSelector(),
                 (distance, point) -> {
+
                     // if (!switches.isEmpty() && train.manualTick) {
                     //     return true;
                     // }
@@ -164,14 +165,10 @@ public class SignalScout {
                     TrackEdgePoint trackEdgePoint = point.getFirst();
                     boolean front = trackEdgePoint.isPrimary(point.getSecond().getSecond());
 
-                    if (!(trackEdgePoint instanceof IExtendedEdgePoint extendedSignalPoint)) {
-                        return false;
-                    }
-
                     boolean occupied = isWaitingAtPoint(trackEdgePoint, front);
                     transientScoutedEdgePoints.push(
                             new ScoutedEdgePoint(
-                                    extendedSignalPoint,
+                                    (ITrackEdgePoint) trackEdgePoint,
                                     front,
                                     occupied,
                                     distance
@@ -186,49 +183,29 @@ public class SignalScout {
         scoutedEdgePoints.clear();
         scoutedEdgePoints.addAll(transientScoutedEdgePoints);
 
-        final Map<ResourceLocation, ISignalSpeedModifier> predictedModifiers = new Object2ReferenceArrayMap<>();
-        // for (Map.Entry<ResourceLocation, EncounteredPoint> entry : activeModifiers.entrySet()) {
-        //     ResourceLocation key = entry.getKey();
-        //     EncounteredPoint value = entry.getValue();
-        //     ISignalSpeedModifier modifierPoint = value.modifier();
-        //     if (modifierPoint == null)
-        //         continue;
-//
-        //     ISignalSpeedModifier.ModifierAction action =
-        //             modifierPoint.shouldApply(value.front(), persistentCollectedEdgePoints, train);
-//
-        //     if (action == ISignalSpeedModifier.ModifierAction.APPLY)
-        //         predictedModifiers.put(key, value.modifier());
-        //     else if (action == ISignalSpeedModifier.ModifierAction.DISCARD)
-        //         predictedModifiers.remove(key);
-        // }
+        Map<String, ISpeedCondition> predicted = new Object2ReferenceArrayMap<>();
+        predicted.putAll(train.passedSpeedConditions());
+        for (ScoutedEdgePoint transientScoutedEdgePoint : transientScoutedEdgePoints) {
+            ITrackEdgePoint trackEdgePoint = transientScoutedEdgePoint.boundary();
 
-        // for (CollectedEdgePoint collected : collectedEdgePoints) {
-        //     IExtendedEdgePoint boundary = collected.boundary().get();
-        //     if (boundary == null)
-        //         continue;
-//
-        //     if (boundary instanceof TrackEdgePointSignalModifier<?> modifierPoint) {
-        //         ISignalSpeedModifier.ModifierAction modifierAction = modifierPoint.shouldApply(
-        //                 collected.signalDirection() == Direction.AxisDirection.POSITIVE,
-        //                 persistentCollectedEdgePoints, train);
-        //         if (modifierAction == null) {
-        //             ExtendedSignals.LOGGER.info("A Signal modifier returned *null* as an action. This is undefined behavior: {}", modifierPoint.getClass().getName());
-        //             continue;
-        //         }
-//
-        //         switch (modifierAction) {
-        //             case APPLY -> predictedModifiers
-        //                     .put(modifierPoint.getType().getId(), modifierPoint);
-        //             case DISCARD -> predictedModifiers
-        //                     .remove(modifierPoint.getType().getId());
-        //         }
-        //     }
-//
-        //     collected.signalModifierSnapshot().addAll(predictedModifiers.values());
-        // }
+            if (trackEdgePoint instanceof SpeedModifier speedModifier && speedModifier.aligned(transientScoutedEdgePoint.direction())) {
+                speedModifier.getSpeedRules().forEach(speedRule -> {
+                    transientSpeedModifiers.put(speedRule.tag(), speedRule);
+                });
 
-        processForwardSignals(lookAheadDistance);
+                speedModifier.getDiscardConditions().forEach(condition -> {
+                    if (condition.condition(ctx)) {
+                        transientSpeedModifiers.remove(condition.tag());
+                        predicted.remove(condition.tag());
+                    }
+                });
+            }
+
+            transientScoutedEdgePoint.predictedConditions().addAll(transientSpeedModifiers.values());
+            transientScoutedEdgePoint.predictedConditions().addAll(predicted.values());
+        }
+
+        triggerSignals(ctx, lookAheadDistance);
     }
 
     private boolean isWaitingAtPoint(TrackEdgePoint trackEdgePoint, boolean primary) {
@@ -249,7 +226,7 @@ public class SignalScout {
         return blockOccupied;
     }
 
-    private void processForwardSignals(double scoutingDistance) {
+    private void triggerSignals(IRuleEvaluationContext ctx, double scoutingDistance) {
         SignalStateNode upcomingSignalState = null;
         SignalStateNode currentSignalState = null;
         ScoutedEdgePoint upcoming = null;
@@ -261,7 +238,7 @@ public class SignalScout {
 
             boolean isInRange = current.distance() <= scoutingDistance;
 
-            TrackEdgePoint edgePoint = trackEdgePoint.self();
+            TrackEdgePoint edgePoint = trackEdgePoint.cast();
             if (trackEdgePoint instanceof ISignal signalPoint) {
                 if (trackEdgePoint instanceof ISignalStateEvaluator evaluator) {
                     currentSignalState = evaluator.evaluateSignalState(current.direction(), upcomingSignalState, train);
@@ -276,6 +253,13 @@ public class SignalScout {
                 boolean journeyPermitted =
                         !current.obstacle() && signalPolicyMode == SignalPolicy.JOURNEY;
 
+                double maxSpeedInKph = Double.MAX_VALUE;
+                for (ISpeedCondition speedCondition : current.predictedConditions()) {
+                    if (speedCondition.condition(ctx)) {
+                        maxSpeedInKph = Math.min(maxSpeedInKph, speedCondition.speed());
+                    }
+                }
+
 
                 currentSignalState.setDistanceToNextSignal(upcomingSignalState == null ? -1 : upcoming.distance() - current.distance())
                         .setNextState(upcomingSignalState)
@@ -283,7 +267,7 @@ public class SignalScout {
                         .setShuntingPermitted(shuntingPermitted && isInRange)
                         .setObstacle(current.obstacle())
                         .setReservedBy(train.trainUUID())
-                        .setMaxProceedSpeed(Double.MAX_VALUE); // Reset the speed mainSignal to max, modifiers will end up clamping it
+                        .setMaxProceedSpeed(maxSpeedInKph);
 
                 // for (ISignalSpeedModifier modifier : current.signalModifierSnapshot().stream().filter(Objects::nonNull).toList()) {
                 //     modifier.modify(currentSignalState);
@@ -327,5 +311,6 @@ public class SignalScout {
         if (signalPolicyMode != null)
             NBTHelper.writeEnum(tag, "signal_mode", signalPolicyMode);
     }
+
 
 }
