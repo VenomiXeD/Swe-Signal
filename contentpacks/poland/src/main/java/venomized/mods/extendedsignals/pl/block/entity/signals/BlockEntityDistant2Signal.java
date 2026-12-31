@@ -10,12 +10,13 @@ import org.jetbrains.annotations.NotNull;
 import venomized.mods.extendedsignals.core.block.entity.LightContainer;
 import venomized.mods.extendedsignals.core.block.entity.VariantData;
 import venomized.mods.extendedsignals.core.client.blockentityrenderer.SignalLight;
+import venomized.mods.extendedsignals.core.signalling.IDistantSignalAspect;
 import venomized.mods.extendedsignals.core.signalling.IMainSignalAspect;
 import venomized.mods.extendedsignals.core.signalling.SignalStateNode;
 import venomized.mods.extendedsignals.pl.client.PolandModels;
 import venomized.mods.extendedsignals.pl.signalling.DistantAspect;
 
-public class BlockEntityDistant2Signal extends BlockEntityPolandSignal<IMainSignalAspect> {
+public class BlockEntityDistant2Signal extends BlockEntityPolandSignal<IDistantSignalAspect> {
     public BlockEntityDistant2Signal(BlockEntityType<?> t, BlockPos pPos, BlockState pBlockState) {
         super(t, pPos, pBlockState);
     }
@@ -98,7 +99,7 @@ public class BlockEntityDistant2Signal extends BlockEntityPolandSignal<IMainSign
      * @return
      */
     @Override
-    public @NotNull IMainSignalAspect interpret(SignalStateNode state, Direction.AxisDirection incomingDirection) {
+    public @NotNull IDistantSignalAspect interpret(SignalStateNode state, Direction.AxisDirection incomingDirection) {
         return DistantAspect.interpret(state);
     }
 }

@@ -1,10 +1,11 @@
 package venomized.mods.extendedsignals.pl.signalling;
 
-import venomized.mods.extendedsignals.core.blockentity.LightContainer;
+import venomized.mods.extendedsignals.core.block.entity.LightContainer;
 import venomized.mods.extendedsignals.core.signalling.IDistantSignalAspect;
+import venomized.mods.extendedsignals.core.signalling.IMainSignalAspect;
 import venomized.mods.extendedsignals.core.signalling.SignalStateNode;
 
-public record ShuntingAspect(double currentSpeed, boolean shuntingPermitted) implements IDistantSignalAspect {
+public record ShuntingAspect(double currentSpeed, boolean shuntingPermitted) implements IMainSignalAspect {
 
     /**
      * @param seconds
@@ -19,7 +20,6 @@ public record ShuntingAspect(double currentSpeed, boolean shuntingPermitted) imp
 
         if (currentSpeed == -1) {
             states.powered(states.keyedLight("red") != null ? "red" : "blue");
-            return;
         }
 
     }

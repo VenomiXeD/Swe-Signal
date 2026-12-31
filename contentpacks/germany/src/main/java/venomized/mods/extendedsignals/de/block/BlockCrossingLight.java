@@ -6,10 +6,11 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityTicker;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
+import venomized.mods.extendedsignals.core.block.entity.BlockEntityCrossingObject;
 import venomized.mods.extendedsignals.core.block.railway.BlockCrossingObject;
 import venomized.mods.extendedsignals.de.block.entity.BlockEntityCrossingLight;
 
-public class BlockCrossingLight extends BlockCrossingObject implements EntityBlock {
+public class BlockCrossingLight extends BlockCrossingObject<BlockEntityCrossingLight> {
     public BlockCrossingLight(Properties properties) {
         super(properties);
     }

@@ -19,23 +19,23 @@ public final class HungaryBlocks {
         return ExtendedSignalsHungary.REGISTRATE.get();
     }
 
-    public static final BlockBlockEntityCoEntry<BlockModelled, BlockEntityDistantSignalIndicator> MAIN_SIGNAL_INDICATOR = registrate().blockWithEntityWithDefaultRenderer("hu", "signs", "distant_signal_indicator", BlockModelled::new, BlockEntityDistantSignalIndicator::new, true)
+    public static final BlockBlockEntityCoEntry<BlockModelled<BlockEntityDistantSignalIndicator>, BlockEntityDistantSignalIndicator> MAIN_SIGNAL_INDICATOR = registrate().blockWithEntityWithDefaultRenderer("hu", "signs", "distant_signal_indicator", BlockModelled::new, BlockEntityDistantSignalIndicator::new)
             .actOnLeft(b -> b.lang("Distant Signal Indicator"))
             .register();
 
-    public static final BlockBlockEntityCoEntry<BlockSignal, BlockEntitySignal<IMainSignalAspect>> INTERLOCKED_2_LIGHT_SIGNAL = registrate().blockSignal("hu", "signals", "interlocked_2_signal", BlockEntityInterlockedTwoLightSignal::new)
+    public static final BlockBlockEntityCoEntry<BlockSignal<BlockEntityInterlockedTwoLightSignal>, BlockEntityInterlockedTwoLightSignal> INTERLOCKED_2_LIGHT_SIGNAL = registrate().blockSignal("hu", "signals", "interlocked_2_signal", BlockEntityInterlockedTwoLightSignal::new)
             .actOnLeft(b -> b.lang("2 Light Signal (Interlocked)"))
             .register();
 
-    public static final BlockBlockEntityCoEntry<BlockSignal, BlockEntitySignal<ISignalAspect>> ABS_3_LIGHT_SIGNAL = registrate().blockSignal("hu", "signals", "abs_3_signal", BlockEntityABSThreeLightSignal::new)
+    public static final BlockBlockEntityCoEntry<BlockSignal<BlockEntityABSThreeLightSignal>, BlockEntityABSThreeLightSignal> ABS_3_LIGHT_SIGNAL = registrate().blockSignal("hu", "signals", "abs_3_signal", BlockEntityABSThreeLightSignal::new)
             .actOnLeft(b -> b.lang("3 Light Signal (Automatic Block Signal)"))
             .register();
 
-    public static final BlockBlockEntityCoEntry<BlockSignal, BlockEntitySignal<ISignalAspect>> INTERLOCKED_4_LIGHT_SIGNAL = registrate().blockSignal("hu", "signals", "interlocked_4_signal", BlockEntityInterlockedFourLightSignal::new)
+    public static final BlockBlockEntityCoEntry<BlockSignal<BlockEntityInterlockedFourLightSignal>, BlockEntityInterlockedFourLightSignal> INTERLOCKED_4_LIGHT_SIGNAL = registrate().blockSignal("hu", "signals", "interlocked_4_signal", BlockEntityInterlockedFourLightSignal::new)
             .actOnLeft(o -> o.lang("4 Light Signal (Interlocked)"))
             .register();
 
-    public static final BlockBlockEntityCoEntry<BlockSignal, BlockEntitySignal<ISignalAspect>> SHUNT_SIGNAL = registrate().blockSignal("hu", "signals", "shunt_signal", BlockEntityShuntSignal::new)
+    public static final BlockBlockEntityCoEntry<BlockSignal<BlockEntityShuntSignal>, BlockEntityShuntSignal> SHUNT_SIGNAL = registrate().blockSignal("hu", "signals", "shunt_signal", BlockEntityShuntSignal::new)
             .actOnLeft(b -> b.lang("2 Light Signal (Shunt Signal)"))
             .register();
 

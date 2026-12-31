@@ -155,7 +155,7 @@ public final class GermanyBlocks {
             .actOnLeft(b -> b.lang("Railway Crossing Light"))
             .register();
 
-    public static BlockBlockEntityCoEntry<BlockModelled, BlockEntityCrossbuck> CROSSBUCKS = registrate().blockWithEntityWithDefaultRenderer("de", "crossings", "crossbuck", BlockModelled::new, BlockEntityCrossbuck::new, true)
+    public static BlockBlockEntityCoEntry<BlockModelled<BlockEntityCrossbuck>, BlockEntityCrossbuck> CROSSBUCKS = registrate().blockWithEntityWithDefaultRenderer("de", "crossings", "crossbuck", BlockModelled::new, BlockEntityCrossbuck::new)
             .actOnLeft(b -> b.lang("Crossbucks"))
             .register();
 

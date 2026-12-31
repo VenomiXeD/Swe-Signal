@@ -5,8 +5,8 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import org.joml.Vector3f;
-import venomized.mods.extendedsignals.core.blockentity.BlockEntitySingleTextModel;
-import venomized.mods.extendedsignals.core.blockentity.VariantData;
+import venomized.mods.extendedsignals.core.block.entity.BlockEntitySingleTextModel;
+import venomized.mods.extendedsignals.core.block.entity.VariantData;
 import venomized.mods.extendedsignals.pl.client.PolandModels;
 
 public class BlockEntityW27A extends BlockEntitySingleTextModel {

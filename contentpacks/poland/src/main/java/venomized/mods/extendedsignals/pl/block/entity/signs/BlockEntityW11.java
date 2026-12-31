@@ -4,8 +4,8 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
-import venomized.mods.extendedsignals.core.blockentity.BlockEntityModelled;
-import venomized.mods.extendedsignals.core.blockentity.VariantData;
+import venomized.mods.extendedsignals.core.block.entity.BlockEntityModelled;
+import venomized.mods.extendedsignals.core.block.entity.VariantData;
 import venomized.mods.extendedsignals.pl.client.PolandModels;
 
 public class BlockEntityW11 extends BlockEntityModelled {
