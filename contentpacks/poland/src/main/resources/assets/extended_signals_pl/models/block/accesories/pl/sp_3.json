@@ -1,0 +1,11 @@
+{
+  "transform": { "translation": [0.5, 0, 0.5] },
+  "parent": "forge:block/default",
+  "loader": "neoforge:obj",
+  "flip_v": true,
+  "model": "extended_signals_pl:models/block/accesories/pl/sp_3.obj",
+  "textures": {
+    "signs_normal": "extended_signals_pl:block/signs/pl/signs_normal",
+    "metal": "extended_signals_pl:block/signs/pl/metal"
+  }
+}

@@ -13,7 +13,7 @@ import venomized.mods.extendedsignals.core.client.blockentityrenderer.SignalLigh
 import venomized.mods.extendedsignals.core.signalling.IMainSignalAspect;
 import venomized.mods.extendedsignals.core.signalling.SignalStateNode;
 import venomized.mods.extendedsignals.pl.client.PolandModels;
-import venomized.mods.extendedsignals.pl.signalling.SemiAuto5Aspect;
+import venomized.mods.extendedsignals.pl.signalling.SemiAutoAspect;
 
 public class BlockEntitySemiAuto5Signal extends BlockEntityPolandSignal<IMainSignalAspect> {
     public BlockEntitySemiAuto5Signal(BlockEntityType<?> t, BlockPos pPos, BlockState pBlockState) {
@@ -24,15 +24,21 @@ public class BlockEntitySemiAuto5Signal extends BlockEntityPolandSignal<IMainSig
     protected VariantData constructVariantData(VariantData variantData) {
         VariantData variants = super.constructVariantData(variantData);
         variants.setDisplayBlockModel(false);
+        VariantData.VariantOption defaultOption = variants.getVariants().get(0);
+        variants.getVariants().set(0, new VariantData.VariantOption(
+                defaultOption.key(),
+                defaultOption.variantOptionDisplayName(),
+                () -> PolandModels.SEMI_AUTO_5_SIGNAL_DEFAULT
+        ));
         variants.addVariantOptionLeft(new VariantData.VariantOption(
                 "left",
                 Component.translatable("screens.extended_signals_pl.modelconfig.variant.left"),
-                () -> PolandModels.LEFT_SIGNAL_MAST
+                () -> PolandModels.SEMI_AUTO_5_SIGNAL_LEFT_MAST
         ));
         variants.addVariantOptionRight(new VariantData.VariantOption(
                 "right",
                 Component.translatable("screens.extended_signals_pl.modelconfig.variant.right"),
-                () -> PolandModels.RIGHT_SIGNAL_MAST
+                () -> PolandModels.SEMI_AUTO_5_SIGNAL_RIGHT_MAST
         ));
 
         variants.addCheckboxOption(new VariantData.VariantOption(
@@ -40,9 +46,9 @@ public class BlockEntitySemiAuto5Signal extends BlockEntityPolandSignal<IMainSig
                 Component.translatable("screens.extended_signals_pl.modelconfig.lightbar.single"),
                 () -> lightbarForVariant(
                         variants,
-                        PolandModels.SINGLE_LIGHTBAR,
-                        PolandModels.LEFT_SINGLE_LIGHTBAR,
-                        PolandModels.RIGHT_SINGLE_LIGHTBAR
+                        PolandModels.LIGHTBAR_SINGLE,
+                        PolandModels.LIGHTBAR_SINGLE_LEFT,
+                        PolandModels.LIGHTBAR_SINGLE_RIGHT
                 )
         ));
         variants.addCheckboxOption(new VariantData.VariantOption(
@@ -50,9 +56,9 @@ public class BlockEntitySemiAuto5Signal extends BlockEntityPolandSignal<IMainSig
                 Component.translatable("screens.extended_signals_pl.modelconfig.lightbar.double"),
                 () -> lightbarForVariant(
                         variants,
-                        PolandModels.DOUBLE_LIGHTBAR,
-                        PolandModels.LEFT_DOUBLE_LIGHTBAR,
-                        PolandModels.RIGHT_DOUBLE_LIGHTBAR
+                        PolandModels.LIGHTBAR_DOUBLE,
+                        PolandModels.LIGHTBAR_DOUBLE_LEFT,
+                        PolandModels.LIGHTBAR_DOUBLE_RIGHT
                 )
         ));
         return variants;
@@ -92,11 +98,11 @@ public class BlockEntitySemiAuto5Signal extends BlockEntityPolandSignal<IMainSig
         final float z = -1.715f;
         final float d = 2.95f;
         signalLights
-                .withLight("l0", SignalLight.greenLightPx(0f, 95.95f, z, d, d, 0f))
-                .withLight("l1", SignalLight.yellowLightPx(0f, 90.35f, z, d, d, 0f))
-                .withLight("l2", SignalLight.redLightPx(0f, 84.75f, z, d, d, 0f))
-                .withLight("l3", SignalLight.yellowLightPx(0f, 79.15f, z, d, d, 0f))
-                .withLight("l4", SignalLight.whiteLightPx(0f, 73.55f, z, d, d, 0f));
+                .withLight("green", SignalLight.greenLightPx(0f, 95.95f, z, d, d, 0f))
+                .withLight("orangeTop", SignalLight.yellowLightPx(0f, 90.35f, z, d, d, 0f))
+                .withLight("red", SignalLight.redLightPx(0f, 84.75f, z, d, d, 0f))
+                .withLight("orangeBottom", SignalLight.yellowLightPx(0f, 79.15f, z, d, d, 0f))
+                .withLight("white", SignalLight.whiteLightPx(0f, 73.55f, z, d, d, 0f));
 
     }
 
@@ -107,6 +113,6 @@ public class BlockEntitySemiAuto5Signal extends BlockEntityPolandSignal<IMainSig
      */
     @Override
     public @NotNull IMainSignalAspect interpret(SignalStateNode state, Direction.AxisDirection incomingDirection) {
-        return SemiAuto5Aspect.interpret(state);
+        return SemiAutoAspect.interpret(state);
     }
 }

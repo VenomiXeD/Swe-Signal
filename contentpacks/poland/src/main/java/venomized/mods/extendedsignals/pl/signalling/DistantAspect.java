@@ -14,22 +14,26 @@ public record DistantAspect(double nextSpeed) implements IDistantSignalAspect {
     @Override
     public void applyAspect(float seconds, LightContainer states) {
         if (nextSpeed <= -1) {
-            states.powered("yellow");
+            states.powered("orange");
+            states.powered("white");
             return;
         }
-        if (nextSpeed <= 60) {
+        if (nextSpeed == 40 || nextSpeed == 60) {
             if (ISignalAspect.blink(seconds))
-                states.powered("yellow");
+                states.powered("orange");
+                states.powered("white");
             return;
         }
 
         if (nextSpeed == 100) {
             if (ISignalAspect.blink(seconds))
                 states.powered("green");
+                states.powered("white");
             return;
         }
 
         states.powered("green");
+        states.powered("white");
     }
 
     public static DistantAspect interpret(SignalStateNode signalState) {
