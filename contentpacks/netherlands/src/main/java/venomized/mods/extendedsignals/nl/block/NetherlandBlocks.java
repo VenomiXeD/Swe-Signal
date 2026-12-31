@@ -17,11 +17,11 @@ public final class NetherlandBlocks {
             .actOnLeft(b -> b.lang("Crossing Gate"))
             .register();
 
-    public static BlockBlockEntityCoEntry<BlockModelled, BlockEntityCrossingSign> CROSSING_SIGN = registrate().blockWithEntityWithDefaultRenderer("nl", "signs", "crossing_sign", BlockModelled::new, BlockEntityCrossingSign::new, true)
+    public static BlockBlockEntityCoEntry<BlockModelled<BlockEntityCrossingSign>, BlockEntityCrossingSign> CROSSING_SIGN = registrate().blockWithEntityWithDefaultRenderer("nl", "signs", "crossing_sign", BlockModelled::new, BlockEntityCrossingSign::new)
             .actOnLeft(b -> b.lang("Crossing Gate"))
             .register();
 
-    public static BlockBlockEntityCoEntry<BlockSignal, BlockEntitySignal<IMainSignalAspect>> MAIN_3_SIGNAL = registrate()
+    public static BlockBlockEntityCoEntry<BlockSignal<BlockEntityMainThreeLightSignal>, BlockEntityMainThreeLightSignal> MAIN_3_SIGNAL = registrate()
             .blockSignal("nl", "signals", "main_signal_3", BlockEntityMainThreeLightSignal::new)
             .actOnLeft(b -> b.lang("Main Signal (3 Light)"))
             .register();
