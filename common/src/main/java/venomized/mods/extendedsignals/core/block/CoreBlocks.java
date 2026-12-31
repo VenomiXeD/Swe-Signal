@@ -27,33 +27,33 @@ public final class CoreBlocks {
             .register();
 
     public static final BlockBlockEntityCoEntry<BlockRepeaterCreateSignal, BlockEntityRepeaterSignal> REPEATER_SIGNAL = registrate()
-            .blockWithEntity("repeater_signal", BlockRepeaterCreateSignal::new, BlockEntityRepeaterSignal::new)
+            .plainBlockWithEntity("repeater_signal", BlockRepeaterCreateSignal::new, BlockEntityRepeaterSignal::new)
             .actOnLeft(b -> b
-                    .properties(p -> BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_BLOCK))
                     .lang("Distant/Repeater Signal")
                     .item(TrackTargetingBlockItem.ofType(CoreEdgePoints.REPEATER))
+                    .model(registrate().itemMaybeBlockModel())
                     .build()
             )
             .register();
 
     public static final BlockBlockEntityCoEntry<BlockPathTrainDetector, BlockEntityEdgePointTrainPathObserver> PATH_TRAIN_DETECTOR = registrate()
-            .blockWithEntity("train_path_detector", "", "", BlockPathTrainDetector::new, BlockEntityEdgePointTrainPathObserver::new, false)
+            .plainBlockWithEntity("train_path_detector", BlockPathTrainDetector::new, BlockEntityEdgePointTrainPathObserver::new)
             .actOnLeft(b -> b
                     .lang("Train Scout Observer")
                     .item(TrackTargetingBlockItem.ofType(CoreEdgePoints.PATH_TRAIN_DETECTOR))
+                    .model(registrate().itemMaybeBlockModel())
                     .build()
             )
             .register();
 
     public static final BlockBlockEntityCoEntry<BlockPathIdentifier, BlockEntityEdgePointPathIdentifier> PATH_IDENTIFIER = registrate()
-            .blockWithEntity("path_identifier", "", "", BlockPathIdentifier::new, BlockEntityEdgePointPathIdentifier::new, false)
+            .plainBlockWithEntity("path_identifier", BlockPathIdentifier::new, BlockEntityEdgePointPathIdentifier::new)
             .actOnLeft(b -> b
                     .lang("Path Label Identifier")
-                    .blockstate((ctx, prov) -> {
-                        prov.simpleBlock(ctx.get(), new ModelFile.UncheckedModelFile("iron_block"));
-                    })
                     .item(TrackTargetingBlockItem.ofType(CoreEdgePoints.PATH_IDENTIFIER))
-                    .build())
+                    .model(registrate().itemMaybeBlockModel())
+                    .build()
+            )
             .register();
 
     public static final BlockEntry<BlockSteamMuffler> STEAM_MUFFLER = registrate()
@@ -66,12 +66,14 @@ public final class CoreBlocks {
             .register();
 
     public static final BlockBlockEntityCoEntry<BlockSpeedModifier, BlockEntityEdgePointSpeedModifier> SPEED_MODIFIER = registrate()
-            .blockWithEntity("speed_modifier", BlockSpeedModifier::new, BlockEntityEdgePointSpeedModifier::new)
+            .plainBlockWithEntity("speed_modifier", BlockSpeedModifier::new, BlockEntityEdgePointSpeedModifier::new)
             .actOnRight(b -> b.renderer(() -> RendererTrackEdgePointOverlay.partialModel(() -> CoreModels.OVERLAY_MODIFIER)))
             .actOnLeft(b -> b
                     .item(TrackTargetingBlockItem.ofType(CoreEdgePoints.SPEED_MODIFIER))
-                    .lang("Track Speed Programmer")
-                    .build())
+                    // .lang("Track Speed Programmer")
+                    .model(registrate().itemMaybeBlockModel())
+                    .build()
+            )
             .register();
 
     public static ExtendedSignalsRegistrate registrate() {

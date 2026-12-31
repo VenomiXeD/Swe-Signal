@@ -10,7 +10,7 @@ import venomized.mods.extendedsignals.core.mixin.AccessorSignalEdgeGroup;
 import venomized.mods.extendedsignals.core.mixin_interfaces.ISignalEdgeGroup;
 
 public class TrainHelp {
-    public static double trainSpeedPercentFromKph(final double speedInKph, Train train, boolean manual) {
+    public static double trainSpeedPercentFromKph(final double speedInKph, ITrain train, boolean manual) {
         return trainSpeedPercentFromMs(MathHelp.MsFromKph(speedInKph), train, manual);
     }
 
@@ -18,27 +18,27 @@ public class TrainHelp {
         return manual ? AllConfigs.server().trains.manualTrainSpeedModifier.get() : 1d;
     }
 
-    public static double trainSpeedPercentFromMs(final double speedInMs, Train train, boolean manual) {
+    public static double trainSpeedPercentFromMs(final double speedInMs, ITrain train, boolean manual) {
         final double speedInMpt = speedInMs / 20d; // Meter/tick
-        return Mth.clamp(speedInMpt / (train.maxSpeed() * speedFactorIfManual(manual)), 0, 1);
+        return Mth.clamp(speedInMpt / (train.topSpeed() * speedFactorIfManual(manual)), 0, 1);
     }
 
-    public static double trainSpeedKphFromPercent(final double percent, Train train, boolean manual) {
+    public static double trainSpeedKphFromPercent(final double percent, ITrain train, boolean manual) {
         return MathHelp.KphFromMs(trainSpeedMsFromPercent(percent, train, manual));
     }
 
-    public static double trainSpeedMsFromPercent(final double percent, Train train, boolean manual) {
-        return train.maxSpeed() * percent * 20d * (speedFactorIfManual(manual));
+    public static double trainSpeedMsFromPercent(final double percent, ITrain train, boolean manual) {
+        return train.topSpeed() * percent * 20d * (speedFactorIfManual(manual));
     }
 
-    public static void updateSpeed(Train train, double speedInKph) {
-        double old = train.throttle;
-        if (!ITrain.castCreateTrain(train).isManual())
-            train.throttle = TrainHelp.trainSpeedPercentFromKph(speedInKph, train, train.manualTick);
+    public static void updateSpeed(ITrain train, double speedInKph) {
+        double old = train.throttle();
+        if (!train.isManual())
+            train.setThrottle(TrainHelp.trainSpeedPercentFromKph(speedInKph, train, train.isManual()));
 
-        if (train.throttle <= 0) {
-            ExtendedSignals.LOGGER.warn("Point set speed to 0 for {}; Something is not acting properly... Throttle remains unchanged", train.name.getString());
-            train.throttle = old;
+        if (train.throttle() <= 0) {
+            ExtendedSignals.LOGGER.warn("Point set speed to 0 for {}; Something is not acting properly... Throttle remains unchanged", train.name());
+            train.setThrottle(old);
         }
         // else {
         //     train.carriages.forEach(c -> {

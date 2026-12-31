@@ -1,8 +1,7 @@
 package venomized.mods.extendedsignals.core.trains.signals;
 
-import net.neoforged.neoforge.common.conditions.ICondition;
-import venomized.mods.extendedsignals.core.model.rule.IRuleEvaluationContext;
+import venomized.mods.extendedsignals.core.model.rule.IEvaluationContext;
 
 public interface IDiscardCondition extends ITaggableCondition {
-    boolean condition(IRuleEvaluationContext context);
+    boolean condition(IEvaluationContext context);
 }

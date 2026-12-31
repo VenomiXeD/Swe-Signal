@@ -1,7 +1,7 @@
 package venomized.mods.extendedsignals.core.model.rule.types;
 
 import venomized.mods.extendedsignals.core.api.ITrackEdgePointReference;
-import venomized.mods.extendedsignals.core.model.rule.IRuleEvaluationContext;
+import venomized.mods.extendedsignals.core.model.rule.IEvaluationContext;
 import venomized.mods.extendedsignals.core.model.rule.RuleType;
 import venomized.mods.extendedsignals.core.trains.tracks.points.PathIdentifierEdgePoint;
 
@@ -15,7 +15,7 @@ public class PathLabelRule extends StringPatternRule<PathLabelRule> {
      * @return
      */
     @Override
-    public boolean evaluate(IRuleEvaluationContext context) {
+    public boolean evaluate(IEvaluationContext context) {
         if (getPattern() == null) {
             return false;
         }

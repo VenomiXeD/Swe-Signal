@@ -76,6 +76,10 @@ public abstract class MixinTrain implements ITrainDoorData, ITrain {
     public double throttle;
     @Shadow
     public Set<UUID> reservedSignalBlocks;
+
+    @Shadow
+    public abstract float maxSpeed();
+
     @Unique
     private boolean extendedSignals$doorOpen = false;
 
@@ -97,7 +101,7 @@ public abstract class MixinTrain implements ITrainDoorData, ITrain {
         extendedSignals$passedEdgePoints = new ReferenceArrayList<>();
         extendedSignals$passedSpeedConditions = new Object2ReferenceArrayMap<>();
 
-        extendedSignals$advancedSignalScout = new SignalScout(this, (INavigation) navigation);
+        extendedSignals$advancedSignalScout = new SignalScout(this);
     }
 
     @ModifyExpressionValue(method = "lambda$frontSignalListener$14", at = @At(value = "INVOKE", target = "Ljava/util/UUID;equals(Ljava/lang/Object;)Z"))
@@ -113,19 +117,21 @@ public abstract class MixinTrain implements ITrainDoorData, ITrain {
             boolean front = trackEdgePoint.isPrimary(couple.getSecond()
                     .getSecond());// Objects.equals(enteringGroup, signalBoundary.groups.getFirst());
 
+            SignalScoutEvaluationContext evaluationContext = new SignalScoutEvaluationContext(front, this);
+
             if (trackEdgePoint instanceof SpeedModifier speedModifier) {
                 speedModifier.getSpeedConditions().forEach(speedRule -> {
                     extendedSignals$passedSpeedConditions.put(speedRule.tag(), speedRule);
                 });
 
                 speedModifier.getDiscardConditions().forEach(discardCondition -> {
-                    if (discardCondition.condition(new SignalScoutRuleEvaluationContext(front, this)))
+                    if (discardCondition.condition(evaluationContext))
                         extendedSignals$passedSpeedConditions.remove(discardCondition.tag());
                 });
             }
 
             if (trackEdgePoint instanceof ITrainSpeedModifier speedPoint) {
-                speedPoint.applySpeedForTrain(front, signalScout().allPoints(), ((Train) (Object) this));
+                speedPoint.applySpeedForTrain(front, evaluationContext, this);
             }
 
             if (trackEdgePoint instanceof ITrackEdgePointExtension signalBoundary) {
@@ -344,6 +350,31 @@ public abstract class MixinTrain implements ITrainDoorData, ITrain {
     }
 
     /**
+     * @param speed
+     */
+    @Override
+    public void setSpeed(double speed) {
+        this.speed = speed;
+    }
+
+    /**
+     * @return
+     */
+    @Override
+    public double throttle() {
+        return this.throttle;
+    }
+
+    /**
+     * @param throttle
+     * @return
+     */
+    @Override
+    public void setThrottle(double throttle) {
+        this.throttle = throttle;
+    }
+
+    /**
      * @return
      */
     @Override
@@ -384,6 +415,14 @@ public abstract class MixinTrain implements ITrainDoorData, ITrain {
     @Override
     public Map<String, ISpeedCondition> passedSpeedConditions() {
         return extendedSignals$passedSpeedConditions;
+    }
+
+    /**
+     * @return
+     */
+    @Override
+    public double topSpeed() {
+        return maxSpeed();
     }
 }
 

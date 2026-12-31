@@ -21,7 +21,7 @@ import venomized.mods.extendedsignals.core.ExtendedSignals;
 import venomized.mods.extendedsignals.core.ExtendedSignalsConfig;
 import venomized.mods.extendedsignals.core.api.ITrackEdgePointReference;
 import venomized.mods.extendedsignals.core.api.ITrain;
-import venomized.mods.extendedsignals.core.model.rule.IRuleEvaluationContext;
+import venomized.mods.extendedsignals.core.model.rule.IEvaluationContext;
 import venomized.mods.extendedsignals.core.trains.NavigationDistanceValuesSnapshot;
 import venomized.mods.extendedsignals.core.trains.SignalPolicy;
 import venomized.mods.extendedsignals.core.trains.SwitchSelection;
@@ -37,8 +37,6 @@ import java.util.*;
 import java.util.stream.Stream;
 
 public class SignalScout {
-    private static final int SIGNAL_SCOUT_INTERVAL = 10;
-
     private final ITrain train;
     private final INavigation navigation;
 
@@ -59,9 +57,9 @@ public class SignalScout {
 
     private boolean manualTrainDriving;
 
-    public SignalScout(ITrain train, INavigation navigation) {
+    public SignalScout(ITrain train) {
         this.train = train;
-        this.navigation = navigation;
+        this.navigation = this.train.navigation();
     }
 
     public static SignalScout from(Train train) {
@@ -140,7 +138,7 @@ public class SignalScout {
                 ExtendedSignals.LOGGER.debug("look dist: {} {} {}(clamp, dest, sign), speedmod: {}", lookAheadDistance, navigationSnapshot.distanceToDestination(), navigationSnapshot.distanceToSignal(), speedMod);
             }
         }
-        IRuleEvaluationContext ctx = new SignalScoutRuleEvaluationContext(speedMod > 0, train);
+        IEvaluationContext ctx = new SignalScoutEvaluationContext(speedMod > 0, train);
 
         transientScoutedEdgePoints.clear();
         transientSpeedModifiers.clear();
@@ -225,7 +223,7 @@ public class SignalScout {
         return blockOccupied;
     }
 
-    private void triggerSignals(IRuleEvaluationContext ctx, double scoutingDistance) {
+    private void triggerSignals(IEvaluationContext ctx, double scoutingDistance) {
         SignalStateNode upcomingSignalState = null;
         SignalStateNode currentSignalState = null;
         ScoutedEdgePoint upcoming = null;

@@ -3,11 +3,12 @@ package venomized.mods.extendedsignals.core.registry;
 import com.tterrag.registrate.Registrate;
 import com.tterrag.registrate.builders.BlockBuilder;
 import com.tterrag.registrate.builders.BlockEntityBuilder;
-import com.tterrag.registrate.builders.ItemBuilder;
 import com.tterrag.registrate.providers.DataGenContext;
 import com.tterrag.registrate.providers.RegistrateBlockstateProvider;
 import com.tterrag.registrate.providers.RegistrateItemModelProvider;
 import com.tterrag.registrate.util.nullness.*;
+import lombok.NonNull;
+import lombok.extern.slf4j.Slf4j;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider.Context;
 import net.minecraft.resources.ResourceLocation;
@@ -32,7 +33,9 @@ import venomized.mods.extendedsignals.core.signalling.ISignalAspect;
 
 import java.util.Optional;
 
+@Slf4j
 public class ExtendedSignalsRegistrate extends Registrate {
+
     public ExtendedSignalsRegistrate(String modid) {
         super(modid);
     }
@@ -58,7 +61,22 @@ public class ExtendedSignalsRegistrate extends Registrate {
         return ret;
     }
 
-    public <B extends Block & IBlockWithBlockEntityType<E>, E extends BlockEntity, I extends Item> BlockBlockEntityCoBuilder<B, E, ExtendedSignalsRegistrate> blockWithEntity(
+    public <B extends Block & IBlockWithBlockEntityType<E>, E extends BlockEntity> BlockBlockEntityCoBuilder<B, E, ExtendedSignalsRegistrate> plainBlockWithEntity(
+            String name,
+            NonNullFunction<BlockBehaviour.Properties, B> blockFactory,
+            BlockEntityBuilder.BlockEntityFactory<E> blockEntityFactory
+    ) {
+
+        BlockEntityBuilder<E, ExtendedSignalsRegistrate> blockEntityBuilder = blockEntity(this, name, blockEntityFactory);
+        BlockBuilder<B, ExtendedSignalsRegistrate> blockBuilder = block(this, name, blockFactory)
+                .properties(p -> BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_BLOCK));
+        blockEntityBuilder.validBlock(blockBuilder.asSupplier());
+        blockBuilder.onRegisterAfter(blockEntityBuilder.getRegistryKey(), b -> b.setBlockEntityType(blockEntityBuilder.getEntry()));
+
+        return new BlockBlockEntityCoBuilder<>(blockBuilder, blockEntityBuilder);
+    }
+
+    public <B extends Block & IBlockWithBlockEntityType<E>, E extends BlockEntity> BlockBlockEntityCoBuilder<B, E, ExtendedSignalsRegistrate> blockWithEntity(
             String nation,
             String assetType,
             String name,
@@ -75,7 +93,7 @@ public class ExtendedSignalsRegistrate extends Registrate {
                 .blockstate(customBlockModelProvider(assetType, nation, name));
         if (autoBuildItem) {
             blockBuilder.item()
-                    .model(modelLocator(assetType, nation, name))
+                    .model(itemSpriteTexture(assetType, nation, name, true))
                     .build();
         }
         blockEntityBuilder.validBlock(blockBuilder.asSupplier());
@@ -99,8 +117,18 @@ public class ExtendedSignalsRegistrate extends Registrate {
             NonNullFunction<BlockBehaviour.Properties, B> blockFactory,
             BlockEntityBuilder.BlockEntityFactory<E> blockEntityFactory
     ) {
-        return blockWithEntity(name, "generic", "global", blockFactory, blockEntityFactory);
+        return blockWithEntity("global", "generic", name, blockFactory, blockEntityFactory);
     }
+
+    public <B extends Block & IBlockWithBlockEntityType<E>, E extends BlockEntity> BlockBlockEntityCoBuilder<B, E, ExtendedSignalsRegistrate> blockWithEntity(
+            String name,
+            NonNullFunction<BlockBehaviour.Properties, B> blockFactory,
+            BlockEntityBuilder.BlockEntityFactory<E> blockEntityFactory,
+            boolean autoBuildItem
+    ) {
+        return blockWithEntity("global", "generic", name, blockFactory, blockEntityFactory, autoBuildItem);
+    }
+
 
     public <R extends BlockEntityRenderer<E>, B extends Block & IBlockWithBlockEntityType<E>, E extends BlockEntity> BlockBlockEntityCoBuilder<B, E, ExtendedSignalsRegistrate> blockWithEntity(
             String nation,
@@ -152,14 +180,12 @@ public class ExtendedSignalsRegistrate extends Registrate {
 
     public <T extends net.minecraft.world.level.block.Block> NonNullBiConsumer<DataGenContext<net.minecraft.world.level.block.Block, T>, RegistrateBlockstateProvider> customBlockModelProvider(final String assetType, final String nation, final String name) {
         return (blockTDataGenContext, registrateBlockstateProvider) -> {
-            //if (blockTDataGenContext.get() instanceof Sw45DegreeBlock) {
-
             String path = "block/%s/%s/%s".formatted(assetType, nation, name.replace(".", "/"));
             ResourceLocation loc = registrateBlockstateProvider.modLoc(path);
 
             if (!registrateBlockstateProvider.models().existingFileHelper.exists(
                     loc, PackType.CLIENT_RESOURCES, ".json", "models")) {
-                ExtendedSignals.LOGGER.fatal("Missing model file at {} for {}", loc.toString(), path);
+                log.error("Missing model file at {} for {}", loc, path);
                 return;
             }
 
@@ -171,7 +197,7 @@ public class ExtendedSignalsRegistrate extends Registrate {
         };
     }
 
-    public NonNullBiConsumer<DataGenContext<Item, BlockItem>, RegistrateItemModelProvider> modelLocator(String assetType, String nation, String name) {
+    public NonNullBiConsumer<DataGenContext<Item, BlockItem>, RegistrateItemModelProvider> itemSpriteTexture(String assetType, String nation, String name, boolean plainTexture) {
         return (ctx, prov) -> {
             if (prov.existingFileHelper.exists(
                     prov.modLoc("item/" + "%s.%s".formatted(nation, name)), PackType.CLIENT_RESOURCES, ".json",
@@ -194,4 +220,13 @@ public class ExtendedSignalsRegistrate extends Registrate {
         };
     }
 
+    public <I extends BlockItem> NonNullBiConsumer<DataGenContext<Item, I>, RegistrateItemModelProvider> itemMaybeBlockModel() {
+        return (ctx, prov) -> {
+            try {
+                prov.simpleBlockItem(ctx.get().getBlock());
+            } catch (IllegalStateException e) {
+                log.error("Not found");
+            }
+        };
+    }
 }

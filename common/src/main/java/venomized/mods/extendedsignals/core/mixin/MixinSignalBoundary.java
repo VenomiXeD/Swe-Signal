@@ -2,7 +2,6 @@ package venomized.mods.extendedsignals.core.mixin;
 
 import com.llamalad7.mixinextras.sugar.Local;
 import com.simibubi.create.Create;
-import com.simibubi.create.content.trains.entity.Train;
 import com.simibubi.create.content.trains.entity.TravellingPoint;
 import com.simibubi.create.content.trains.graph.DimensionPalette;
 import com.simibubi.create.content.trains.graph.TrackEdge;
@@ -32,7 +31,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import venomized.mods.extendedsignals.core.ExtendedSignals;
 import venomized.mods.extendedsignals.core.ExtendedSignalsConfig;
 import venomized.mods.extendedsignals.core.api.ITrain;
-import venomized.mods.extendedsignals.core.api.ITrackEdgePointReference;
+import venomized.mods.extendedsignals.core.model.rule.IEvaluationContext;
 import venomized.mods.extendedsignals.core.trains.tracks.ISignalStateEvaluator;
 import venomized.mods.extendedsignals.core.trains.tracks.InterlockingManager;
 import venomized.mods.extendedsignals.core.trains.tracks.points.ISignal;
@@ -41,7 +40,6 @@ import venomized.mods.extendedsignals.core.network.packets.edgepoints.DualBoundS
 import venomized.mods.extendedsignals.core.signalling.SignalStateNode;
 import venomized.mods.extendedsignals.core.util.TrainHelp;
 
-import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 
@@ -471,11 +469,11 @@ public abstract class MixinSignalBoundary extends TrackEdgePoint implements ISig
 
     /**
      * @param front
-     * @param points
+     * @param context
      * @param train
      */
     @Override
-    public void applySpeedForTrain(boolean front, List<ITrackEdgePointReference> points, Train train) {
+    public void applySpeedForTrain(boolean front, IEvaluationContext context, ITrain train) {
         if (isMainSignal(front))
             TrainHelp.updateSpeed(train, currentSignalState(front).getMaxProceedSpeed());
     }

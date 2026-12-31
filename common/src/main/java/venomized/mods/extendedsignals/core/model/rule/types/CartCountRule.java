@@ -3,7 +3,7 @@ package venomized.mods.extendedsignals.core.model.rule.types;
 import lombok.Getter;
 import lombok.Setter;
 import net.minecraft.nbt.CompoundTag;
-import venomized.mods.extendedsignals.core.model.rule.IRuleEvaluationContext;
+import venomized.mods.extendedsignals.core.model.rule.IEvaluationContext;
 import venomized.mods.extendedsignals.core.model.rule.RuleType;
 
 public class CartCountRule extends ComparisonRule<CartCountRule> {
@@ -20,7 +20,7 @@ public class CartCountRule extends ComparisonRule<CartCountRule> {
      * @return
      */
     @Override
-    public boolean evaluate(IRuleEvaluationContext context) {
+    public boolean evaluate(IEvaluationContext context) {
         return getComparisonOperator().compare(cartCount, context.trainData().carriageCount());
     }
 

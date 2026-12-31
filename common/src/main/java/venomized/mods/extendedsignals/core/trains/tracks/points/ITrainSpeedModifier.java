@@ -1,10 +1,8 @@
 package venomized.mods.extendedsignals.core.trains.tracks.points;
 
-import com.simibubi.create.content.trains.entity.Train;
-import venomized.mods.extendedsignals.core.api.ITrackEdgePointReference;
-
-import java.util.List;
+import venomized.mods.extendedsignals.core.api.ITrain;
+import venomized.mods.extendedsignals.core.model.rule.IEvaluationContext;
 
 public interface ITrainSpeedModifier {
-    void applySpeedForTrain(boolean front, List<ITrackEdgePointReference> points, Train train);
+    void applySpeedForTrain(boolean front, IEvaluationContext context, ITrain train);
 }

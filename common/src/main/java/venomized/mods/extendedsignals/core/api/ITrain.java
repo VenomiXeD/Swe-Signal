@@ -43,7 +43,15 @@ public interface ITrain {
 
     int carriageCount();
 
+    double topSpeed();
+
     double speed();
+
+    void setSpeed(double speed);
+
+    double throttle();
+
+    void setThrottle(double throttle);
 
     TrackGraph graph();
 

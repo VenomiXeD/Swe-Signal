@@ -1,6 +1,7 @@
 {
   "format_version": "26.3",
   "credit": "Made with Blockbench",
+  "parent": "minecraft:block/cube_all",
   "textures": {
     "0": "extended_signals:block/muffler_new",
     "particle": "extended_signals:block/muffler_new"

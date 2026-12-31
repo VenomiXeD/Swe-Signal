@@ -27,7 +27,7 @@ import venomized.mods.extendedsignals.core.trains.schedule.DoorInstruction;
 import venomized.mods.extendedsignals.core.trains.schedule.SignalModeInstruction;
 import venomized.mods.extendedsignals.core.trains.tracks.points.CoreEdgePoints;
 import venomized.mods.extendedsignals.core.data.ExtendedSignalsLang;
-import venomized.mods.extendedsignals.core.item.ExtendedSignalsItems;
+import venomized.mods.extendedsignals.core.item.CoreItems;
 import venomized.mods.extendedsignals.core.item.component.ItemComponents;
 import venomized.mods.extendedsignals.core.menu.CoreMenus;
 import venomized.mods.extendedsignals.core.network.ExtendedSignalsNetworking;
@@ -67,7 +67,7 @@ public class ExtendedSignals {
         eventBus.register(ExtendedSignalsNetworking.class);
         NeoForge.EVENT_BUS.register(Debug.class);
 
-        ExtendedSignalsItems.init();
+        CoreItems.init();
         CoreBlocks.init();
 
         CoreBlockEntities.init();

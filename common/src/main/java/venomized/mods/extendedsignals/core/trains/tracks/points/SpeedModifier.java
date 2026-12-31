@@ -12,24 +12,23 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.NbtOps;
 import net.minecraft.nbt.Tag;
 import net.minecraft.network.FriendlyByteBuf;
-import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.chat.Component;
-import net.minecraft.network.codec.ByteBufCodecs;
-import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.world.item.ItemStack;
+import venomized.mods.extendedsignals.core.api.ITrackEdgePointReference;
+import venomized.mods.extendedsignals.core.api.ITrain;
 import venomized.mods.extendedsignals.core.item.component.ItemComponents;
 import venomized.mods.extendedsignals.core.item.component.RuleComponent;
-import venomized.mods.extendedsignals.core.model.rule.IRule;
-import venomized.mods.extendedsignals.core.model.rule.IRuleEvaluationContext;
+import venomized.mods.extendedsignals.core.model.rule.IEvaluationContext;
 import venomized.mods.extendedsignals.core.trains.signals.IDiscardCondition;
 import venomized.mods.extendedsignals.core.trains.signals.IItemStackRuleContainer;
 import venomized.mods.extendedsignals.core.trains.signals.ISpeedCondition;
 import venomized.mods.extendedsignals.core.util.MathHelp;
+import venomized.mods.extendedsignals.core.util.TrainHelp;
 
 import java.util.ArrayList;
 import java.util.List;
 
-public class SpeedModifier extends DirectionalEdgePoint<SpeedModifier> {
+public class SpeedModifier extends DirectionalEdgePoint<SpeedModifier> implements ITrainSpeedModifier {
     @Getter
     private final List<SpeedCondition> speedConditions = new ReferenceArrayList<>();
     @Getter
@@ -148,6 +147,29 @@ public class SpeedModifier extends DirectionalEdgePoint<SpeedModifier> {
         }
     }
 
+    /**
+     * @param front
+     * @param context
+     * @param train
+     */
+    @Override
+    public void applySpeedForTrain(boolean front, IEvaluationContext context, ITrain train) {
+        if (!aligned(context.direction()))
+            return;
+
+        double speed = Double.MAX_VALUE;
+        boolean match = false;
+        for (SpeedCondition speedCondition : getSpeedConditions()) {
+            if (speedCondition.condition(context)) {
+                match = true;
+                speed = Math.min(speed, speedCondition.speed());
+            }
+        }
+
+        if (match)
+            TrainHelp.updateSpeed(train, speed);
+    }
+
     public static class SpeedCondition implements ISpeedCondition, IItemStackRuleContainer {
         @Setter
         private String tag;
@@ -213,7 +235,7 @@ public class SpeedModifier extends DirectionalEdgePoint<SpeedModifier> {
          * @return
          */
         @Override
-        public boolean condition(IRuleEvaluationContext context) {
+        public boolean condition(IEvaluationContext context) {
             RuleComponent ruleComponent = ruleItem.getOrDefault(ItemComponents.DYNAMIC_RULES, RuleComponent.EMPTY);
             return ruleComponent.rootRule().evaluate(context);
         }
@@ -253,7 +275,7 @@ public class SpeedModifier extends DirectionalEdgePoint<SpeedModifier> {
         }
 
         @Override
-        public boolean condition(IRuleEvaluationContext context) {
+        public boolean condition(IEvaluationContext context) {
             RuleComponent ruleComponent = ruleItem.getOrDefault(ItemComponents.DYNAMIC_RULES, RuleComponent.EMPTY);
             return ruleComponent.rootRule().evaluate(context);
         }

@@ -10,7 +10,7 @@ public interface IRule {
         return Rules.getRule(id());
     }
 
-    boolean evaluate(IRuleEvaluationContext context);
+    boolean evaluate(IEvaluationContext context);
 
     void writeToNbt(CompoundTag tag);
 
