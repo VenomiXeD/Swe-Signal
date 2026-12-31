@@ -3,10 +3,7 @@ package venomized.mods.extendedsignals.core.menu;
 import com.tterrag.registrate.Registrate;
 import com.tterrag.registrate.util.entry.MenuEntry;
 import venomized.mods.extendedsignals.core.ExtendedSignals;
-import venomized.mods.extendedsignals.core.client.screen.ScreenCreateSignal;
-import venomized.mods.extendedsignals.core.client.screen.ScreenModelConfig;
-import venomized.mods.extendedsignals.core.client.screen.ScreenPathLabelEditor;
-import venomized.mods.extendedsignals.core.client.screen.ScreenRuleEditor;
+import venomized.mods.extendedsignals.core.client.screen.*;
 
 public final class CoreMenus {
     public static final MenuEntry<MenuModelConfig> MODEL_CONFIG = registrate()
@@ -17,12 +14,16 @@ public final class CoreMenus {
             .menu("rule_editor", MenuRuleEditor::new, () -> ScreenRuleEditor::new)
             .register();
 
-    public static final MenuEntry<MenuCreateSignal> CREATE_SIGNAL = registrate()
-            .menu("create_signal", MenuCreateSignal::new, () -> ScreenCreateSignal::new)
+    public static final MenuEntry<MenuSignalEditor> CREATE_SIGNAL = registrate()
+            .menu("create_signal", MenuSignalEditor::new, () -> ScreenSignalEditor::new)
             .register();
 
     public static final MenuEntry<MenuPathLabelEditor> PATH_LABEL_EDITOR = registrate()
             .menu("path_label_editor", MenuPathLabelEditor::new, () -> ScreenPathLabelEditor::new)
+            .register();
+
+    public static final MenuEntry<MenuSpeedModifierEditor> SPEED_MODIFIER_EDITOR = registrate()
+            .menu("speed_modifier_editor", MenuSpeedModifierEditor::new, () -> ScreenSpeedModifierEditor::new)
             .register();
 
     public static Registrate registrate() {

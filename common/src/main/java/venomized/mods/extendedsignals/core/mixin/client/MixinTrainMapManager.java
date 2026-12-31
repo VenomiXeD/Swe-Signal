@@ -31,7 +31,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import venomized.mods.extendedsignals.core.client.MiscTrainDataClientSync;
-import venomized.mods.extendedsignals.core.trains.tracks.points.IExtendedEdgePoint;
+import venomized.mods.extendedsignals.core.trains.tracks.points.ITrackEdgePointExtension;
 import venomized.mods.extendedsignals.core.trains.tracks.points.ISignal;
 import venomized.mods.extendedsignals.core.mixin_interfaces.IEdgePointStorage;
 import venomized.mods.extendedsignals.core.signalling.SignalStateNode;
@@ -66,7 +66,7 @@ public abstract class MixinTrainMapManager {
     @Inject(method = "drawPoints", at = @At(value = "INVOKE", target = "Lcom/simibubi/create/content/trains/graph/TrackGraph;getPoints(Lcom/simibubi/create/content/trains/graph/EdgePointType;)Ljava/util/Collection;"))
     private static void extendedSignals$drawAdvancedPoints(GuiGraphics graphics, int mouseX, int mouseY, Object hoveredElement, Rect2i bounds, CallbackInfoReturnable<Object> cir, @Local(name = "graph") TrackGraph graph, @Local(name = "pose") PoseStack pose, @Local(name = "hoveredElement", index = 0, ordinal = 0, argsOnly = true) LocalRef<Object> hElement) {
         IEdgePointStorage.from(graph).listEdgePoints().forEach(edgePoint -> {
-            if (edgePoint instanceof IExtendedEdgePoint) {
+            if (edgePoint instanceof ITrackEdgePointExtension) {
                 extendedSignals$drawExtendedSignalEdgePoint(graphics, mouseX, mouseY, hoveredElement, bounds, graph, pose, hElement, edgePoint);
             }
         });
@@ -74,7 +74,7 @@ public abstract class MixinTrainMapManager {
 
     @Unique
     private static void extendedSignals$drawExtendedSignalEdgePoint(GuiGraphics graphics, int mouseX, int mouseY, Object hoveredElement, Rect2i bounds, TrackGraph graph, PoseStack pose, LocalRef<Object> hElement, TrackEdgePoint signal) {
-        IExtendedEdgePoint extendedEdgePoint = (IExtendedEdgePoint) signal;
+        ITrackEdgePointExtension extendedEdgePoint = (ITrackEdgePointExtension) signal;
         Couple<TrackNodeLocation> edgeLocation = signal.edgeLocation;
         TrackNode node = graph.locateNode(edgeLocation.getFirst());
         TrackNode other = graph.locateNode(edgeLocation.getSecond());
@@ -138,7 +138,7 @@ public abstract class MixinTrainMapManager {
     private static void extendedSignals$additionalRenderAndPick(GuiGraphics graphics, int mouseX, int mouseY, boolean linearFiltering, Rect2i bounds, CallbackInfoReturnable<List<FormattedText>> cir, @Local(name = "hoveredElement") Object hoveredElement) {
         List<FormattedText> texts = new ReferenceArrayList<>();
         List<FormattedText> original = cir.getReturnValue() == null ? List.of() : cir.getReturnValue();
-        if (hoveredElement instanceof IExtendedEdgePoint point) {
+        if (hoveredElement instanceof ITrackEdgePointExtension point) {
             extendedSignals$commonExtendedPointDetails(texts, point);
             if (point instanceof ISignal signal)
                 extendedSignals$listSignalDetails(texts, signal);
@@ -205,9 +205,9 @@ public abstract class MixinTrainMapManager {
     }
 
     @Unique
-    private static void extendedSignals$commonExtendedPointDetails(final List<FormattedText> text, IExtendedEdgePoint point) {
+    private static void extendedSignals$commonExtendedPointDetails(final List<FormattedText> text, ITrackEdgePointExtension point) {
         text.add(point.getName().copy().withStyle(ChatFormatting.BOLD));
         text.add(Component.literal(((TrackEdgePoint) point).getId().toString()).withStyle(ChatFormatting.GRAY));
-        text.add(point.getDescription());
+        text.addAll(point.getDescription(Screen.hasShiftDown()));
     }
 }

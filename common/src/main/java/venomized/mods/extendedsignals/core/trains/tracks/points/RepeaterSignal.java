@@ -9,7 +9,7 @@ import net.minecraft.world.level.LevelAccessor;
 import net.neoforged.neoforge.network.PacketDistributor;
 import venomized.mods.extendedsignals.core.network.packets.edgepoints.DualBoundSyncISignalEdgePointExtraData;
 
-public class RepeaterSignalEdgePoint extends DirectionalEdgePoint<RepeaterSignalEdgePoint> implements ISignal {
+public class RepeaterSignal extends DirectionalEdgePoint<RepeaterSignal> implements ISignal {
     private String signalLabel = "";
 
     /**
@@ -98,7 +98,7 @@ public class RepeaterSignalEdgePoint extends DirectionalEdgePoint<RepeaterSignal
         PacketDistributor.sendToAllPlayers(new DualBoundSyncISignalEdgePointExtraData(
                 getType().getId(),
                 getId(),
-                front, false, false, -1, signalLabel
+                front, false, false, -1, signalLabel, -1
         ));
     }
 

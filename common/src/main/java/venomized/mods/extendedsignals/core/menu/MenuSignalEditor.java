@@ -6,7 +6,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.item.ItemStack;
 import org.jetbrains.annotations.Nullable;
@@ -14,21 +13,21 @@ import org.jetbrains.annotations.Nullable;
 import java.lang.ref.WeakReference;
 import java.util.Optional;
 
-public class MenuCreateSignal extends AbstractContainerMenu {
+public class MenuSignalEditor extends MenuExtendedSignalsContainerMenu {
     private final WeakReference<SignalBlockEntity> targetSignalBlockEntity;
 
     public SignalBlockEntity getSignalBlockEntity() {
         return targetSignalBlockEntity.get();
     }
 
-    public MenuCreateSignal(@Nullable MenuType<?> menuType, int containerId, Inventory inventory, BlockPos targetCreateSignalBlockEntity) {
-        super(menuType, containerId);
+    public MenuSignalEditor(@Nullable MenuType<?> menuType, int containerId, Inventory inventory, BlockPos targetCreateSignalBlockEntity) {
+        super(menuType, containerId, inventory);
 
         Optional<SignalBlockEntity> blockEntity = inventory.player.level().getBlockEntity(targetCreateSignalBlockEntity, AllBlockEntityTypes.TRACK_SIGNAL.get());
         targetSignalBlockEntity = blockEntity.map(WeakReference::new).orElse(null);
     }
 
-    public MenuCreateSignal(@Nullable MenuType<?> menuType, int containerId, Inventory inventory, RegistryFriendlyByteBuf extraData) {
+    public MenuSignalEditor(@Nullable MenuType<?> menuType, int containerId, Inventory inventory, RegistryFriendlyByteBuf extraData) {
         this(menuType, containerId, inventory, extraData.readBlockPos());
     }
 

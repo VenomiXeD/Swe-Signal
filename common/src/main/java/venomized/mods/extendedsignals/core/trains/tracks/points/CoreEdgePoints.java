@@ -4,8 +4,8 @@ import com.simibubi.create.content.trains.graph.EdgePointType;
 import venomized.mods.extendedsignals.core.ExtendedSignals;
 
 public final class CoreEdgePoints {
-    public static final EdgePointType<RepeaterSignalEdgePoint> REPEATER = EdgePointType.register(
-            ExtendedSignals.res("repeater"), RepeaterSignalEdgePoint::new
+    public static final EdgePointType<RepeaterSignal> REPEATER = EdgePointType.register(
+            ExtendedSignals.res("repeater"), RepeaterSignal::new
     );
     public static final EdgePointType<SpeedModifier> SPEED_MODIFIER = EdgePointType.register(
             ExtendedSignals.res("speed"), SpeedModifier::new

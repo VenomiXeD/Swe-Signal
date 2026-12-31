@@ -57,6 +57,15 @@ public abstract class MixinSignalBoundary extends TrackEdgePoint implements ISig
     }
 
     @Unique
+    private boolean extendedSignals$biDirectionalSingleTrackSignal;
+    @Unique
+    private boolean extendedSignals$trafficFlowDirection;
+
+    @Unique
+    private Couple<Double> extendedSignals$waitingDistance;
+
+
+    @Unique
     private Couple<String> extendedSignals$signalLabelIdentifier;
     @Unique
     private Couple<SignalStateNode> extendedSignals$blockSignalState;
@@ -120,7 +129,8 @@ public abstract class MixinSignalBoundary extends TrackEdgePoint implements ISig
         // extendedSignals$stateRemapperIDs = Couple.create(SignalStateRemapper.NONE.getId(), SignalStateRemapper.NONE.getId());
         extendedSignals$signalLabelIdentifier = Couple.create(String::new);
         extendedSignals$ticksUntilFallbackAutoBlockMode = Couple.create(() -> 0);
-        extendedSignals$reversionDelay = Couple.create(() -> -1);
+        extendedSignals$reversionDelay = Couple.create(() -> 0);
+        extendedSignals$waitingDistance = Couple.create(() -> 0d);
     }
 
     /**
@@ -154,30 +164,26 @@ public abstract class MixinSignalBoundary extends TrackEdgePoint implements ISig
 
     @Inject(method = "write(Lnet/minecraft/network/FriendlyByteBuf;Lcom/simibubi/create/content/trains/graph/DimensionPalette;)V", at = @At("TAIL"))
     public void extendedSignals$networkWrite(FriendlyByteBuf buffer, DimensionPalette dimensions, CallbackInfo ci) {
-        for (int i = 1; i <= 2; i++)
+        for (int i = 1; i <= 2; i++) {
             buffer.writeBoolean(extendedSignals$isMainSignal.get(i == 1));
-        for (int i = 1; i <= 2; i++)
             buffer.writeBoolean(extendedSignals$blockSignalModeEnabled.get(i == 1));
-        for (int i = 1; i <= 2; i++)
             buffer.writeBoolean(blockEntities.get(i == 1).isEmpty());
-        for (int i = 1; i <= 2; i++)
             buffer.writeInt(extendedSignals$reversionDelay.get(i == 1));
-        for (int i = 1; i <= 2; i++)
+            buffer.writeDouble(extendedSignals$waitingDistance.get(i == 1));
             buffer.writeUtf(extendedSignals$signalLabelIdentifier.get(i == 1));
+        }
     }
 
     @Inject(method = "read(Lnet/minecraft/network/FriendlyByteBuf;Lcom/simibubi/create/content/trains/graph/DimensionPalette;)V", at = @At("TAIL"))
     public void extendedSignals$networkRead(FriendlyByteBuf buffer, DimensionPalette dimensions, CallbackInfo ci) {
-        for (int i = 1; i <= 2; i++)
+        for (int i = 1; i <= 2; i++) {
             extendedSignals$isMainSignal.set(i == 1, buffer.readBoolean());
-        for (int i = 1; i <= 2; i++)
             extendedSignals$blockSignalModeEnabled.set(i == 1, buffer.readBoolean());
-        for (int i = 1; i <= 2; i++)
             extendedSignals$clientFacingDirections.set(i == 1, buffer.readBoolean());
-        for (int i = 1; i <= 2; i++)
             extendedSignals$reversionDelay.set(i == 1, buffer.readInt());
-        for (int i = 1; i <= 2; i++)
+            extendedSignals$waitingDistance.set(i == 1, buffer.readDouble());
             extendedSignals$signalLabelIdentifier.set(i == 1, buffer.readUtf());
+        }
     }
 
 
@@ -205,6 +211,7 @@ public abstract class MixinSignalBoundary extends TrackEdgePoint implements ISig
             extendedSignals$blockSignalModeEnabled.set(side, nbt.getBoolean("block_signal_mode" + (side ? "0" : "1")));
             extendedSignals$signalLabelIdentifier.set(side, nbt.getString("signal_label" + (side ? "0" : "1")));
             extendedSignals$reversionDelay.set(side, nbt.contains("reversion_delay" + (side ? "0" : "1")) ? nbt.getInt("reversion_delay" + (side ? "0" : "1")) : -1);
+            extendedSignals$waitingDistance.set(side, nbt.contains("waiting_distance" + (side ? "0" : "1")) ? nbt.getDouble("waiting_distance" + (side ? "0" : "1")) : -1);
         }
     }
 
@@ -221,6 +228,7 @@ public abstract class MixinSignalBoundary extends TrackEdgePoint implements ISig
             nbt.putBoolean("block_signal_mode" + (side ? "0" : "1"), extendedSignals$blockSignalModeEnabled.get(side));
             nbt.putString("signal_label" + (side ? "0" : "1"), extendedSignals$signalLabelIdentifier.get(side));
             nbt.putInt("reversion_delay" + (side ? "0" : "1"), extendedSignals$reversionDelay.get(side));
+            nbt.putDouble("waiting_distance" + (side ? "0" : "1"), extendedSignals$waitingDistance.get(side));
         }
     }
 
@@ -355,6 +363,27 @@ public abstract class MixinSignalBoundary extends TrackEdgePoint implements ISig
         extendedSignals$resyncExtraData(level, front);
     }
 
+    /**
+     * @param front
+     * @return
+     */
+    @Override
+    public double waitingDistance(boolean front) {
+        return extendedSignals$waitingDistance.get(front);
+    }
+
+    /**
+     * @param level
+     * @param front
+     * @param distance
+     */
+    @Override
+    public void setWaitingDistance(LevelAccessor level, boolean front, double distance) {
+        extendedSignals$waitingDistance.set(front, distance);
+
+        extendedSignals$resyncExtraData(level, front);
+    }
+
     @Unique
     private void extendedSignals$resyncExtraData(LevelAccessor level, boolean front) {
         if (level.isClientSide())
@@ -363,7 +392,7 @@ public abstract class MixinSignalBoundary extends TrackEdgePoint implements ISig
         PacketDistributor.sendToAllPlayers(
                 new DualBoundSyncISignalEdgePointExtraData(
                         getType().getId(), getId(), front,
-                        isMainSignal(front), isBlockSignalMode(front), reversionDelay(front), signalLabel(front)
+                        isMainSignal(front), isBlockSignalMode(front), reversionDelay(front), signalLabel(front), waitingDistance(front)
                 )
         );
     }

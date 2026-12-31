@@ -8,9 +8,9 @@ import net.neoforged.neoforge.client.model.generators.ModelFile;
 import venomized.mods.extendedsignals.core.ExtendedSignals;
 import venomized.mods.extendedsignals.core.block.entity.CoreBlockEntities;
 import venomized.mods.extendedsignals.core.block.entity.railway.BlockEntityEdgePointSpeedModifier;
-import venomized.mods.extendedsignals.core.block.entity.railway.BlockEntityPathIdentifier;
-import venomized.mods.extendedsignals.core.block.entity.railway.BlockEntityRepeaterCreateSignal;
-import venomized.mods.extendedsignals.core.block.entity.railway.BlockEntityTrainPathObserver;
+import venomized.mods.extendedsignals.core.block.entity.railway.BlockEntityEdgePointPathIdentifier;
+import venomized.mods.extendedsignals.core.block.entity.railway.BlockEntityRepeaterSignal;
+import venomized.mods.extendedsignals.core.block.entity.railway.BlockEntityEdgePointTrainPathObserver;
 import venomized.mods.extendedsignals.core.block.railway.BlockPathIdentifier;
 import venomized.mods.extendedsignals.core.block.railway.BlockPathTrainDetector;
 import venomized.mods.extendedsignals.core.client.CoreModels;
@@ -26,8 +26,8 @@ public final class CoreBlocks {
             .simpleItem()
             .register();
 
-    public static final BlockBlockEntityCoEntry<BlockRepeaterCreateSignal, BlockEntityRepeaterCreateSignal> REPEATER_SIGNAL = registrate()
-            .blockWithEntity("repeater_signal", BlockRepeaterCreateSignal::new, BlockEntityRepeaterCreateSignal::new)
+    public static final BlockBlockEntityCoEntry<BlockRepeaterCreateSignal, BlockEntityRepeaterSignal> REPEATER_SIGNAL = registrate()
+            .blockWithEntity("repeater_signal", BlockRepeaterCreateSignal::new, BlockEntityRepeaterSignal::new)
             .actOnLeft(b -> b
                     .properties(p -> BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_BLOCK))
                     .lang("Distant/Repeater Signal")
@@ -35,8 +35,8 @@ public final class CoreBlocks {
             )
             .register();
 
-    public static final BlockBlockEntityCoEntry<BlockPathTrainDetector, BlockEntityTrainPathObserver> PATH_TRAIN_DETECTOR = registrate()
-            .blockWithEntity("train_path_detector", BlockPathTrainDetector::new, BlockEntityTrainPathObserver::new)
+    public static final BlockBlockEntityCoEntry<BlockPathTrainDetector, BlockEntityEdgePointTrainPathObserver> PATH_TRAIN_DETECTOR = registrate()
+            .blockWithEntity("train_path_detector", BlockPathTrainDetector::new, BlockEntityEdgePointTrainPathObserver::new)
             .actOnLeft(b -> b
                     .lang("Train Scout Observer")
                     .properties(p -> BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_BLOCK))
@@ -44,8 +44,8 @@ public final class CoreBlocks {
                     .build())
             .register();
 
-    public static final BlockBlockEntityCoEntry<BlockPathIdentifier, BlockEntityPathIdentifier> PATH_IDENTIFIER = registrate()
-            .blockWithEntity("path_identifier", BlockPathIdentifier::new, BlockEntityPathIdentifier::new)
+    public static final BlockBlockEntityCoEntry<BlockPathIdentifier, BlockEntityEdgePointPathIdentifier> PATH_IDENTIFIER = registrate()
+            .blockWithEntity("path_identifier", BlockPathIdentifier::new, BlockEntityEdgePointPathIdentifier::new)
             .actOnLeft(b -> b
                     .properties(p -> BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_BLOCK))
                     .lang("Path Label Identifier")

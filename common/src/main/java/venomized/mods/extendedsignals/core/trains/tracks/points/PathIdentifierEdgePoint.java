@@ -9,7 +9,9 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.chat.Component;
 
-public class PathIdentifierEdgePoint extends DirectionalEdgePoint<PathIdentifierEdgePoint> implements IExtendedEdgePoint {
+import java.util.List;
+
+public class PathIdentifierEdgePoint extends DirectionalEdgePoint<PathIdentifierEdgePoint> implements ITrackEdgePointExtension {
     /**
      * @return
      */
@@ -23,8 +25,8 @@ public class PathIdentifierEdgePoint extends DirectionalEdgePoint<PathIdentifier
      * @return
      */
     @Override
-    public Component getDescription() {
-        return Component.literal(pathKey).withStyle(ChatFormatting.BOLD);
+    public List<Component> getDescription(boolean shiftDown) {
+        return List.of(Component.literal(pathKey).withStyle(ChatFormatting.BOLD));
     }
 
     @Getter

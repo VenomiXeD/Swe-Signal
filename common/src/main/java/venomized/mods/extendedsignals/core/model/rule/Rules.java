@@ -25,8 +25,6 @@ import java.util.Objects;
 import java.util.function.Supplier;
 
 public class Rules {
-    public static ResourceKey<Registry<RuleType<?>>> RULETYPE_RESOURCE_KEY = ResourceKey.createRegistryKey(ExtendedSignals.res("rules"));
-
     private static final Map<ResourceLocation, RuleType<?>> RULES = new Object2ReferenceArrayMap<>();
 
     public static <T extends IRule> RuleType<T> registerRule(RuleType<T> rule) {
@@ -48,15 +46,10 @@ public class Rules {
         return RULES.get(id);
     }
 
-    public static RuleType<?> getRule(IRule rule) {
-        return Objects.requireNonNull(RULES.get(rule.id()));
-    }
-
     public static Collection<RuleType<?>> getRules() {
         return RULES.values();
     }
 
-    // public static RuleType<EmptyRule> RULE_EMPTY = registerRule("empty", EmptyRule::new, null);
     public static RuleType<ConstantRule> RULE_CONSTANT = registerRule("constant", ConstantRule::new, null);
     public static RuleType<NotRule> RULE_NOT = registerRule("invert", NotRule::new, null);
     public static RuleType<AndRule> RULE_AND = registerRule("and", AndRule::new, () -> CompositeRuleWidget::new);

@@ -23,7 +23,7 @@ import venomized.mods.extendedsignals.core.util.TrackedValue;
 
 import java.util.List;
 
-public class BlockEntityTrainPathObserver extends SmartBlockEntity implements ISignalItemInteractable, TransformableBlockEntity {
+public class BlockEntityEdgePointTrainPathObserver extends SmartBlockEntity implements ISignalItemInteractable, TransformableBlockEntity {
     private final TrackedValue<Boolean> trainPresentDetector = new TrackedValue<>(false, this::trainPresenceChanged);
     public int redstoneOutput = 0;
     private TrackTargetingBehaviour<PathTrainDetector> pathTrainDetector;
@@ -31,7 +31,7 @@ public class BlockEntityTrainPathObserver extends SmartBlockEntity implements IS
     private int deactivationDelay;
 
 
-    public BlockEntityTrainPathObserver(BlockEntityType<?> pType, BlockPos pPos, BlockState pBlockState) {
+    public BlockEntityEdgePointTrainPathObserver(BlockEntityType<?> pType, BlockPos pPos, BlockState pBlockState) {
         super(pType, pPos, pBlockState);
     }
 

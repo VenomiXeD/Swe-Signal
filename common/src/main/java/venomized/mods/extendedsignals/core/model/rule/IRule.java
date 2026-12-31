@@ -7,7 +7,7 @@ public interface IRule {
     ResourceLocation id();
 
     default RuleType<? extends IRule> type() {
-        return Rules.getRule(this);
+        return Rules.getRule(id());
     }
 
     boolean evaluate(IRuleEvaluationContext context);

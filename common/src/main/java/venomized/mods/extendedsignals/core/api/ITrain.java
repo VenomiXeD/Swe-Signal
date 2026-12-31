@@ -13,6 +13,10 @@ import java.util.Map;
 import java.util.UUID;
 
 public interface ITrain {
+    static ITrain castCreateTrain(Train train) {
+        return (ITrain) train;
+    }
+
     TrackedValue<Double> trackedSpeed();
 
     SignalScout signalScout();
@@ -20,10 +24,6 @@ public interface ITrain {
     INavigation navigation();
 
     boolean isManual();
-
-    static ITrain castCreateTrain(Train train) {
-        return (ITrain) train;
-    }
 
     Map<String, ISpeedCondition> passedSpeedConditions();
 

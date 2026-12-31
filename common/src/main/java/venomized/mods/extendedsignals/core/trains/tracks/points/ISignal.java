@@ -7,7 +7,7 @@ import venomized.mods.extendedsignals.core.ExtendedSignalsConfig;
 import venomized.mods.extendedsignals.core.api.ITrain;
 import venomized.mods.extendedsignals.core.signalling.SignalStateNode;
 
-public interface ISignal extends IExtendedEdgePoint {
+public interface ISignal extends ITrackEdgePointExtension {
     boolean isMainSignal(boolean front);
 
     default boolean isDistantSignal(boolean front) {
@@ -29,6 +29,13 @@ public interface ISignal extends IExtendedEdgePoint {
     }
 
     void setReversionDelay(LevelAccessor level, boolean front, int reversionDelay);
+
+    default double waitingDistance(boolean front) {
+        return 0;
+    }
+
+    default void setWaitingDistance(LevelAccessor level, boolean front, double distance) {
+    }
 
     /**
      * @param direction

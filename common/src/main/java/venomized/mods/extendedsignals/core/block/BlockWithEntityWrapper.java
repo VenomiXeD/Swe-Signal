@@ -9,7 +9,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import org.jetbrains.annotations.Nullable;
 import venomized.mods.extendedsignals.core.ExtendedSignals;
 
-public class BlockWithEntityWrapper<E extends BlockEntity> extends ExtendedSignalsBlock implements IAutoBlockEntityBlock<E>, IBE<E> {
+public class BlockWithEntityWrapper<E extends BlockEntity> extends ExtendedSignalsBlock implements IBlockWithBlockEntityType<E>, IBE<E> {
     protected BlockEntityType<E> blockEntityType;
 
 

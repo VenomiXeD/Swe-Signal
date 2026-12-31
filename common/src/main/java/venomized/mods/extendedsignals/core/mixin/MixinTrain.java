@@ -114,7 +114,7 @@ public abstract class MixinTrain implements ITrainDoorData, ITrain {
                     .getSecond());// Objects.equals(enteringGroup, signalBoundary.groups.getFirst());
 
             if (trackEdgePoint instanceof SpeedModifier speedModifier) {
-                speedModifier.getSpeedRules().forEach(speedRule -> {
+                speedModifier.getSpeedConditions().forEach(speedRule -> {
                     extendedSignals$passedSpeedConditions.put(speedRule.tag(), speedRule);
                 });
 
@@ -128,7 +128,7 @@ public abstract class MixinTrain implements ITrainDoorData, ITrain {
                 speedPoint.applySpeedForTrain(front, signalScout().allPoints(), ((Train) (Object) this));
             }
 
-            if (trackEdgePoint instanceof IExtendedEdgePoint signalBoundary) {
+            if (trackEdgePoint instanceof ITrackEdgePointExtension signalBoundary) {
                 SignalStateNode signalState = ExtendedSignals.serverNetworkCache().getSignalState(trackEdgePoint.getId(), front);
                 signalBoundary.onSignalCrossedImmediate(front, signalState, this);
                 if (navigation.distanceToSignal != 0 || isManual()) {
@@ -181,7 +181,7 @@ public abstract class MixinTrain implements ITrainDoorData, ITrain {
             boolean front = trackEdgePoint.isPrimary(couple.getSecond()
                     .getSecond());// Objects.equals(enteringGroup, signalBoundary.groups.getFirst());
 
-            if (trackEdgePoint instanceof IExtendedEdgePoint signalBoundary) {
+            if (trackEdgePoint instanceof ITrackEdgePointExtension signalBoundary) {
                 int delay = signalBoundary instanceof ISignal isignal ? isignal.reversionDelay(front) : ExtendedSignalsConfig.SERVER.signalPassedStateChangeDelay.getAsInt();
                 if (delay <= -1)
                     delay = ExtendedSignalsConfig.SERVER.signalPassedStateChangeDelay.getAsInt();

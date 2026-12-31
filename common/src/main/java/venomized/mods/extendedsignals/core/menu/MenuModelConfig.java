@@ -5,12 +5,11 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.item.ItemStack;
 import venomized.mods.extendedsignals.core.block.entity.IConfigurableModelBlockEntity;
 
-public class MenuModelConfig extends AbstractContainerMenu {
+public class MenuModelConfig extends MenuExtendedSignalsContainerMenu {
     private final Inventory inv;
     @Getter
     private BlockPos blockEntityPosition;
@@ -33,7 +32,7 @@ public class MenuModelConfig extends AbstractContainerMenu {
      * @param i
      */
     public MenuModelConfig(MenuType<MenuModelConfig> type, int i, Inventory inventory, BlockPos bePos) {
-        super(type, i);
+        super(type, i, inventory);
         this.blockEntityPosition = bePos;
         this.inv = inventory;
     }

@@ -29,5 +29,10 @@
   "screens.extended_signals.create_signal.reversion.tooltip": "Ticks until the signal reverts to stop after a train has passed. -1 defaults to server config value.",
   "screens.extended_signals.rule_programmer.label.available_rule_list": "Rules",
   "menu.extended_signals.rule_editor.title": "Rule Programmer",
-  "screens.extended_signals.path_label_editor.title": "Path Label Identifier"
+  "screens.extended_signals.path_label_editor.title": "Path Label Identifier",
+  "screens.extended_signals.create_signal.waiting_distance.label": "Waiting Distance Offset",
+  "screens.extended_signals.create_signal.waiting_distance.tooltip": "Configures an additional offset from the signal where the train should wait.",
+  "train_map.extended_signals.edgepoint.speed_modifier.name": "Speed Modifier",
+  "screen.extended_signals.speed_modifier_editor.speed_conditions.label": "Speed Conditions",
+  "screen.extended_signals.speed_modifier_editor.discard_conditions.label": "Discard Conditions"
 }

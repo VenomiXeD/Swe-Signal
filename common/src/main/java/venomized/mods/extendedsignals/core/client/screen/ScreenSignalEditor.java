@@ -16,19 +16,13 @@ import org.apache.commons.lang3.math.NumberUtils;
 import venomized.mods.extendedsignals.core.ExtendedSignals;
 import venomized.mods.extendedsignals.core.client.screen.widget.NumericEditBox;
 import venomized.mods.extendedsignals.core.trains.tracks.points.ISignal;
-import venomized.mods.extendedsignals.core.menu.MenuCreateSignal;
+import venomized.mods.extendedsignals.core.menu.MenuSignalEditor;
 import venomized.mods.extendedsignals.core.network.packets.edgepoints.DualBoundSyncISignalEdgePointExtraData;
 
-public class ScreenCreateSignal extends AbstractContainerScreen<MenuCreateSignal> {
-    private Checkbox checkboxPropogateSignal;
-    private Checkbox checkboxBlockSignal;
+public class ScreenSignalEditor extends AbstractContainerScreen<MenuSignalEditor> {
+    private static final ResourceLocation CONTAINER_TEX = ExtendedSignals.res("textures/gui/container/signal_editor.png");
 
-    private EditBox editBoxSignalLabel;
-    private NumericEditBox editBoxReversionDelay;
-
-    private static final ResourceLocation CONTAINER_TEX = ExtendedSignals.res("textures/gui/container/create_signal.png");
-
-    public ScreenCreateSignal(MenuCreateSignal menu, Inventory playerInventory, Component title) {
+    public ScreenSignalEditor(MenuSignalEditor menu, Inventory playerInventory, Component title) {
         super(menu, playerInventory, title);
     }
 
@@ -42,13 +36,13 @@ public class ScreenCreateSignal extends AbstractContainerScreen<MenuCreateSignal
     @Override
     protected void init() {
         imageWidth = 176;
-        imageHeight = 139;
+        imageHeight = 168;
         super.init();
 
         int i = leftPos + 8;
         int j = topPos + 8 + 8 + 4;
 
-        checkboxPropogateSignal = addRenderableWidget(
+        Checkbox checkboxPropogateSignal = addRenderableWidget(
                 Checkbox.builder(Component.translatable("screens.extended_signals.create_signal.propogate_signal"), minecraft.font)
                         .pos(i, j)
                         .tooltip(Tooltip.create(Component.translatable("screens.extended_signals.create_signal.propogate_signal.tooltip")))
@@ -58,7 +52,7 @@ public class ScreenCreateSignal extends AbstractContainerScreen<MenuCreateSignal
         );
         j += 8 + 8 + 8;
 
-        checkboxBlockSignal = addRenderableWidget(
+        Checkbox checkboxBlockSignal = addRenderableWidget(
                 Checkbox.builder(Component.translatable("screens.extended_signals.create_signal.block_signal"), minecraft.font)
                         .pos(i, j)
                         .tooltip(Tooltip.create(Component.translatable("screens.extended_signals.create_signal.block_signal.tooltip")))
@@ -72,10 +66,11 @@ public class ScreenCreateSignal extends AbstractContainerScreen<MenuCreateSignal
         addRenderableWidget(new StringWidget(i, j, imageWidth - 8 - 8, 16, Component.translatable("screens.extended_signals.create_signal.signal_label.label"), minecraft.font).alignLeft());
         j += 8 + 8;
 
-        editBoxSignalLabel = addRenderableWidget(
+        EditBox editBoxSignalLabel = addRenderableWidget(
                 new EditBox(minecraft.font, i, j, imageWidth - 8 - 8, 16, Component.empty())
         );
-        j += 8 + 8 + 4;
+        j += 8 + 8;
+
         editBoxSignalLabel.setValue(((ISignal) menu.getSignalBlockEntity().edgePoint.getEdgePoint()).signalLabel(front()));
         editBoxSignalLabel.setTooltip(Tooltip.create(Component.translatable("screens.extended_signals.create_signal.signal_label.tooltip")));
         editBoxSignalLabel.setResponder(this::onSignalLabelChanged);
@@ -83,14 +78,35 @@ public class ScreenCreateSignal extends AbstractContainerScreen<MenuCreateSignal
         addRenderableWidget(new StringWidget(i, j, imageWidth - 8 - 8, 16, Component.translatable("screens.extended_signals.create_signal.reversion.label"), minecraft.font).alignLeft());
         j += 8 + 8;
 
-        editBoxReversionDelay = addRenderableWidget(
+        NumericEditBox editBoxReversionDelay = addRenderableWidget(
                 new NumericEditBox(minecraft.font, i, j, imageWidth - 8 - 8, 16, Component.empty())
         );
-        j += 8 + 8 + 8;
+        j += 8 + 8;
 
         editBoxReversionDelay.setValue(String.valueOf(((ISignal) menu.getSignalBlockEntity().edgePoint.getEdgePoint()).reversionDelay(front())));
         editBoxReversionDelay.setTooltip(Tooltip.create(Component.translatable("screens.extended_signals.create_signal.reversion.tooltip")));
         editBoxReversionDelay.setResponder(this::onSignalReversionChanged);
+
+        addRenderableWidget(new StringWidget(i, j, imageWidth - 8 - 8, 16, Component.translatable("screens.extended_signals.create_signal.waiting_distance.label"), minecraft.font).alignLeft());
+        j += 8 + 8;
+
+        NumericEditBox editBoxWaitingDistance = addRenderableWidget(
+                new NumericEditBox(minecraft.font, i, j, imageWidth - 8 - 8, 16, Component.empty())
+        );
+        j += 8 + 8;
+
+        editBoxWaitingDistance.setValue(String.valueOf(((ISignal) menu.getSignalBlockEntity().edgePoint.getEdgePoint()).waitingDistance(front())));
+        editBoxWaitingDistance.setTooltip(Tooltip.create(Component.translatable("screens.extended_signals.create_signal.waiting_distance.tooltip")));
+        editBoxWaitingDistance.setResponder(this::onSignalWaitingDistanceChanged);
+    }
+
+    private void onSignalWaitingDistanceChanged(String s) {
+        int waitingOffset = NumberUtils.toInt(s, 0);
+
+        ISignal signal = (ISignal) menu.getSignalBlockEntity().edgePoint.getEdgePoint();
+        signal.setWaitingDistance(minecraft.level, front(), waitingOffset);
+
+        syncToServer();
     }
 
     private void onSignalReversionChanged(String s) {
@@ -132,7 +148,8 @@ public class ScreenCreateSignal extends AbstractContainerScreen<MenuCreateSignal
                 signal.isMainSignal(front()),
                 signal.isBlockSignalMode(front()),
                 signal.reversionDelay(front()),
-                signal.signalLabel(front())
+                signal.signalLabel(front()),
+                signal.waitingDistance(front())
         ));
     }
 
@@ -154,6 +171,7 @@ public class ScreenCreateSignal extends AbstractContainerScreen<MenuCreateSignal
      */
     @Override
     protected void renderBg(GuiGraphics guiGraphics, float partialTick, int mouseX, int mouseY) {
+        // guiGraphics.fill(leftPos, topPos, leftPos + imageWidth, topPos + imageHeight, 0xFF0000FF);
         guiGraphics.blit(CONTAINER_TEX, leftPos, topPos, 0, 0, imageWidth, imageHeight);
     }
 

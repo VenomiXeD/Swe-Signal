@@ -6,12 +6,15 @@ import venomized.mods.extendedsignals.core.api.ITrain;
 import venomized.mods.extendedsignals.core.signalling.SignalStateNode;
 
 import javax.annotation.Nullable;
+import java.util.List;
 
-public interface IExtendedEdgePoint extends ITrackEdgePoint {
+public interface ITrackEdgePointExtension extends ITrackEdgePoint {
+    List<Component> NO_DESCRIPTION = List.of();
+
     Component getName();
 
-    default Component getDescription() {
-        return Component.empty();
+    default List<Component> getDescription(boolean shiftDown) {
+        return NO_DESCRIPTION;
     }
 
     default boolean aligned(boolean direction) {

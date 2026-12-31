@@ -5,7 +5,6 @@ import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
-import org.lwjgl.glfw.GLFW;
 import venomized.mods.extendedsignals.core.menu.MenuPathLabelEditor;
 
 public class ScreenPathLabelEditor extends AbstractContainerScreen<MenuPathLabelEditor> {
@@ -26,12 +25,12 @@ public class ScreenPathLabelEditor extends AbstractContainerScreen<MenuPathLabel
         super.init();
 
         editBoxLabel = addRenderableWidget(new EditBox(font, leftPos + 4, topPos + 8 + 8, imageWidth - 8, 16, Component.empty()));
-        editBoxLabel.setValue(menu.getPathIdentifierEdgePoint().getPathKey());
+        editBoxLabel.setValue(menu.getEdgePoint().getPathKey());
         editBoxLabel.setResponder(this::onLabelChanged);
     }
 
     private void onLabelChanged(String s) {
-        menu.getPathIdentifierEdgePoint().setPathKey(s);
+        menu.getEdgePoint().setPathKey(s);
     }
 
     /**

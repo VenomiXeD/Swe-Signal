@@ -20,14 +20,14 @@ import venomized.mods.extendedsignals.core.ExtendedSignalsConfig;
 import venomized.mods.extendedsignals.core.block.entity.IEdgePointBlockEntity;
 import venomized.mods.extendedsignals.core.block.entity.ISignalItemInteractable;
 import venomized.mods.extendedsignals.core.trains.tracks.points.CoreEdgePoints;
-import venomized.mods.extendedsignals.core.trains.tracks.points.RepeaterSignalEdgePoint;
+import venomized.mods.extendedsignals.core.trains.tracks.points.RepeaterSignal;
 
 import java.util.List;
 
-public class BlockEntityRepeaterCreateSignal extends SmartBlockEntity implements TransformableBlockEntity, ISignalItemInteractable, IEdgePointBlockEntity {
-    public TrackTargetingBehaviour<RepeaterSignalEdgePoint> repeaterSignal;
+public class BlockEntityRepeaterSignal extends SmartBlockEntity implements TransformableBlockEntity, ISignalItemInteractable, IEdgePointBlockEntity<RepeaterSignal> {
+    public TrackTargetingBehaviour<RepeaterSignal> repeaterSignal;
 
-    public BlockEntityRepeaterCreateSignal(BlockEntityType<?> type, BlockPos pos, BlockState state) {
+    public BlockEntityRepeaterSignal(BlockEntityType<?> type, BlockPos pos, BlockState state) {
         super(type, pos, state);
     }
 
@@ -60,7 +60,7 @@ public class BlockEntityRepeaterCreateSignal extends SmartBlockEntity implements
      * @return
      */
     @Override
-    public TrackTargetingBehaviour<?> getTrackTargetingBehavior() {
+    public TrackTargetingBehaviour<RepeaterSignal> getTrackTargetingBehavior() {
         return repeaterSignal;
     }
 

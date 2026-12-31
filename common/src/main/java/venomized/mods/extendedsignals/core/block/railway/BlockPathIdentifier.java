@@ -1,9 +1,9 @@
 package venomized.mods.extendedsignals.core.block.railway;
 
 import venomized.mods.extendedsignals.core.block.BlockWithEntityWrapper;
-import venomized.mods.extendedsignals.core.block.entity.railway.BlockEntityPathIdentifier;
+import venomized.mods.extendedsignals.core.block.entity.railway.BlockEntityEdgePointPathIdentifier;
 
-public class BlockPathIdentifier extends BlockWithEntityWrapper<BlockEntityPathIdentifier> {
+public class BlockPathIdentifier extends BlockWithEntityWrapper<BlockEntityEdgePointPathIdentifier> {
     /**
      * @param pProperties
      */
@@ -15,7 +15,7 @@ public class BlockPathIdentifier extends BlockWithEntityWrapper<BlockEntityPathI
      * @return
      */
     @Override
-    public Class<BlockEntityPathIdentifier> getBlockEntityClass() {
-        return BlockEntityPathIdentifier.class;
+    public Class<BlockEntityEdgePointPathIdentifier> getBlockEntityClass() {
+        return BlockEntityEdgePointPathIdentifier.class;
     }
 }

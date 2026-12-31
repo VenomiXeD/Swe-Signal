@@ -9,6 +9,7 @@ import com.simibubi.create.content.trains.entity.Navigation;
 import com.simibubi.create.content.trains.entity.Train;
 import com.simibubi.create.content.trains.entity.TravellingPoint;
 import com.simibubi.create.content.trains.graph.DiscoveredPath;
+import com.simibubi.create.content.trains.graph.EdgePointType;
 import com.simibubi.create.content.trains.graph.TrackEdge;
 import com.simibubi.create.content.trains.graph.TrackNode;
 import com.simibubi.create.content.trains.signal.SignalBoundary;
@@ -19,6 +20,7 @@ import net.minecraft.world.level.Level;
 import org.jetbrains.annotations.NotNull;
 import org.joml.Math;
 import org.objectweb.asm.Opcodes;
+import org.spongepowered.asm.mixin.Debug;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
@@ -26,16 +28,21 @@ import org.spongepowered.asm.mixin.injection.*;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import venomized.mods.extendedsignals.core.ExtendedSignalsConfig;
-import venomized.mods.extendedsignals.core.trains.signals.SignalScout;
-import venomized.mods.extendedsignals.core.trains.NavigationDistanceValuesSnapshot;
-import venomized.mods.extendedsignals.core.trains.tracks.InterlockingManager;
 import venomized.mods.extendedsignals.core.mixin_interfaces.INavigation;
+import venomized.mods.extendedsignals.core.trains.NavigationDistanceValuesSnapshot;
+import venomized.mods.extendedsignals.core.trains.signals.SignalScout;
+import venomized.mods.extendedsignals.core.trains.tracks.InterlockingManager;
+import venomized.mods.extendedsignals.core.trains.tracks.points.ISignal;
 
 import java.util.Map;
 import java.util.UUID;
 
+@Debug(export = true)
 @Mixin(value = Navigation.class, remap = false)
 public abstract class MixinNavigation implements INavigation {
+    @Unique
+    private double extendedSignals$waitingAtSignalOffset = 0;
+
     @Unique
     private NavigationDistanceValuesSnapshot extendedSignals$navigationDistanceValuesSnapshot;
 
@@ -204,9 +211,30 @@ public abstract class MixinNavigation implements INavigation {
     @Expression("targetDistance")
     @Inject(method = "tick", at = @At(value = "MIXINEXTRAS:EXPRESSION", ordinal = 0))
     public void extendedSignals$tick(Level level, CallbackInfo ci, @Local(name = "targetDistance") LocalDoubleRef targetDistance) {
-        if (waitingForSignal != null && SignalScout.from(train).bypassesRedSignals()) {
-            targetDistance.set(distanceToDestination);
+        if (waitingForSignal != null) {
+            if (SignalScout.from(train).bypassesRedSignals()) {
+                targetDistance.set(distanceToDestination);
+                return;
+            }
+            SignalBoundary signal = train.graph.getPoint(EdgePointType.SIGNAL, waitingForSignal.getFirst());
+            extendedSignals$waitingAtSignalOffset = (((ISignal) signal).waitingDistance(waitingForSignal.getSecond()));
+            targetDistance.set(targetDistance.get() - extendedSignals$waitingAtSignalOffset);
+        } else
+            extendedSignals$waitingAtSignalOffset = -1;
+    }
+
+    @Inject(method = "tick", at = @At(value = "INVOKE", target = "Ljava/lang/Math;abs(D)D", ordinal = 0), cancellable = true)
+    public void extendedSignals$prematureStopAtWaitingDistance(Level level, CallbackInfo ci) {
+        if (extendedSignals$waitingAtSignalOffset >= distanceToSignal) {
+            train.speed = 0;
+            ci.cancel();
         }
     }
 
+    @Inject(method = "tick", at = @At(value = "INVOKE", target = "Lcom/simibubi/create/content/trains/entity/Navigation;currentSignalResolved()Z"))
+    public void extendedSignals$noWaitingForSignalWhenBypassingSignals(Level level, CallbackInfo ci) {
+        if (SignalScout.from(train).bypassesRedSignals()) {
+            waitingForSignal = null;
+        }
+    }
 }

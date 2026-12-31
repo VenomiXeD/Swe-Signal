@@ -20,8 +20,8 @@ import java.util.UUID;
 // ugly packet but it works
 public record DualBoundSyncISignalEdgePointExtraData(ResourceLocation edgePointTypeId, UUID point, boolean front,
                                                      SignalFlags flags) implements CustomPacketPayload {
-    public DualBoundSyncISignalEdgePointExtraData(ResourceLocation edgePointTypeId, UUID point, boolean front, boolean mainSignal, boolean blockSignal, int reversionDelay, String signalLabel) {
-        this(edgePointTypeId, point, front, new SignalFlags(mainSignal, blockSignal, reversionDelay, signalLabel));
+    public DualBoundSyncISignalEdgePointExtraData(ResourceLocation edgePointTypeId, UUID point, boolean front, boolean mainSignal, boolean blockSignal, int reversionDelay, String signalLabel, double waitingOffset) {
+        this(edgePointTypeId, point, front, new SignalFlags(mainSignal, blockSignal, reversionDelay, signalLabel, waitingOffset));
     }
 
     public static final Type<DualBoundSyncISignalEdgePointExtraData> TYPE = new Type<>(ExtendedSignals.res(DualBoundSyncISignalEdgePointExtraData.class.getSimpleName().toLowerCase(Locale.ROOT)));
@@ -39,7 +39,7 @@ public record DualBoundSyncISignalEdgePointExtraData(ResourceLocation edgePointT
     );
 
     public record SignalFlags(boolean mainSignal, boolean blockSignal, int reversionDelay,
-                              String signalLabel) {
+                              String signalLabel, double waitingOffset) {
 
         public static StreamCodec<FriendlyByteBuf, SignalFlags> STREAM_CODEC = StreamCodec.composite(
                 ByteBufCodecs.BOOL,
@@ -50,6 +50,8 @@ public record DualBoundSyncISignalEdgePointExtraData(ResourceLocation edgePointT
                 SignalFlags::reversionDelay,
                 ByteBufCodecs.STRING_UTF8,
                 SignalFlags::signalLabel,
+                ByteBufCodecs.DOUBLE,
+                SignalFlags::waitingOffset,
                 SignalFlags::new
         );
     }
@@ -72,6 +74,7 @@ public record DualBoundSyncISignalEdgePointExtraData(ResourceLocation edgePointT
                 signalPoint.setBlockSignalMode(level, front, flags.blockSignal());
                 signalPoint.setReversionDelay(level, front, flags.reversionDelay());
                 signalPoint.setSignalLabel(level, front, flags.signalLabel());
+                signalPoint.setWaitingDistance(level, front, flags.waitingOffset());
                 return;
             }
         }

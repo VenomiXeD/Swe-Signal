@@ -25,7 +25,7 @@ import net.neoforged.fml.ModList;
 import net.neoforged.neoforge.client.model.generators.ConfiguredModel;
 import venomized.mods.extendedsignals.core.ExtendedSignals;
 import venomized.mods.extendedsignals.core.block.BlockSignal;
-import venomized.mods.extendedsignals.core.block.IAutoBlockEntityBlock;
+import venomized.mods.extendedsignals.core.block.IBlockWithBlockEntityType;
 import venomized.mods.extendedsignals.core.block.entity.BlockEntitySignal;
 import venomized.mods.extendedsignals.core.client.blockentityrenderer.RendererGeneric;
 import venomized.mods.extendedsignals.core.client.blockentityrenderer.RendererSignal;
@@ -41,7 +41,7 @@ public class ExtendedSignalsRegistrate extends Registrate {
     /**
      * Auto-hooks listeners
      *
-     * @param modId
+     * @param    modId
      * @return
      */
 
@@ -59,7 +59,7 @@ public class ExtendedSignalsRegistrate extends Registrate {
         return ret;
     }
 
-    public <B extends Block & IAutoBlockEntityBlock, E extends BlockEntity> BlockBlockEntityCoBuilder<B, E, ExtendedSignalsRegistrate> blockWithEntity(
+    public <B extends Block & IBlockWithBlockEntityType, E extends BlockEntity> BlockBlockEntityCoBuilder<B, E, ExtendedSignalsRegistrate> blockWithEntity(
             String name,
             NonNullFunction<BlockBehaviour.Properties, B> blockFactory,
             BlockEntityBuilder.BlockEntityFactory<E> blockEntityFactory
@@ -69,9 +69,9 @@ public class ExtendedSignalsRegistrate extends Registrate {
 
 
         blockBuilder.properties(p -> BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_BLOCK))
-                // .blockstate(customBlockModelProvider(assetType, nation, name))
+                .blockstate(customBlockModelProvider("generic", "global", name))
                 .item()
-                // .model(modelLocator(assetType, nation, name))
+                .model(modelLocator("generic", "global", name))
                 .build();
 
         blockEntityBuilder.validBlock(blockBuilder.asSupplier());
@@ -80,7 +80,7 @@ public class ExtendedSignalsRegistrate extends Registrate {
         return new BlockBlockEntityCoBuilder<>(blockBuilder, blockEntityBuilder);
     }
 
-    public <B extends Block & IAutoBlockEntityBlock, E extends BlockEntity> BlockBlockEntityCoBuilder<B, E, ExtendedSignalsRegistrate> blockWithEntity(
+    public <B extends Block & IBlockWithBlockEntityType, E extends BlockEntity> BlockBlockEntityCoBuilder<B, E, ExtendedSignalsRegistrate> blockWithEntity(
             String nation,
             String assetType,
             String name,
@@ -103,7 +103,7 @@ public class ExtendedSignalsRegistrate extends Registrate {
         return new BlockBlockEntityCoBuilder<>(signalBlockBuilder, blockEntityBuilder);
     }
 
-    public <B extends Block & IAutoBlockEntityBlock, E extends BlockEntity> BlockBlockEntityCoBuilder<B, E, ExtendedSignalsRegistrate> blockWithEntity(
+    public <B extends Block & IBlockWithBlockEntityType, E extends BlockEntity> BlockBlockEntityCoBuilder<B, E, ExtendedSignalsRegistrate> blockWithEntity(
             String nation,
             String assetType,
             String name,
@@ -115,7 +115,7 @@ public class ExtendedSignalsRegistrate extends Registrate {
                 .actOnRight(e -> e.renderer(() -> ctx -> renderer.get().apply(ctx)));
     }
 
-    public <B extends Block & IAutoBlockEntityBlock, E extends BlockEntity> BlockBlockEntityCoBuilder<B, E, ExtendedSignalsRegistrate> blockWithEntity(
+    public <B extends Block & IBlockWithBlockEntityType, E extends BlockEntity> BlockBlockEntityCoBuilder<B, E, ExtendedSignalsRegistrate> blockWithEntity(
             String nation,
             String assetType,
             String name,

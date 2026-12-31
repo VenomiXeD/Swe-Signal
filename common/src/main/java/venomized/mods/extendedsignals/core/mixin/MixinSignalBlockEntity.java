@@ -22,7 +22,7 @@ import venomized.mods.extendedsignals.core.block.entity.IEdgePointBlockEntity;
 import venomized.mods.extendedsignals.core.block.entity.ISignalItemInteractable;
 import venomized.mods.extendedsignals.core.trains.tracks.points.ISignal;
 import venomized.mods.extendedsignals.core.menu.CoreMenus;
-import venomized.mods.extendedsignals.core.menu.MenuCreateSignal;
+import venomized.mods.extendedsignals.core.menu.MenuSignalEditor;
 import venomized.mods.extendedsignals.core.mixin_interfaces.ISignalEdgeGroup;
 
 import java.util.UUID;
@@ -67,7 +67,7 @@ public abstract class MixinSignalBlockEntity extends SmartBlockEntity implements
                 CoreMenus.CREATE_SIGNAL.open(
                         (ServerPlayer) context.getPlayer(),
                         Component.translatable("menu.extended_signals.create_signal.title", ((ISignal) boundary).signalLabel(primary)),
-                        (id, inv, p) -> new MenuCreateSignal(CoreMenus.CREATE_SIGNAL.get(), id, inv, getBlockPos()),
+                        (id, inv, p) -> new MenuSignalEditor(CoreMenus.CREATE_SIGNAL.get(), id, inv, getBlockPos()),
                         buf -> buf.writeBlockPos(getBlockPos())
                 );
                 return InteractionResult.SUCCESS;

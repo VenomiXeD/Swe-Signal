@@ -24,6 +24,7 @@ public class ExtendedSignalsConfig {
         public final ModConfigSpec.DoubleValue defaultScanDistance;
         public final ModConfigSpec.DoubleValue defaultMinScanDistance;
         public final ModConfigSpec.IntValue signalPassedStateChangeDelay;
+        public final ModConfigSpec.IntValue signalScoutInterval;
 
         public final ModConfigSpec.BooleanValue creativeBlockBreakingMovementBehavior;
 
@@ -37,6 +38,9 @@ public class ExtendedSignalsConfig {
 
             signalPassedStateChangeDelay = builder.comment("The delay (in ticks) for how long it takes for a signal to go from proceed to stop after a train has passed")
                     .defineInRange("signalPassDelay", 20 * 4, 0, Integer.MAX_VALUE);
+
+            signalScoutInterval = builder.comment("The delay (in ticks) between each signal scout ping traversal, higher values means longer time between pings; Lower gives finer resolution at potential performance TPS-performance cost.")
+                    .defineInRange("signalScoutInterval", 10, 0, 20 * 5);
             builder.pop();
 
             builder.push("creative");

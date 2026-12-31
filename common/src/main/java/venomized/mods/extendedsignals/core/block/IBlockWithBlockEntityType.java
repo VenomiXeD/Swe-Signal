@@ -4,6 +4,6 @@ import net.minecraft.world.level.block.EntityBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 
-public interface IAutoBlockEntityBlock<E extends BlockEntity> extends EntityBlock {
+public interface IBlockWithBlockEntityType<E extends BlockEntity> extends EntityBlock {
     void setBlockEntityType(BlockEntityType<E> blockEntityType);
 }

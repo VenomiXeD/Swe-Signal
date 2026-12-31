@@ -1,8 +1,8 @@
 package venomized.mods.extendedsignals.core.block;
 
-import venomized.mods.extendedsignals.core.block.entity.railway.BlockEntityRepeaterCreateSignal;
+import venomized.mods.extendedsignals.core.block.entity.railway.BlockEntityRepeaterSignal;
 
-public class BlockRepeaterCreateSignal extends BlockWithEntityWrapper<BlockEntityRepeaterCreateSignal> {
+public class BlockRepeaterCreateSignal extends BlockWithEntityWrapper<BlockEntityRepeaterSignal> {
     /**
      * @param pProperties
      */
@@ -14,7 +14,7 @@ public class BlockRepeaterCreateSignal extends BlockWithEntityWrapper<BlockEntit
      * @return
      */
     @Override
-    public Class<BlockEntityRepeaterCreateSignal> getBlockEntityClass() {
-        return BlockEntityRepeaterCreateSignal.class;
+    public Class<BlockEntityRepeaterSignal> getBlockEntityClass() {
+        return BlockEntityRepeaterSignal.class;
     }
 }

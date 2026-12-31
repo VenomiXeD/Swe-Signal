@@ -7,7 +7,6 @@ import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.network.PacketDistributor;
@@ -19,7 +18,7 @@ import venomized.mods.extendedsignals.core.network.packets.ServerBoundConfigureR
 
 import java.util.Optional;
 
-public class MenuRuleEditor extends AbstractContainerMenu {
+public class MenuRuleEditor extends MenuExtendedSignalsContainerMenu {
     @Getter
     private final InteractionHand interactionHand;
     @Getter
@@ -31,7 +30,7 @@ public class MenuRuleEditor extends AbstractContainerMenu {
      * @param containerId
      */
     public MenuRuleEditor(@Nullable MenuType<?> menuType, int containerId, Inventory inventory, InteractionHand interactionHand) {
-        super(menuType, containerId);
+        super(menuType, containerId, inventory);
         this.interactionHand = interactionHand;
 
 

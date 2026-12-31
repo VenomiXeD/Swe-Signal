@@ -11,7 +11,7 @@ import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.block.entity.BlockEntity;
 
-public abstract class DirectionalEdgePoint<T extends TrackEdgePoint> extends TrackEdgePoint implements IExtendedEdgePoint {
+public abstract class DirectionalEdgePoint<T extends TrackEdgePoint> extends TrackEdgePoint implements ITrackEdgePointExtension {
     @Getter
     @Setter
     private boolean front;

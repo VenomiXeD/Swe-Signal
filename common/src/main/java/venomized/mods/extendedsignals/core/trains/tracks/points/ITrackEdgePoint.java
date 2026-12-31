@@ -14,3 +14,4 @@ public interface ITrackEdgePoint {
     default void readRuntimeSyncData(CompoundTag tag) {
     }
 }
+

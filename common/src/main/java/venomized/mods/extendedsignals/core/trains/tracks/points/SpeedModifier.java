@@ -1,34 +1,211 @@
 package venomized.mods.extendedsignals.core.trains.tracks.points;
 
+import com.mojang.serialization.Codec;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
+import com.simibubi.create.content.trains.graph.DimensionPalette;
+import it.unimi.dsi.fastutil.objects.ReferenceArrayList;
+import lombok.Getter;
+import lombok.Setter;
+import net.minecraft.ChatFormatting;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.NbtOps;
+import net.minecraft.nbt.Tag;
+import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.world.item.ItemStack;
+import venomized.mods.extendedsignals.core.item.component.ItemComponents;
+import venomized.mods.extendedsignals.core.item.component.RuleComponent;
 import venomized.mods.extendedsignals.core.model.rule.IRule;
 import venomized.mods.extendedsignals.core.model.rule.IRuleEvaluationContext;
 import venomized.mods.extendedsignals.core.trains.signals.IDiscardCondition;
+import venomized.mods.extendedsignals.core.trains.signals.IItemStackRuleContainer;
 import venomized.mods.extendedsignals.core.trains.signals.ISpeedCondition;
+import venomized.mods.extendedsignals.core.util.MathHelp;
 
-import java.util.Collection;
+import java.util.ArrayList;
 import java.util.List;
 
 public class SpeedModifier extends DirectionalEdgePoint<SpeedModifier> {
-    public Collection<SpeedCondition> getSpeedRules() {
-        return List.of(
-                new SpeedCondition("local", 40, null)
+    @Getter
+    private final List<SpeedCondition> speedConditions = new ReferenceArrayList<>();
+    @Getter
+    private final List<DiscardCondition> discardConditions = new ReferenceArrayList<>();
+
+
+    /**
+     * @param nbt
+     * @param registries
+     * @param dimensions
+     */
+    @Override
+    public void write(CompoundTag nbt, HolderLookup.Provider registries, DimensionPalette dimensions) {
+        super.write(nbt, registries, dimensions);
+        nbt.put(
+                "speed_conditions",
+                SpeedCondition.CODEC
+                        .listOf()
+                        .encodeStart(NbtOps.INSTANCE, speedConditions)
+                        .getOrThrow()
+        );
+
+        nbt.put("discard_conditions",
+                DiscardCondition.CODEC
+                        .listOf()
+                        .encodeStart(NbtOps.INSTANCE, discardConditions)
+                        .getOrThrow()
         );
     }
 
-    public Collection<DiscardCondition> getDiscardConditions() {
-        return List.of(
-                new DiscardCondition("line", null)
+    /**
+     * @param nbt
+     * @param registries
+     * @param migration
+     * @param dimensions
+     */
+    @Override
+    public void read(CompoundTag nbt, HolderLookup.Provider registries, boolean migration, DimensionPalette dimensions) {
+        super.read(nbt, registries, migration, dimensions);
+        if (nbt.contains("speed_conditions")) {
+            speedConditions.clear();
+            speedConditions.addAll(
+                    SpeedCondition.CODEC.listOf().parse(NbtOps.INSTANCE, nbt.get("speed_conditions")).getOrThrow()
+            );
+        }
+
+        if (nbt.contains("discard_conditions")) {
+            discardConditions.clear();
+            discardConditions.addAll(
+                    DiscardCondition.CODEC.listOf().parse(NbtOps.INSTANCE, nbt.get("discard_conditions")).getOrThrow()
+            );
+        }
+    }
+
+    /**
+     * @param buffer
+     * @param dimensions
+     */
+    @Override
+    public void read(FriendlyByteBuf buffer, DimensionPalette dimensions) {
+        super.read(buffer, dimensions);
+        // This is genuinely so bad but who cares
+        CompoundTag tag = buffer.readNbt();
+        speedConditions.clear();
+        speedConditions.addAll(
+                SpeedCondition.CODEC.listOf().parse(NbtOps.INSTANCE, tag.getList("speed_conditions", Tag.TAG_COMPOUND)).getOrThrow()
+        );
+
+        discardConditions.clear();
+        discardConditions.addAll(
+                DiscardCondition.CODEC.listOf().parse(NbtOps.INSTANCE, tag.getList("discard_conditions", Tag.TAG_COMPOUND)).getOrThrow()
         );
     }
 
-    public record SpeedCondition(String tag, double speedKph, IRule rule) implements ISpeedCondition {
+    /**
+     * @param buffer
+     * @param dimensions
+     */
+    @Override
+    public void write(FriendlyByteBuf buffer, DimensionPalette dimensions) {
+        super.write(buffer, dimensions);
+        CompoundTag tag = new CompoundTag();
+        tag.put("speed_conditions", SpeedCondition.CODEC.listOf().encodeStart(NbtOps.INSTANCE, speedConditions).getOrThrow());
+        tag.put("discard_conditions", DiscardCondition.CODEC.listOf().encodeStart(NbtOps.INSTANCE, discardConditions).getOrThrow());
+        buffer.writeNbt(tag);
+    }
+
+    /**
+     * @param tag
+     */
+    @Override
+    public void writeRuntimeSyncData(CompoundTag tag) {
+        super.writeRuntimeSyncData(tag);
+        tag.put("speed_conditions", SpeedCondition.CODEC.listOf().encodeStart(NbtOps.INSTANCE, speedConditions).getOrThrow());
+        tag.put("discard_conditions", DiscardCondition.CODEC.listOf().encodeStart(NbtOps.INSTANCE, discardConditions).getOrThrow());
+    }
+
+    /**
+     * @param tag
+     */
+    @Override
+    public void readRuntimeSyncData(CompoundTag tag) {
+        super.readRuntimeSyncData(tag);
+        if (tag.contains("speed_conditions")) {
+            speedConditions.clear();
+            speedConditions.addAll(
+                    SpeedCondition.CODEC.listOf().parse(NbtOps.INSTANCE, tag.get("speed_conditions")).getOrThrow()
+            );
+        }
+
+        if (tag.contains("speed_conditions")) {
+            discardConditions.clear();
+            discardConditions.addAll(
+                    DiscardCondition.CODEC.listOf().parse(NbtOps.INSTANCE, tag.get("discard_conditions")).getOrThrow()
+            );
+        }
+    }
+
+    public static class SpeedCondition implements ISpeedCondition, IItemStackRuleContainer {
+        @Setter
+        private String tag;
+        @Setter
+        private double speedKph;
+
+        private ItemStack ruleItem;
+
+        public static Codec<SpeedCondition> CODEC = RecordCodecBuilder.create(ins -> ins.group(
+                Codec.STRING.fieldOf("tag").forGetter(SpeedCondition::tag),
+                Codec.DOUBLE.fieldOf("speed").forGetter(SpeedCondition::speed),
+                ItemStack.OPTIONAL_CODEC.fieldOf("rule_item").forGetter(SpeedCondition::getRuleItem)
+        ).apply(ins, SpeedCondition::new));
+
+        /**
+         * @param stack
+         */
+        @Override
+        public void setRuleItem(ItemStack stack) {
+            ruleItem = stack;
+        }
+
+        /**
+         * @return
+         */
+        @Override
+        public ItemStack getRuleItem() {
+            return ruleItem;
+        }
+
+        public SpeedCondition(String tag, double speedKph, ItemStack ruleItem) {
+            this.tag = tag;
+            this.speedKph = speedKph;
+            this.ruleItem = ruleItem;
+        }
+
+        public SpeedCondition(String tag, double speedKph) {
+            this(tag, speedKph, ItemStack.EMPTY);
+        }
+
+        public SpeedCondition() {
+            this("", 10d);
+        }
+
+        /**
+         * @return
+         */
+        @Override
+        public String tag() {
+            return tag;
+        }
+
         /**
          * @return
          */
         @Override
         public double speed() {
-            return speedKph();
+            return speedKph;
         }
 
         /**
@@ -37,20 +214,80 @@ public class SpeedModifier extends DirectionalEdgePoint<SpeedModifier> {
          */
         @Override
         public boolean condition(IRuleEvaluationContext context) {
-            if (rule == null)
-                return true;
+            RuleComponent ruleComponent = ruleItem.getOrDefault(ItemComponents.DYNAMIC_RULES, RuleComponent.EMPTY);
+            return ruleComponent.rootRule().evaluate(context);
+        }
 
-            return rule.evaluate(context);
+        // Unused
+        // public static StreamCodec<RegistryFriendlyByteBuf, SpeedCondition> STREAM_CODEC = ByteBufCodecs.fromCodecWithRegistries(CODEC);
+
+        public List<Component> description() {
+            return List.of(
+                    Component.literal(tag()).withStyle(ChatFormatting.BOLD),
+                    Component.literal(String.valueOf(MathHelp.round(speed(), 2)))
+            );
         }
     }
 
-    public record DiscardCondition(String tag, IRule rule) implements IDiscardCondition {
+    public static class DiscardCondition implements IDiscardCondition, IItemStackRuleContainer {
+        private String tag;
+        private ItemStack ruleItem;
+
+
+        public static Codec<DiscardCondition> CODEC = RecordCodecBuilder.create(ins -> ins.group(
+                Codec.STRING.fieldOf("tag").forGetter(DiscardCondition::tag),
+                ItemStack.OPTIONAL_CODEC.fieldOf("rule_item").forGetter(DiscardCondition::getRuleItem)
+        ).apply(ins, DiscardCondition::new));
+
+        public DiscardCondition(String tag, ItemStack ruleItem) {
+            this.tag = tag;
+            this.ruleItem = ruleItem;
+        }
+
+        public DiscardCondition(String tag) {
+            this(tag, ItemStack.EMPTY);
+        }
+
+        public DiscardCondition() {
+            this("");
+        }
+
         @Override
         public boolean condition(IRuleEvaluationContext context) {
-            if (rule == null)
-                return true;
+            RuleComponent ruleComponent = ruleItem.getOrDefault(ItemComponents.DYNAMIC_RULES, RuleComponent.EMPTY);
+            return ruleComponent.rootRule().evaluate(context);
+        }
 
-            return rule.evaluate(context);
+        /**
+         * @param stack
+         */
+        @Override
+        public void setRuleItem(ItemStack stack) {
+            ruleItem = stack;
+        }
+
+        /**
+         * @return
+         */
+        @Override
+        public ItemStack getRuleItem() {
+            return ruleItem;
+        }
+
+        /**
+         * @param tag
+         */
+        @Override
+        public void setTag(String tag) {
+            this.tag = tag;
+        }
+
+        /**
+         * @return
+         */
+        @Override
+        public String tag() {
+            return tag;
         }
     }
 
@@ -59,6 +296,22 @@ public class SpeedModifier extends DirectionalEdgePoint<SpeedModifier> {
      */
     @Override
     public Component getName() {
-        return Component.literal("Speed");
+        return Component.translatable("train_map.extended_signals.edgepoint.speed_modifier.name");
+    }
+
+    /**
+     * @return
+     */
+    @Override
+    public List<Component> getDescription(boolean shiftDown) {
+        if (!shiftDown)
+            return super.getDescription(shiftDown);
+
+        List<Component> components = new ArrayList<>();
+        for (SpeedCondition speedRule : getSpeedConditions()) {
+            components.addAll(speedRule.description());
+        }
+
+        return components;
     }
 }

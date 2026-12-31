@@ -8,7 +8,7 @@ import com.simibubi.create.content.trains.graph.TrackNode;
 import com.simibubi.create.content.trains.signal.SignalBoundary;
 import com.simibubi.create.content.trains.signal.SignalEdgeGroup;
 import com.simibubi.create.content.trains.signal.TrackEdgePoint;
-import it.unimi.dsi.fastutil.objects.Object2ReferenceArrayMap;
+import it.unimi.dsi.fastutil.objects.Object2ReferenceOpenHashMap;
 import it.unimi.dsi.fastutil.objects.ReferenceArrayList;
 import lombok.Getter;
 import lombok.Setter;
@@ -47,7 +47,7 @@ public class SignalScout {
     private final ReferenceArrayList<ScoutedEdgePoint> transientScoutedEdgePoints = new ReferenceArrayList<>();
     private final ReferenceArrayList<ScoutedEdgePoint> scoutedEdgePoints = new ReferenceArrayList<>();
 
-    private final Map<String, ISpeedCondition> transientSpeedModifiers = new Object2ReferenceArrayMap<>();
+    private final Map<String, ISpeedCondition> transientSpeedModifiers = new Object2ReferenceOpenHashMap<>();
 
     @Getter
     @Setter
@@ -87,7 +87,7 @@ public class SignalScout {
             signalPolicyMode = SignalPolicy.JOURNEY;
         }
 
-        signalScoutCooldown = SIGNAL_SCOUT_INTERVAL;
+        signalScoutCooldown = ExtendedSignalsConfig.SERVER.signalScoutInterval.getAsInt();
         triggerForwardSignals(level);
     }
 
@@ -148,7 +148,6 @@ public class SignalScout {
         // Deque<SwitchSelection> scoutSwitchQueue = new ArrayDeque<>(switchSelections);
         List<Pair<Boolean, List<Map.Entry<TrackNode, TrackEdge>>>> switches = new ReferenceArrayList<>();
         if (((AccessorNavigation) navigation).signalScout().edge == null) {
-            // ExtendedSignals.LOGGER.warn("Signal Scout Edge was null...? Should probably not happen; prevented crashing from NPE");
             return;
         }
 
@@ -183,13 +182,13 @@ public class SignalScout {
         scoutedEdgePoints.clear();
         scoutedEdgePoints.addAll(transientScoutedEdgePoints);
 
-        Map<String, ISpeedCondition> predicted = new Object2ReferenceArrayMap<>();
+        Map<String, ISpeedCondition> predicted = new Object2ReferenceOpenHashMap<>();
         predicted.putAll(train.passedSpeedConditions());
         for (ScoutedEdgePoint transientScoutedEdgePoint : transientScoutedEdgePoints) {
             ITrackEdgePoint trackEdgePoint = transientScoutedEdgePoint.boundary();
 
             if (trackEdgePoint instanceof SpeedModifier speedModifier && speedModifier.aligned(transientScoutedEdgePoint.direction())) {
-                speedModifier.getSpeedRules().forEach(speedRule -> {
+                speedModifier.getSpeedConditions().forEach(speedRule -> {
                     transientSpeedModifiers.put(speedRule.tag(), speedRule);
                 });
 
@@ -279,7 +278,7 @@ public class SignalScout {
                 }
             }
 
-            if (edgePoint instanceof IExtendedEdgePoint extendedTrackEdgePoint) {
+            if (edgePoint instanceof ITrackEdgePointExtension extendedTrackEdgePoint) {
                 extendedTrackEdgePoint.onSignalScout(
                         current.direction(), currentSignalState, train, current.distance()
                 );

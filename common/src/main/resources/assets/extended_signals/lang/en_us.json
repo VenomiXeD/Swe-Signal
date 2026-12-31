@@ -110,5 +110,10 @@
   "rule.extended_signals.type.constant.name": "Constant",
   "rule.extended_signals.type.empty.name": "Empty",
   "rule.extended_signals.type.cart_count.name": "Cart Count",
-  "screens.extended_signals.path_label_editor.title": "Path Label Identifier"
+  "screens.extended_signals.path_label_editor.title": "Path Label Identifier",
+  "screens.extended_signals.create_signal.waiting_distance.label": "Waiting Distance Offset",
+  "screens.extended_signals.create_signal.waiting_distance.tooltip": "Configures an additional offset from the signal where the train should wait.",
+  "train_map.extended_signals.edgepoint.speed_modifier.name": "Speed Modifier",
+  "screen.extended_signals.speed_modifier_editor.speed_conditions.label": "Speed Conditions",
+  "screen.extended_signals.speed_modifier_editor.discard_conditions.label": "Discard Conditions"
 }

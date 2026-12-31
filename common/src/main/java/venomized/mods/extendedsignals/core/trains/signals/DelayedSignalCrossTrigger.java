@@ -3,7 +3,7 @@ package venomized.mods.extendedsignals.core.trains.signals;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.Setter;
-import venomized.mods.extendedsignals.core.trains.tracks.points.IExtendedEdgePoint;
+import venomized.mods.extendedsignals.core.trains.tracks.points.ITrackEdgePointExtension;
 
 @AllArgsConstructor
 @Getter
@@ -11,5 +11,5 @@ import venomized.mods.extendedsignals.core.trains.tracks.points.IExtendedEdgePoi
 public final class DelayedSignalCrossTrigger {
     int remainingDelayTicks;
     boolean primary;
-    IExtendedEdgePoint signalBoundary;
+    ITrackEdgePointExtension signalBoundary;
 }
