@@ -5,7 +5,7 @@ import venomized.mods.extendedsignals.core.signalling.IMainSignalAspect;
 import venomized.mods.extendedsignals.core.signalling.ISignalAspect;
 import venomized.mods.extendedsignals.core.signalling.SignalStateNode;
 
-public record SemiAuto5Aspect(double currentSpeed, double nextSpeed, boolean shuntingPermitted) implements IMainSignalAspect {
+public record SemiAutoAspect(double currentSpeed, double nextSpeed, boolean shuntingPermitted) implements IMainSignalAspect {
 
     /**
      * @param seconds
@@ -14,12 +14,12 @@ public record SemiAuto5Aspect(double currentSpeed, double nextSpeed, boolean shu
     @Override
     public void applyAspect(float seconds, LightContainer states) {
         if (shuntingPermitted) {
-            states.powered("l4");
+            states.powered("white");
             return;
         }
 
         if (currentSpeed == -1) {
-            states.powered("l2");
+            states.powered("red");
             return;
         }
 
@@ -29,31 +29,31 @@ public record SemiAuto5Aspect(double currentSpeed, double nextSpeed, boolean shu
 
     private void handleDistantAspect(float seconds, LightContainer states) {
         if (nextSpeed <= -1) {
-            states.powered("l1");
+            states.powered("orangeTop");
             return;
         }
-        if (nextSpeed <= 60) {
+        if (nextSpeed == 40 || nextSpeed == 60) {
             if (ISignalAspect.blink(seconds))
-                states.powered("l1");
+                states.powered("orangeTop");
             return;
         }
 
         if (nextSpeed == 100) {
             if (ISignalAspect.blink(seconds))
-                states.powered("l0");
+                states.powered("green");
             return;
         }
 
-        states.powered("l0");
+        states.powered("green");
     }
 
     private void handleMainAspect(float seconds, LightContainer states) {
-        if (currentSpeed <= 100)
-            states.powered("l3");
+        if (currentSpeed == 40 || currentSpeed == 60 || currentSpeed == 100)
+            states.powered("orangeBottom");
     }
 
-    public static SemiAuto5Aspect interpret(SignalStateNode signalState) {
-        return new SemiAuto5Aspect(
+    public static SemiAutoAspect interpret(SignalStateNode signalState) {
+        return new SemiAutoAspect(
                 signalState.isStop() ? -1 : signalState.getMaxProceedSpeed(),
                 signalState.getNextState() == null || signalState.getNextState().isStop() ? -1 : signalState.getNextState().getMaxProceedSpeed(),
                 signalState.isShuntingPermitted()
