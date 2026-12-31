@@ -6,7 +6,7 @@ import venomized.mods.extendedsignals.core.blockentity.LightContainer;
 import venomized.mods.extendedsignals.core.client.blockentityrenderer.RendererSignal;
 import venomized.mods.extendedsignals.core.signalling.IMainSignalAspect;
 import venomized.mods.extendedsignals.core.signalling.ISignalAspect;
-import venomized.mods.extendedsignals.pl.signalling.SemiAuto5Aspect;
+import venomized.mods.extendedsignals.pl.signalling.SemiAutoAspect;
 
 public class RendererPoland5Signal extends RendererSignal<BlockEntitySignal<IMainSignalAspect>> {
     private static final double[] LENS_X_POSITIONS = {-0.1946, 0.0, 0.1946};
@@ -23,7 +23,7 @@ public class RendererPoland5Signal extends RendererSignal<BlockEntitySignal<IMai
     public void renderAdditionalSignals(ISignalAspect aspect, LightContainer signalLights) {
         super.renderAdditionalSignals(aspect, signalLights);
 
-        if (!(aspect instanceof SemiAuto5Aspect polishAspect) || polishAspect.shuntingPermitted()) {
+        if (!(aspect instanceof SemiAutoAspect polishAspect) || polishAspect.shuntingPermitted()) {
             return;
         }
 

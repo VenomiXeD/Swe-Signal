@@ -1,9 +1,53 @@
 {
-  "block.extended_signals_pl.pl.semi_auto_5_signal": "Semi-automatic 5-Light Signal",
-  "block.extended_signals_pl.pl.distant_2_signal": "Distant 2-light Signal",
+  "block.extended_signals_pl.pl.semi_auto_5_signal": "Semi-automatic 5-Chamber Signal",
+
+  "block.extended_signals_pl.pl.distant_2_signal": "Distant 2-Chamber Signal",
+  "block.extended_signals_pl.pl.distant_1_signal": "Distant 1-Chamber Signal",
+
+  "block.extended_signals_pl.pl.repeater_signal": "3-Chamber Repeater Signal",
+  "block.extended_signals_pl.pl.repeater_2_signal": "2-Chamber Repeater Signal",
+
+  "block.extended_signals_pl.pl.w1": "W1 Sign",
+
+  "block.extended_signals_pl.pl.w11": "W11 Sign",
+
+  "block.extended_signals_pl.pl.w8": "W8 Sign",
+
+  "block.extended_signals_pl.pl.d6": "D6 Sign",
+
+  "block.extended_signals_pl.pl.w27a": "W27A Sign",
+
+  "block.extended_signals_pl.pl.w14_start": "W14 Start sign",
+  "block.extended_signals_pl.pl.w14_end": "W14 End sign",
+
+  "block.extended_signals_pl.pl.w9_start": "W9 Start sign",
+  "block.extended_signals_pl.pl.w9_end": "W9 End sign",
+
   "itemGroup.extended_signals_pl.extended_signals_pl": "Extended Signals - Poland",
+
   "screens.extended_signals_pl.modelconfig.variant.left": "Mast Offset (Left)",
   "screens.extended_signals_pl.modelconfig.variant.right": "Mast Offset (Right)",
+
   "screens.extended_signals_pl.modelconfig.lightbar.single": "Single lightbar",
-  "screens.extended_signals_pl.modelconfig.lightbar.double": "Double lightbar"
+  "screens.extended_signals_pl.modelconfig.lightbar.double": "Double lightbar",
+
+  "screens.extended_signals_pl.modelconfig.accessory.w1": "W1",
+
+  "screens.extended_signals_pl.modelconfig.variant.w11_1": "W11 1",
+  "screens.extended_signals_pl.modelconfig.variant.w11_2": "W11 2",
+  "screens.extended_signals_pl.modelconfig.variant.w11_3": "W11 3",
+  "screens.extended_signals_pl.modelconfig.variant.w11_4": "W11 4",
+
+  "screens.extended_signals_pl.modelconfig.variant.w27a_normal": "W27A Normal",
+  "screens.extended_signals_pl.modelconfig.variant.w27a_pole": "W27A Pole",
+
+  "screens.extended_signals_pl.modelconfig.variant.w8_normal": "W8 Normal",
+  "screens.extended_signals_pl.modelconfig.variant.w8_pole": "W8 Pole",
+
+  "screens.extended_signals_pl.modelconfig.variant.d6_normal": "D6 Normal",
+  "screens.extended_signals_pl.modelconfig.variant.d6_pole": "D6 Pole",
+
+  "screens.extended_signals_pl.modelconfig.accessory.sp_1": "SP 1",
+  "screens.extended_signals_pl.modelconfig.accessory.sp_2": "SP 2",
+  "screens.extended_signals_pl.modelconfig.accessory.sp_3": "SP 3"
 }

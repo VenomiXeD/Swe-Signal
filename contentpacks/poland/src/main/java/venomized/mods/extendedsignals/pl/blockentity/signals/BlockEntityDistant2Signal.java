@@ -28,22 +28,32 @@ public class BlockEntityDistant2Signal extends BlockEntityPolandSignal<IMainSign
         variants.getVariants().set(0, new VariantData.VariantOption(
                 defaultOption.key(),
                 defaultOption.variantOptionDisplayName(),
-                () -> PolandModels.SIGNAL
+                () -> PolandModels.GRAY_2L_DEFAULT
         ));
         variants.addVariantOptionLeft(new VariantData.VariantOption(
                 "left",
                 Component.translatable("screens.extended_signals_pl.modelconfig.variant.left"),
-                () -> PolandModels.LEFT_GRAY_MAST
+                () -> PolandModels.GRAY_2L_LEFT_MAST
         ));
         variants.addVariantOptionRight(new VariantData.VariantOption(
                 "right",
                 Component.translatable("screens.extended_signals_pl.modelconfig.variant.right"),
-                () -> PolandModels.RIGHT_GRAY_MAST
+                () -> PolandModels.GRAY_2L_RIGHT_MAST
+        ));
+        variants.addCheckboxOption(new VariantData.VariantOption(
+                "w1",
+                Component.translatable("screens.extended_signals_pl.modelconfig.accessory.w1"),
+                () -> accessoryForVariant(
+                        variants,
+                        PolandModels.W1_ACCESSORY,
+                        PolandModels.W1_ACCESSORY_LEFT,
+                        PolandModels.W1_ACCESSORY_RIGHT
+                )
         ));
         return variants;
     }
 
-    private static PartialModel lightbarForVariant(
+    private static PartialModel accessoryForVariant(
             VariantData variants,
             PartialModel defaultModel,
             PartialModel leftModel,
@@ -78,7 +88,7 @@ public class BlockEntityDistant2Signal extends BlockEntityPolandSignal<IMainSign
         final float d = 2.95f;
         signalLights
                 .withLight("green", SignalLight.greenLightPx(0d, 79.15d, z, d, d, 0f))
-                .withLight("yellow", SignalLight.yellowLightPx(0d, 73.55d, z, d, d, 0f));
+                .withLight("orange", SignalLight.yellowLightPx(0d, 73.55d, z, d, d, 0f));
 
     }
 

@@ -1,0 +1,16 @@
+{
+  "transform": {
+    "translation": [
+      0.08,
+      0,
+      0.5
+    ]
+  },
+  "loader": "neoforge:obj",
+  "flip_v": true,
+  "model": "extended_signals_pl:models/block/accesories/pl/w1.obj",
+  "textures": {
+    "texture-signal": "extended_signals_pl:block/accesories/pl/texture-signal",
+    "metal": "extended_signals_pl:block/accesories/pl/metal"
+  }
+}

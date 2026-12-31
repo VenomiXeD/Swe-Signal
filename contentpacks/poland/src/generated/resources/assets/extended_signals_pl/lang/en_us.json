@@ -1,5 +1,17 @@
 {
+  "block.extended_signals_pl.pl.d6": "Pl.d6",
+  "block.extended_signals_pl.pl.distant_1_signal": "Pl.distant 1 Signal",
   "block.extended_signals_pl.pl.distant_2_signal": "Pl.distant 2 Signal",
+  "block.extended_signals_pl.pl.repeater_2_signal": "Pl.repeater 2 Signal",
+  "block.extended_signals_pl.pl.repeater_signal": "Pl.repeater Signal",
   "block.extended_signals_pl.pl.semi_auto_5_signal": "Pl.semi Auto 5 Signal",
+  "block.extended_signals_pl.pl.w1": "Pl.w1",
+  "block.extended_signals_pl.pl.w11": "Pl.w11",
+  "block.extended_signals_pl.pl.w14_end": "Pl.w14 End",
+  "block.extended_signals_pl.pl.w14_start": "Pl.w14 Start",
+  "block.extended_signals_pl.pl.w27a": "Pl.w27a",
+  "block.extended_signals_pl.pl.w8": "Pl.w8",
+  "block.extended_signals_pl.pl.w9_end": "Pl.w9 End",
+  "block.extended_signals_pl.pl.w9_start": "Pl.w9 Start",
   "itemGroup.extended_signals_pl.extended_signals_pl": "Extended Signals Pl"
 }
