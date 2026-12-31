@@ -1,4 +1,4 @@
-package venomized.mods.extendedsignals.pl.blockentity.signs;
+package venomized.mods.extendedsignals.pl.block.entity.signs;
 
 import dev.engine_room.flywheel.lib.model.baked.PartialModel;
 import net.minecraft.core.BlockPos;

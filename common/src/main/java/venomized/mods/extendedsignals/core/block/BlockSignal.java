@@ -10,7 +10,7 @@ import venomized.mods.extendedsignals.core.block.entity.BlockEntitySignal;
 /**
  * General purpose, generic signal block intended to cover most basic signals
  */
-public class BlockSignal extends BlockModelled {
+public class BlockSignal<T extends BlockEntity> extends BlockModelled<T> {
     /**
      * @param pProperties
      */
@@ -19,7 +19,7 @@ public class BlockSignal extends BlockModelled {
     }
 
     @Override
-    public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level pLevel, BlockState pState, BlockEntityType<T> pBlockEntityType) {
+    public <E extends BlockEntity> BlockEntityTicker<E> getTicker(Level pLevel, BlockState pState, BlockEntityType<E> pBlockEntityType) {
         if (pLevel.isClientSide() && pBlockEntityType.isValid(pState)) {
             return (level, pos, state, be) -> {
                 BlockEntitySignal.clientTick((BlockEntitySignal<?>) be, pLevel, pos, state);

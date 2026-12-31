@@ -17,7 +17,7 @@ public final class NetherlandBlocks {
             .actOnLeft(b -> b.lang("Crossing Gate"))
             .register();
 
-    public static BlockBlockEntityCoEntry<BlockModelled, BlockEntityCrossingSign> CROSSING_SIGN = registrate().blockWithEntity("nl", "signs", "crossing_sign", BlockModelled::new, BlockEntityCrossingSign::new, true)
+    public static BlockBlockEntityCoEntry<BlockModelled, BlockEntityCrossingSign> CROSSING_SIGN = registrate().blockWithEntityWithDefaultRenderer("nl", "signs", "crossing_sign", BlockModelled::new, BlockEntityCrossingSign::new, true)
             .actOnLeft(b -> b.lang("Crossing Gate"))
             .register();
 

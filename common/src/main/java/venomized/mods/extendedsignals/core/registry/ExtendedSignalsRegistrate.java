@@ -3,12 +3,11 @@ package venomized.mods.extendedsignals.core.registry;
 import com.tterrag.registrate.Registrate;
 import com.tterrag.registrate.builders.BlockBuilder;
 import com.tterrag.registrate.builders.BlockEntityBuilder;
+import com.tterrag.registrate.builders.ItemBuilder;
 import com.tterrag.registrate.providers.DataGenContext;
 import com.tterrag.registrate.providers.RegistrateBlockstateProvider;
 import com.tterrag.registrate.providers.RegistrateItemModelProvider;
-import com.tterrag.registrate.util.nullness.NonNullBiConsumer;
-import com.tterrag.registrate.util.nullness.NonNullFunction;
-import com.tterrag.registrate.util.nullness.NonNullSupplier;
+import com.tterrag.registrate.util.nullness.*;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider.Context;
 import net.minecraft.resources.ResourceLocation;
@@ -59,100 +58,99 @@ public class ExtendedSignalsRegistrate extends Registrate {
         return ret;
     }
 
-    public <B extends Block & IBlockWithBlockEntityType, E extends BlockEntity> BlockBlockEntityCoBuilder<B, E, ExtendedSignalsRegistrate> blockWithEntity(
+    public <B extends Block & IBlockWithBlockEntityType<E>, E extends BlockEntity, I extends Item> BlockBlockEntityCoBuilder<B, E, ExtendedSignalsRegistrate> blockWithEntity(
+            String nation,
+            String assetType,
             String name,
             NonNullFunction<BlockBehaviour.Properties, B> blockFactory,
-            BlockEntityBuilder.BlockEntityFactory<E> blockEntityFactory
+            BlockEntityBuilder.BlockEntityFactory<E> blockEntityFactory,
+            boolean autoBuildItem
     ) {
-        BlockBuilder<B, ExtendedSignalsRegistrate> blockBuilder = block(this, name, blockFactory);
+        nation = nation.isBlank() ? "global" : nation;
+        assetType = assetType.isBlank() ? "generic" : assetType;
+
         BlockEntityBuilder<E, ExtendedSignalsRegistrate> blockEntityBuilder = blockEntity(this, name, blockEntityFactory);
-
-
-        blockBuilder.properties(p -> BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_BLOCK))
-                .blockstate(customBlockModelProvider("generic", "global", name))
-                .item()
-                .model(modelLocator("generic", "global", name))
-                .build();
-
+        BlockBuilder<B, ExtendedSignalsRegistrate> blockBuilder = block(this, "%s.%s".formatted(nation, name), blockFactory)
+                .properties(p -> BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_BLOCK))
+                .blockstate(customBlockModelProvider(assetType, nation, name));
+        if (autoBuildItem) {
+            blockBuilder.item()
+                    .model(modelLocator(assetType, nation, name))
+                    .build();
+        }
         blockEntityBuilder.validBlock(blockBuilder.asSupplier());
         blockBuilder.onRegisterAfter(blockEntityBuilder.getRegistryKey(), b -> b.setBlockEntityType(blockEntityBuilder.getEntry()));
 
         return new BlockBlockEntityCoBuilder<>(blockBuilder, blockEntityBuilder);
     }
 
-    public <B extends Block & IBlockWithBlockEntityType, E extends BlockEntity> BlockBlockEntityCoBuilder<B, E, ExtendedSignalsRegistrate> blockWithEntity(
+    public <B extends Block & IBlockWithBlockEntityType<E>, E extends BlockEntity> BlockBlockEntityCoBuilder<B, E, ExtendedSignalsRegistrate> blockWithEntity(
             String nation,
             String assetType,
             String name,
             NonNullFunction<BlockBehaviour.Properties, B> blockFactory,
             BlockEntityBuilder.BlockEntityFactory<E> blockEntityFactory
     ) {
-        BlockBuilder<B, ExtendedSignalsRegistrate> signalBlockBuilder = block(this, "%s.%s".formatted(nation, name), blockFactory);
-        BlockEntityBuilder<E, ExtendedSignalsRegistrate> blockEntityBuilder = blockEntity(this, name, blockEntityFactory);
-
-
-        signalBlockBuilder.properties(p -> BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_BLOCK))
-                .blockstate(customBlockModelProvider(assetType, nation, name))
-                .item()
-                .model(modelLocator(assetType, nation, name))
-                .build();
-
-        blockEntityBuilder.validBlock(signalBlockBuilder.asSupplier());
-        signalBlockBuilder.onRegisterAfter(blockEntityBuilder.getRegistryKey(), b -> b.setBlockEntityType(blockEntityBuilder.getEntry()));
-
-        return new BlockBlockEntityCoBuilder<>(signalBlockBuilder, blockEntityBuilder);
+        return blockWithEntityWithDefaultRenderer(nation, assetType, name, blockFactory, blockEntityFactory);
     }
 
-    public <B extends Block & IBlockWithBlockEntityType, E extends BlockEntity> BlockBlockEntityCoBuilder<B, E, ExtendedSignalsRegistrate> blockWithEntity(
+    public <B extends Block & IBlockWithBlockEntityType<E>, E extends BlockEntity> BlockBlockEntityCoBuilder<B, E, ExtendedSignalsRegistrate> blockWithEntity(
+            String name,
+            NonNullFunction<BlockBehaviour.Properties, B> blockFactory,
+            BlockEntityBuilder.BlockEntityFactory<E> blockEntityFactory
+    ) {
+        return blockWithEntity(name, "generic", "global", blockFactory, blockEntityFactory);
+    }
+
+    public <R extends BlockEntityRenderer<E>, B extends Block & IBlockWithBlockEntityType<E>, E extends BlockEntity> BlockBlockEntityCoBuilder<B, E, ExtendedSignalsRegistrate> blockWithEntity(
             String nation,
             String assetType,
             String name,
             NonNullFunction<BlockBehaviour.Properties, B> blockFactory,
             BlockEntityBuilder.BlockEntityFactory<E> blockEntityFactory,
-            NonNullSupplier<NonNullFunction<Context, BlockEntityRenderer<E>>> renderer
+            NonNullSupplier<NonNullFunction<Context, R>> renderer
     ) {
         return blockWithEntity(nation, assetType, name, blockFactory, blockEntityFactory)
-                .actOnRight(e -> e.renderer(() -> ctx -> renderer.get().apply(ctx)));
+                .actOnRight(e ->
+                        e.renderer(() -> ctx -> renderer.get().apply(ctx))
+                );
     }
 
-    public <B extends Block & IBlockWithBlockEntityType, E extends BlockEntity> BlockBlockEntityCoBuilder<B, E, ExtendedSignalsRegistrate> blockWithEntity(
+    public <B extends Block & IBlockWithBlockEntityType<E>, E extends BlockEntity> BlockBlockEntityCoBuilder<B, E, ExtendedSignalsRegistrate> blockWithEntityWithDefaultRenderer(
             String nation,
             String assetType,
             String name,
             NonNullFunction<BlockBehaviour.Properties, B> blockFactory,
-            BlockEntityBuilder.BlockEntityFactory<E> blockEntityFactory,
-            boolean defaultRenderer
+            BlockEntityBuilder.BlockEntityFactory<E> blockEntityFactory
     ) {
 
-        BlockBlockEntityCoBuilder<B, E, ExtendedSignalsRegistrate> builder = blockWithEntity(nation, assetType, name, blockFactory, blockEntityFactory);
-        if (defaultRenderer) {
-            builder.actOnRight(be -> be.renderer(() -> RendererGeneric::new));
-        }
+        BlockBlockEntityCoBuilder<B, E, ExtendedSignalsRegistrate> builder = blockWithEntity(nation, assetType, name, blockFactory, blockEntityFactory, true);
+        builder.actOnRight(be -> be.renderer(() -> RendererGeneric::new));
         return builder;
     }
 
-    public <S extends ISignalAspect> BlockBlockEntityCoBuilder<BlockSignal, BlockEntitySignal<S>, ExtendedSignalsRegistrate> blockSignal(
+    public <E extends BlockEntitySignal<S>, S extends ISignalAspect, R extends BlockEntityRenderer<E>> BlockBlockEntityCoBuilder<BlockSignal<E>, E, ExtendedSignalsRegistrate> blockSignal(
             String nation,
             String assetType,
             String name,
-            BlockEntityBuilder.BlockEntityFactory<BlockEntitySignal<S>> blockEntityFactory) {
+            BlockEntityBuilder.BlockEntityFactory<E> blockEntityFactory) {
         return blockSignal(
                 nation, assetType, name, blockEntityFactory, () -> RendererSignal::new
         );
     }
 
-    public <S extends ISignalAspect> BlockBlockEntityCoBuilder<BlockSignal, BlockEntitySignal<S>, ExtendedSignalsRegistrate> blockSignal(
+    public <E extends BlockEntitySignal<S>, S extends ISignalAspect, R extends BlockEntityRenderer<E>> BlockBlockEntityCoBuilder<BlockSignal<E>, E, ExtendedSignalsRegistrate> blockSignal(
             String nation,
             String assetType,
             String name,
-            BlockEntityBuilder.BlockEntityFactory<BlockEntitySignal<S>> blockEntityFactory,
-            NonNullSupplier<NonNullFunction<Context, BlockEntityRenderer<BlockEntitySignal<S>>>> renderer) {
-        return blockWithEntity(
+            BlockEntityBuilder.BlockEntityFactory<E> blockEntityFactory,
+            NonNullSupplier<NonNullFunction<Context, R>> renderer) {
+        return this.blockWithEntity(
                 nation, assetType, name, BlockSignal::new, blockEntityFactory, renderer
         );
     }
 
-    private static <T extends net.minecraft.world.level.block.Block> NonNullBiConsumer<DataGenContext<net.minecraft.world.level.block.Block, T>, RegistrateBlockstateProvider> customBlockModelProvider(final String assetType, final String nation, final String name) {
+    public <T extends net.minecraft.world.level.block.Block> NonNullBiConsumer<DataGenContext<net.minecraft.world.level.block.Block, T>, RegistrateBlockstateProvider> customBlockModelProvider(final String assetType, final String nation, final String name) {
         return (blockTDataGenContext, registrateBlockstateProvider) -> {
             //if (blockTDataGenContext.get() instanceof Sw45DegreeBlock) {
 
@@ -173,7 +171,7 @@ public class ExtendedSignalsRegistrate extends Registrate {
         };
     }
 
-    private static NonNullBiConsumer<DataGenContext<Item, BlockItem>, RegistrateItemModelProvider> modelLocator(String assetType, String nation, String name) {
+    public NonNullBiConsumer<DataGenContext<Item, BlockItem>, RegistrateItemModelProvider> modelLocator(String assetType, String nation, String name) {
         return (ctx, prov) -> {
             if (prov.existingFileHelper.exists(
                     prov.modLoc("item/" + "%s.%s".formatted(nation, name)), PackType.CLIENT_RESOURCES, ".json",

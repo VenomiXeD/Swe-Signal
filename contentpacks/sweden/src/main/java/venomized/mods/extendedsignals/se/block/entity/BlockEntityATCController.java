@@ -15,7 +15,7 @@ import venomized.mods.extendedsignals.se.create.tracks.SwedenEdgePoints;
 
 import java.util.List;
 
-public class BlockEntityATCController extends SmartBlockEntity implements TransformableBlockEntity, IEdgePointBlockEntity {
+public class BlockEntityATCController extends SmartBlockEntity implements TransformableBlockEntity, IEdgePointBlockEntity<ATCBalise> {
     public TrackTargetingBehaviour<ATCBalise> atcControllerPoint;
 
     public BlockEntityATCController(BlockEntityType<?> type, BlockPos pos, BlockState state) {
@@ -40,7 +40,7 @@ public class BlockEntityATCController extends SmartBlockEntity implements Transf
      * @return
      */
     @Override
-    public TrackTargetingBehaviour<?> getTrackTargetingBehavior() {
+    public TrackTargetingBehaviour<ATCBalise> getTrackTargetingBehavior() {
         return atcControllerPoint;
     }
 }

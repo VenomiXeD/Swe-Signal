@@ -7,8 +7,9 @@ import net.minecraft.world.level.block.state.BlockState;
 import org.jetbrains.annotations.Nullable;
 import venomized.mods.extendedsignals.core.block.BlockWithEntityWrapper;
 import venomized.mods.extendedsignals.core.block.CoreBlocks;
+import venomized.mods.extendedsignals.core.block.entity.railway.BlockEntityEdgePointTrainPathObserver;
 
-public class BlockPathTrainDetector extends BlockWithEntityWrapper {
+public class BlockPathTrainDetector extends BlockWithEntityWrapper<BlockEntityEdgePointTrainPathObserver> {
     /**
      * @param pProperties
      */

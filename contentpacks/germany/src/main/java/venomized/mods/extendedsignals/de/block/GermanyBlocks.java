@@ -115,31 +115,30 @@ public final class GermanyBlocks {
     }
 
     public static final class SignBlocks {
-        public static BlockBlockEntityCoEntry<BlockModelled, BlockEntityLf6> LF_6 = registrate().blockWithEntity("de", "signs", "lf_6", BlockModelled::new, BlockEntityLf6::new, true)
-                .actOnRight(be -> be.renderer(() -> RendererLf::new))
+        public static BlockBlockEntityCoEntry<BlockModelled<BlockEntityLf6>, BlockEntityLf6> LF_6 = registrate()
+                .blockWithEntity("de", "signs", "lf_6", BlockModelled::new, BlockEntityLf6::new, () -> RendererLf::new)
                 .register();
-        public static BlockBlockEntityCoEntry<BlockModelled, BlockEntityLf7> LF_7 = registrate().blockWithEntity("de", "signs", "lf_7", BlockModelled::new, BlockEntityLf7::new, true)
-                .actOnRight(be -> be.renderer(() -> RendererLf::new))
+        public static BlockBlockEntityCoEntry<BlockModelled<BlockEntityLf7>, BlockEntityLf7> LF_7 = registrate().blockWithEntity("de", "signs", "lf_7", BlockModelled::new, BlockEntityLf7::new, () -> RendererLf::new)
                 .register();
-        public static BlockBlockEntityCoEntry<BlockModelled, BlockEntityModelled> NE_1 = registrate().blockWithEntity("de", "signs", "ne_1", BlockModelled::new, BlockEntityModelled::new, true)
+        public static BlockBlockEntityCoEntry<BlockModelled<BlockEntityModelled>, BlockEntityModelled> NE_1 = registrate().blockWithEntityWithDefaultRenderer("de", "signs", "ne_1", BlockModelled::new, BlockEntityModelled::new)
                 .actOnLeft(b -> b.lang("Auxiliary Sign [Ne 1]"))
                 .register();
-        public static BlockBlockEntityCoEntry<BlockModelled, BlockEntityNe2> NE_2 = registrate().blockWithEntity("de", "signs", "ne_2_west", BlockModelled::new, BlockEntityNe2::new, true)
+        public static BlockBlockEntityCoEntry<BlockModelled<BlockEntityNe2>, BlockEntityNe2> NE_2 = registrate().blockWithEntityWithDefaultRenderer("de", "signs", "ne_2_west", BlockModelled::new, BlockEntityNe2::new)
                 .actOnLeft(b -> b.lang("Auxiliary Sign [Ne 2]"))
                 .register();
-        public static BlockBlockEntityCoEntry<BlockModelled, BlockEntityNe2Small> NE_2_SMALL = registrate().blockWithEntity("de", "signs", "ne_2_small_west", BlockModelled::new, BlockEntityNe2Small::new, true)
+        public static BlockBlockEntityCoEntry<BlockModelled<BlockEntityNe2Small>, BlockEntityNe2Small> NE_2_SMALL = registrate().blockWithEntityWithDefaultRenderer("de", "signs", "ne_2_small_west", BlockModelled::new, BlockEntityNe2Small::new)
                 .actOnLeft(b -> b.lang("Auxiliary Sign [Ne 2, Small]"))
                 .register();
-        public static BlockBlockEntityCoEntry<BlockModelled, BlockEntityNe3> NE_3 = registrate().blockWithEntity("de", "signs", "ne_3", BlockModelled::new, BlockEntityNe3::new, true)
+        public static BlockBlockEntityCoEntry<BlockModelled<BlockEntityNe3>, BlockEntityNe3> NE_3 = registrate().blockWithEntityWithDefaultRenderer("de", "signs", "ne_3", BlockModelled::new, BlockEntityNe3::new)
                 .actOnLeft(b -> b.lang("Auxiliary Sign [Ne 3]"))
                 .register();
-        public static BlockBlockEntityCoEntry<BlockModelled, BlockEntityModelled> NE_4 = registrate().blockWithEntity("de", "signs", "ne_4_west", BlockModelled::new, BlockEntityModelled::new, true)
+        public static BlockBlockEntityCoEntry<BlockModelled<BlockEntityModelled>, BlockEntityModelled> NE_4 = registrate().blockWithEntityWithDefaultRenderer("de", "signs", "ne_4_west", BlockModelled::new, BlockEntityModelled::new)
                 .actOnLeft(b -> b.lang("Auxiliary Sign [Ne 4]"))
                 .register();
-        public static BlockBlockEntityCoEntry<BlockModelled, BlockEntityNe5> NE_5 = registrate().blockWithEntity("de", "signs", "ne_5_west", BlockModelled::new, BlockEntityNe5::new, true)
+        public static BlockBlockEntityCoEntry<BlockModelled<BlockEntityNe5>, BlockEntityNe5> NE_5 = registrate().blockWithEntityWithDefaultRenderer("de", "signs", "ne_5_west", BlockModelled::new, BlockEntityNe5::new)
                 .actOnLeft(b -> b.lang("Auxiliary Sign [Ne 5]"))
                 .register();
-        public static BlockBlockEntityCoEntry<BlockModelled, BlockEntityNe5Small> NE_5_SMALL = registrate().blockWithEntity("de", "signs", "ne_5_small_west", BlockModelled::new, BlockEntityNe5Small::new, true)
+        public static BlockBlockEntityCoEntry<BlockModelled<BlockEntityNe5Small>, BlockEntityNe5Small> NE_5_SMALL = registrate().blockWithEntityWithDefaultRenderer("de", "signs", "ne_5_small_west", BlockModelled::new, BlockEntityNe5Small::new)
                 .actOnLeft(b -> b.lang("Auxiliary Sign [Ne 5, Small]"))
                 .register();
 
@@ -156,7 +155,7 @@ public final class GermanyBlocks {
             .actOnLeft(b -> b.lang("Railway Crossing Light"))
             .register();
 
-    public static BlockBlockEntityCoEntry<BlockModelled, BlockEntityCrossbuck> CROSSBUCKS = registrate().blockWithEntity("de", "crossings", "crossbuck", BlockModelled::new, BlockEntityCrossbuck::new, true)
+    public static BlockBlockEntityCoEntry<BlockModelled, BlockEntityCrossbuck> CROSSBUCKS = registrate().blockWithEntityWithDefaultRenderer("de", "crossings", "crossbuck", BlockModelled::new, BlockEntityCrossbuck::new, true)
             .actOnLeft(b -> b.lang("Crossbucks"))
             .register();
 

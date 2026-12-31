@@ -19,7 +19,7 @@ public final class HungaryBlocks {
         return ExtendedSignalsHungary.REGISTRATE.get();
     }
 
-    public static final BlockBlockEntityCoEntry<BlockModelled, BlockEntityDistantSignalIndicator> MAIN_SIGNAL_INDICATOR = registrate().blockWithEntity("hu", "signs", "distant_signal_indicator", BlockModelled::new, BlockEntityDistantSignalIndicator::new, true)
+    public static final BlockBlockEntityCoEntry<BlockModelled, BlockEntityDistantSignalIndicator> MAIN_SIGNAL_INDICATOR = registrate().blockWithEntityWithDefaultRenderer("hu", "signs", "distant_signal_indicator", BlockModelled::new, BlockEntityDistantSignalIndicator::new, true)
             .actOnLeft(b -> b.lang("Distant Signal Indicator"))
             .register();
 

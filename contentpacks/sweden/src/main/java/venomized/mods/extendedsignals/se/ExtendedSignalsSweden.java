@@ -22,19 +22,20 @@ public class ExtendedSignalsSweden {
     public static final String MOD_ID = "extended_signals_se";
     public static final NonNullSupplier<ExtendedSignalsRegistrate> REGISTRATE = NonNullSupplier.lazy(() -> ExtendedSignalsRegistrate.create(MOD_ID));
 
-    public static final RegistryEntry<CreativeModeTab, ?> CREATIVE_TAB = REGISTRATE.get()
+    public static final RegistryEntry<CreativeModeTab, CreativeModeTab> CREATIVE_TAB = REGISTRATE.get()
             .defaultCreativeTab(MOD_ID, builder -> builder.icon(() -> new ItemStack(SwedenBlocks.SIGNAL_MAIN_2_MODERN.left().asItem())))
             .register();
 
     public ExtendedSignalsSweden(ModContainer mod) {
         IEventBus bus = mod.getEventBus();
-        bus.register(ExtendedSignalsSweden.class);
 
         SwedenBlocks.init();
         SwedenItems.init();
         SwedenBlockEntities.init();
 
         SwedenSounds.init(bus);
+
+        bus.register(ExtendedSignalsSweden.class);
     }
 
     public static ResourceLocation res(String path) {

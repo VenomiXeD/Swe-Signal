@@ -1,4 +1,4 @@
-package venomized.mods.extendedsignals.pl.blockentity.signs;
+package venomized.mods.extendedsignals.pl.block.entity.signs;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.entity.BlockEntityType;

@@ -31,23 +31,23 @@ public final class CoreBlocks {
             .actOnLeft(b -> b
                     .properties(p -> BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_BLOCK))
                     .lang("Distant/Repeater Signal")
-                    .item(TrackTargetingBlockItem.ofType(CoreEdgePoints.REPEATER)).build()
+                    .item(TrackTargetingBlockItem.ofType(CoreEdgePoints.REPEATER))
+                    .build()
             )
             .register();
 
     public static final BlockBlockEntityCoEntry<BlockPathTrainDetector, BlockEntityEdgePointTrainPathObserver> PATH_TRAIN_DETECTOR = registrate()
-            .blockWithEntity("train_path_detector", BlockPathTrainDetector::new, BlockEntityEdgePointTrainPathObserver::new)
+            .blockWithEntity("train_path_detector", "", "", BlockPathTrainDetector::new, BlockEntityEdgePointTrainPathObserver::new, false)
             .actOnLeft(b -> b
                     .lang("Train Scout Observer")
-                    .properties(p -> BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_BLOCK))
                     .item(TrackTargetingBlockItem.ofType(CoreEdgePoints.PATH_TRAIN_DETECTOR))
-                    .build())
+                    .build()
+            )
             .register();
 
     public static final BlockBlockEntityCoEntry<BlockPathIdentifier, BlockEntityEdgePointPathIdentifier> PATH_IDENTIFIER = registrate()
-            .blockWithEntity("path_identifier", BlockPathIdentifier::new, BlockEntityEdgePointPathIdentifier::new)
+            .blockWithEntity("path_identifier", "", "", BlockPathIdentifier::new, BlockEntityEdgePointPathIdentifier::new, false)
             .actOnLeft(b -> b
-                    .properties(p -> BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_BLOCK))
                     .lang("Path Label Identifier")
                     .blockstate((ctx, prov) -> {
                         prov.simpleBlock(ctx.get(), new ModelFile.UncheckedModelFile("iron_block"));
@@ -68,7 +68,10 @@ public final class CoreBlocks {
     public static final BlockBlockEntityCoEntry<BlockSpeedModifier, BlockEntityEdgePointSpeedModifier> SPEED_MODIFIER = registrate()
             .blockWithEntity("speed_modifier", BlockSpeedModifier::new, BlockEntityEdgePointSpeedModifier::new)
             .actOnRight(b -> b.renderer(() -> RendererTrackEdgePointOverlay.partialModel(() -> CoreModels.OVERLAY_MODIFIER)))
-            .actOnLeft(b -> b.item(TrackTargetingBlockItem.ofType(CoreEdgePoints.SPEED_MODIFIER)).build())
+            .actOnLeft(b -> b
+                    .item(TrackTargetingBlockItem.ofType(CoreEdgePoints.SPEED_MODIFIER))
+                    .lang("Track Speed Programmer")
+                    .build())
             .register();
 
     public static ExtendedSignalsRegistrate registrate() {

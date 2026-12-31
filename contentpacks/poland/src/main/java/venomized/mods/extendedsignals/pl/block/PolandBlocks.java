@@ -1,20 +1,21 @@
-package venomized.mods.extendedsignals.pl.block.signals;
+package venomized.mods.extendedsignals.pl.block;
 
 import venomized.mods.extendedsignals.core.block.BlockModelled;
 import venomized.mods.extendedsignals.core.block.BlockSignal;
+import venomized.mods.extendedsignals.core.block.entity.BlockEntityModelled;
 import venomized.mods.extendedsignals.core.blockentity.BlockEntityModelled;
 import venomized.mods.extendedsignals.core.block.entity.BlockEntitySignal;
 import venomized.mods.extendedsignals.core.registry.BlockBlockEntityCoEntry;
 import venomized.mods.extendedsignals.core.signalling.IMainSignalAspect;
 import venomized.mods.extendedsignals.pl.ExtendedSignalsPoland;
 import venomized.mods.extendedsignals.pl.blockentity.signals.BlockEntityDistant1Signal;
-import venomized.mods.extendedsignals.pl.blockentity.signs.BlockEntityW9End;
-import venomized.mods.extendedsignals.pl.blockentity.signs.BlockEntityW9Start;
-import venomized.mods.extendedsignals.pl.blockentity.signs.BlockEntityW14End;
-import venomized.mods.extendedsignals.pl.blockentity.signs.BlockEntityW8;
-import venomized.mods.extendedsignals.pl.blockentity.signs.BlockEntityD6;
-import venomized.mods.extendedsignals.pl.blockentity.signs.BlockEntityW27A;
-import venomized.mods.extendedsignals.pl.blockentity.signs.BlockEntityW11;
+import venomized.mods.extendedsignals.pl.block.entity.signs.BlockEntityW9End;
+import venomized.mods.extendedsignals.pl.block.entity.signs.BlockEntityW9Start;
+import venomized.mods.extendedsignals.pl.block.entity.signs.BlockEntityW14End;
+import venomized.mods.extendedsignals.pl.block.entity.signs.BlockEntityW8;
+import venomized.mods.extendedsignals.pl.block.entity.signs.BlockEntityD6;
+import venomized.mods.extendedsignals.pl.block.entity.signs.BlockEntityW27A;
+import venomized.mods.extendedsignals.pl.block.entity.signs.BlockEntityW11;
 import venomized.mods.extendedsignals.pl.block.entity.signals.BlockEntityDistant2Signal;
 import venomized.mods.extendedsignals.pl.block.entity.signals.BlockEntitySemiAuto5Signal;
 import venomized.mods.extendedsignals.pl.blockentity.signals.BlockEntityRepeaterSignal;
@@ -28,7 +29,7 @@ import venomized.mods.extendedsignals.pl.client.blockentityrenderer.RendererPola
 
 public class PolandBlocks {
     public static final BlockBlockEntityCoEntry<BlockModelled, BlockEntityW9End> W9_END = ExtendedSignalsPoland.REGISTRATE.get()
-            .blockWithBlockEntityAttached(
+            .blockWithEntity(
                     "pl",
                     "signs",
                     "w9_end",
@@ -39,7 +40,7 @@ public class PolandBlocks {
             .register();
 
     public static final BlockBlockEntityCoEntry<BlockModelled, BlockEntityW9Start> W9_START = ExtendedSignalsPoland.REGISTRATE.get()
-            .blockWithBlockEntityAttached(
+            .blockWithEntity(
                     "pl",
                     "signs",
                     "w9_start",
@@ -50,7 +51,7 @@ public class PolandBlocks {
             .register();
 
     public static final BlockBlockEntityCoEntry<BlockModelled, BlockEntityW9Start> W14_START = ExtendedSignalsPoland.REGISTRATE.get()
-            .blockWithBlockEntityAttached(
+            .blockWithEntity(
                     "pl",
                     "signs",
                     "w14_start",
@@ -61,7 +62,7 @@ public class PolandBlocks {
             .register();
 
     public static final BlockBlockEntityCoEntry<BlockModelled, BlockEntityW14End> W14_END = ExtendedSignalsPoland.REGISTRATE.get()
-            .blockWithBlockEntityAttached(
+            .blockWithEntity(
                     "pl",
                     "signs",
                     "w14_end",
@@ -72,7 +73,7 @@ public class PolandBlocks {
             .register();
 
     public static final BlockBlockEntityCoEntry<BlockModelled, BlockEntityW11> W11 = ExtendedSignalsPoland.REGISTRATE.get()
-            .blockWithBlockEntityAttached(
+            .blockWithEntity(
                     "pl",
                     "signs",
                     "w11",
@@ -83,7 +84,7 @@ public class PolandBlocks {
             .register();
 
     public static final BlockBlockEntityCoEntry<BlockModelled, BlockEntityW27A> W27A = ExtendedSignalsPoland.REGISTRATE.get()
-            .blockWithBlockEntityAttached(
+            .blockWithEntity(
                     "pl",
                     "signs",
                     "w27a",
@@ -94,7 +95,7 @@ public class PolandBlocks {
             .register();
 
     public static final BlockBlockEntityCoEntry<BlockModelled, BlockEntityW8> W8 = ExtendedSignalsPoland.REGISTRATE.get()
-            .blockWithBlockEntityAttached(
+            .blockWithEntity(
                     "pl",
                     "signs",
                     "w8",
@@ -104,8 +105,8 @@ public class PolandBlocks {
             .actOnRight(builder -> builder.renderer(() -> RendererW8::new))
             .register();
 
-    public static final BlockBlockEntityCoEntry<BlockModelled, BlockEntityD6> D6 = ExtendedSignalsPoland.REGISTRATE.get()
-            .blockWithBlockEntityAttached(
+    public static final BlockBlockEntityCoEntry<BlockModelled<BlockEntityD6>, BlockEntityD6> D6 = ExtendedSignalsPoland.REGISTRATE.get()
+            .blockWithEntity(
                     "pl",
                     "signs",
                     "d6",
@@ -115,8 +116,8 @@ public class PolandBlocks {
             .actOnRight(builder -> builder.renderer(() -> RendererD6::new))
             .register();
 
-    public static final BlockBlockEntityCoEntry<BlockModelled, BlockEntityModelled> W1 = ExtendedSignalsPoland.REGISTRATE.get()
-            .blockWithBlockEntityAttached(
+    public static final BlockBlockEntityCoEntry<BlockModelled<BlockEntityModelled>, BlockEntityModelled> W1 = ExtendedSignalsPoland.REGISTRATE.get()
+            .blockWithEntity(
                     "pl",
                     "signs",
                     "w1",
@@ -126,7 +127,7 @@ public class PolandBlocks {
             .actOnRight(builder -> builder.renderer(() -> RendererGeneric::new))
             .register();
 
-    public static final BlockBlockEntityCoEntry<BlockSignal, BlockEntitySignal<IMainSignalAspect>> SEMI_AUTO_5L_SIGNAL = ExtendedSignalsPoland.REGISTRATE.get()
+    public static final BlockBlockEntityCoEntry<BlockSignal<BlockEntitySignal<IMainSignalAspect>>, BlockEntitySignal<IMainSignalAspect>> SEMI_AUTO_5L_SIGNAL = ExtendedSignalsPoland.REGISTRATE.get()
             .blockSignal(
                     "pl",
                     "signals",
@@ -141,7 +142,7 @@ public class PolandBlocks {
                     "pl",
                     "signals",
                     "distant_1_signal",
-                    BlockEntityDistant1Signal::new
+                    BlockEntitySignal::new
             )
             .register();
     public static final BlockBlockEntityCoEntry<BlockSignal, BlockEntitySignal<IMainSignalAspect>> DISTANT_2_SIGNAL = ExtendedSignalsPoland.REGISTRATE.get()

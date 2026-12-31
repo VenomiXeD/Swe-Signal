@@ -8,7 +8,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import venomized.mods.extendedsignals.core.block.railway.BlockCrossingObject;
 import venomized.mods.extendedsignals.se.block.entity.crossing.BlockEntityCrossingGate;
 
-public class BlockCrossingGate extends BlockCrossingObject {
+public class BlockCrossingGate extends BlockCrossingObject<BlockEntityCrossingGate> {
     public BlockCrossingGate(Properties properties) {
         super(properties);
     }

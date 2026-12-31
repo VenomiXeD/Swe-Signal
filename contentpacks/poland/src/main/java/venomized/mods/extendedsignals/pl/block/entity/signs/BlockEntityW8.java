@@ -1,4 +1,4 @@
-package venomized.mods.extendedsignals.pl.blockentity.signs;
+package venomized.mods.extendedsignals.pl.block.entity.signs;
 
 import dev.engine_room.flywheel.lib.model.baked.PartialModel;
 import net.minecraft.core.BlockPos;
@@ -6,6 +6,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import org.joml.Vector3f;
+import venomized.mods.extendedsignals.core.block.entity.BlockEntitySingleTextModel;
 import venomized.mods.extendedsignals.core.blockentity.BlockEntitySingleTextModel;
 import venomized.mods.extendedsignals.core.blockentity.VariantData;
 import venomized.mods.extendedsignals.pl.client.PolandModels;
