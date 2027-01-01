@@ -49,6 +49,7 @@ public abstract class MixinTrain implements ITrainDoorData, ITrain {
     @Unique
     private List<PassedEdgePoint> extendedSignals$passedEdgePoints;
 
+    @Unique
     private Map<String, ISpeedCondition> extendedSignals$passedSpeedConditions;
 
     /**
@@ -85,7 +86,7 @@ public abstract class MixinTrain implements ITrainDoorData, ITrain {
 
     @Unique
     private void extendedSignals$onSpeedChanged(double oldValue, double newValue) {
-        if (oldValue == 0) {
+        if (oldValue == 0 || newValue == 0) {
             extendedSignals$advancedSignalScout.setSignalScoutCooldown(0);
         }
         ClientBoundMiscTrainDataPacket.broadcastTrainUpdate(this, false);
