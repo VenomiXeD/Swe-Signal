@@ -4,12 +4,17 @@ import com.simibubi.create.content.trains.entity.Navigation;
 import com.simibubi.create.content.trains.entity.Train;
 import com.simibubi.create.content.trains.graph.TrackEdge;
 import com.simibubi.create.content.trains.graph.TrackNode;
+import net.createmod.catnip.data.Pair;
 import org.jetbrains.annotations.NotNull;
-import venomized.mods.extendedsignals.core.create.NavigationDistanceValuesSnapshot;
+import venomized.mods.extendedsignals.core.trains.NavigationDistanceValuesSnapshot;
+
+import java.util.UUID;
 
 public interface INavigation {
     @NotNull
     NavigationDistanceValuesSnapshot extendedSignals$postSignalScoutCapturedValues();
+
+    Pair<UUID, Boolean> extendedSignals$waitingAtPoint();
 
     double extendedSignals$speedMod();
 

@@ -2,7 +2,7 @@ package venomized.mods.extendedsignals.nl.client.renderer;
 
 import com.mojang.math.Axis;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
-import venomized.mods.extendedsignals.core.blockentity.BlockEntityCrossingGate;
+import venomized.mods.extendedsignals.core.block.entity.BlockEntityCrossingGate;
 import venomized.mods.extendedsignals.core.client.blockentityrenderer.RendererCrossingGate;
 
 public class RendererGate<T extends BlockEntityCrossingGate> extends RendererCrossingGate<T> {

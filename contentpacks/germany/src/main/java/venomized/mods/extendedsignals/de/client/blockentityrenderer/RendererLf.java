@@ -2,7 +2,7 @@ package venomized.mods.extendedsignals.de.client.blockentityrenderer;
 
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import org.apache.commons.lang3.math.NumberUtils;
-import venomized.mods.extendedsignals.core.blockentity.BlockEntitySingleTextModel;
+import venomized.mods.extendedsignals.core.block.entity.BlockEntitySingleTextModel;
 import venomized.mods.extendedsignals.core.client.blockentityrenderer.RendererGeneric;
 import venomized.mods.extendedsignals.de.ExtendedSignalsGermany;
 

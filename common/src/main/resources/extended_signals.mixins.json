@@ -8,6 +8,7 @@
     "AccessorNavigation",
     "AccessorSignalEdgeGroup",
     "AccessorTrackGraph",
+    "MixinAbstractContraptionEntity",
     "MixinBlockBreakingMovementBehaviour",
     "MixinCarriage",
     "MixinEdgePointStorage",
@@ -18,15 +19,17 @@
     "MixinSignalBlockEntity",
     "MixinSignalBoundary",
     "MixinSignalEdgeGroup",
+    "MixinSignalPropagator",
     "MixinSlidingDoorMovementBehavior",
+    "MixinTrackEdgePoint",
     "MixinTrain",
     "MixinTravellingPoint"
   ],
   "client": [
-    "MixinTrainMapManager",
     "client.MixinCarriageSounds",
     "client.MixinSignalVisual",
-    "client.MixinSoundEngine"
+    "client.MixinSoundEngine",
+    "client.MixinTrainMapManager"
   ],
   "minVersion": "0.8",
   "mixinextras": {

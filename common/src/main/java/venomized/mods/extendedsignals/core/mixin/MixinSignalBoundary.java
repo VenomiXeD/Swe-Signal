@@ -2,7 +2,6 @@ package venomized.mods.extendedsignals.core.mixin;
 
 import com.llamalad7.mixinextras.sugar.Local;
 import com.simibubi.create.Create;
-import com.simibubi.create.content.trains.entity.Train;
 import com.simibubi.create.content.trains.entity.TravellingPoint;
 import com.simibubi.create.content.trains.graph.DimensionPalette;
 import com.simibubi.create.content.trains.graph.TrackEdge;
@@ -15,11 +14,11 @@ import com.simibubi.create.content.trains.signal.TrackEdgePoint;
 import net.createmod.catnip.data.Couple;
 import net.createmod.catnip.data.Iterate;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.chat.Component;
+import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.network.PacketDistributor;
 import org.spongepowered.asm.mixin.Debug;
@@ -31,16 +30,16 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import venomized.mods.extendedsignals.core.ExtendedSignals;
 import venomized.mods.extendedsignals.core.ExtendedSignalsConfig;
-import venomized.mods.extendedsignals.core.create.tracks.CollectedEdgePoint;
-import venomized.mods.extendedsignals.core.create.tracks.ISignalStateEvaluator;
-import venomized.mods.extendedsignals.core.create.tracks.InterlockingManager;
-import venomized.mods.extendedsignals.core.create.tracks.points.ISignal;
-import venomized.mods.extendedsignals.core.create.tracks.points.ITrainSpeedModifier;
-import venomized.mods.extendedsignals.core.network.packets.ClientBoundUpdateMainSignalEdgePointTagPacket;
+import venomized.mods.extendedsignals.core.api.ITrain;
+import venomized.mods.extendedsignals.core.model.rule.ISignalScoutContext;
+import venomized.mods.extendedsignals.core.trains.tracks.ISignalStateEvaluator;
+import venomized.mods.extendedsignals.core.trains.tracks.InterlockingManager;
+import venomized.mods.extendedsignals.core.trains.tracks.points.ISignal;
+import venomized.mods.extendedsignals.core.trains.tracks.points.ITrainSpeedModifier;
+import venomized.mods.extendedsignals.core.network.packets.edgepoints.DualBoundSyncISignalEdgePointExtraData;
 import venomized.mods.extendedsignals.core.signalling.SignalStateNode;
 import venomized.mods.extendedsignals.core.util.TrainHelp;
 
-import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 
@@ -56,6 +55,17 @@ public abstract class MixinSignalBoundary extends TrackEdgePoint implements ISig
     }
 
     @Unique
+    private boolean extendedSignals$biDirectionalSingleTrackSignal;
+    @Unique
+    private boolean extendedSignals$trafficFlowDirection;
+
+    @Unique
+    private Couple<Double> extendedSignals$waitingDistance;
+
+
+    @Unique
+    private Couple<String> extendedSignals$signalLabelIdentifier;
+    @Unique
     private Couple<SignalStateNode> extendedSignals$blockSignalState;
     @Unique
     private Couple<UUID> extendedSignals$nextSignalBoundaryEdgePointId;
@@ -67,6 +77,14 @@ public abstract class MixinSignalBoundary extends TrackEdgePoint implements ISig
     // private Couple<SignalBlockEntity.SignalState> extendedSignals$previousCachedState;
     @Unique
     private Couple<Boolean> extendedSignals$frontPassed;
+    @Unique
+    private Couple<Integer> extendedSignals$reversionDelay;
+    /**
+     * Prevents the signal from setting itself to stop when in block mode and flickering between proceed and stop
+     * due to train pinging the signal meanwhile the block signal logic reads it at stop
+     */
+    @Unique
+    private Couple<Integer> extendedSignals$ticksUntilFallbackAutoBlockMode;
     @Unique
     private Couple<Boolean> extendedSignals$blockSignalMarkedProceed;
     @Shadow
@@ -107,15 +125,18 @@ public abstract class MixinSignalBoundary extends TrackEdgePoint implements ISig
         extendedSignals$blockSignalState = Couple.create(SignalStateNode::EMPTY);
         extendedSignals$blockSignalModeEnabled = Couple.create(() -> false);
         // extendedSignals$stateRemapperIDs = Couple.create(SignalStateRemapper.NONE.getId(), SignalStateRemapper.NONE.getId());
+        extendedSignals$signalLabelIdentifier = Couple.create(String::new);
+        extendedSignals$ticksUntilFallbackAutoBlockMode = Couple.create(() -> 0);
+        extendedSignals$reversionDelay = Couple.create(() -> 0);
+        extendedSignals$waitingDistance = Couple.create(() -> 0d);
     }
 
     /**
-     * @param primary
-     * @param node
+     * @param direction
      * @return
      */
     @Override
-    public boolean facingDirections(boolean primary, TrackNode node) {
+    public boolean aligned(boolean direction) {
         //return extendedSignals$clientFacingDirections.get(primary);
         return true;
     }
@@ -126,34 +147,41 @@ public abstract class MixinSignalBoundary extends TrackEdgePoint implements ISig
      * @return
      */
     @Override
-    public SignalStateNode evaluateSignalState(Direction.AxisDirection direction, SignalStateNode upcomingSignal, Train train) {
-        boolean primary = direction == Direction.AxisDirection.POSITIVE;
-        if (extendedSignals$blockSignalModeEnabled.get(primary)) {
-            return extendedSignals$blockSignalState.get(primary);
+    public SignalStateNode evaluateSignalState(boolean direction, SignalStateNode upcomingSignal, ITrain train) {
+        if (extendedSignals$blockSignalModeEnabled.get(direction) && extendedSignals$ticksUntilFallbackAutoBlockMode.get(direction) <= 0) {
+            return extendedSignals$blockSignalState.get(direction);
         }
-        SignalEdgeGroup entering = Create.RAILWAYS.signalEdgeGroups.get(groups.get(primary));
-        if (isForcedRed(primary))
-            return ExtendedSignals.serverNetworkCache().getSignalState(id, primary).setJourneyPermitted(false);
+        SignalEdgeGroup entering = Create.RAILWAYS.signalEdgeGroups.get(groups.get(direction));
+        if (isForcedRed(direction))
+            return ExtendedSignals.serverNetworkCache().getSignalState(id, direction).setJourneyPermitted(false);
         if (InterlockingManager.trainOwnsGroupIntersecting(train, entering) == InterlockingManager.ReservationResult.CONFLICT)
-            return ExtendedSignals.serverNetworkCache().getSignalState(id, primary).setJourneyPermitted(false);
+            return ExtendedSignals.serverNetworkCache().getSignalState(id, direction).setJourneyPermitted(false);
 
-        return ExtendedSignals.serverNetworkCache().getSignalState(id, primary).setJourneyPermitted(true);
+        return ExtendedSignals.serverNetworkCache().getSignalState(id, direction).setJourneyPermitted(true);
     }
 
     @Inject(method = "write(Lnet/minecraft/network/FriendlyByteBuf;Lcom/simibubi/create/content/trains/graph/DimensionPalette;)V", at = @At("TAIL"))
     public void extendedSignals$networkWrite(FriendlyByteBuf buffer, DimensionPalette dimensions, CallbackInfo ci) {
-        for (int i = 1; i <= 2; i++)
+        for (int i = 1; i <= 2; i++) {
             buffer.writeBoolean(extendedSignals$isMainSignal.get(i == 1));
-        for (int i = 1; i <= 2; i++)
+            buffer.writeBoolean(extendedSignals$blockSignalModeEnabled.get(i == 1));
             buffer.writeBoolean(blockEntities.get(i == 1).isEmpty());
+            buffer.writeInt(extendedSignals$reversionDelay.get(i == 1));
+            buffer.writeDouble(extendedSignals$waitingDistance.get(i == 1));
+            buffer.writeUtf(extendedSignals$signalLabelIdentifier.get(i == 1));
+        }
     }
 
     @Inject(method = "read(Lnet/minecraft/network/FriendlyByteBuf;Lcom/simibubi/create/content/trains/graph/DimensionPalette;)V", at = @At("TAIL"))
     public void extendedSignals$networkRead(FriendlyByteBuf buffer, DimensionPalette dimensions, CallbackInfo ci) {
-        for (int i = 1; i <= 2; i++)
+        for (int i = 1; i <= 2; i++) {
             extendedSignals$isMainSignal.set(i == 1, buffer.readBoolean());
-        for (int i = 1; i <= 2; i++)
+            extendedSignals$blockSignalModeEnabled.set(i == 1, buffer.readBoolean());
             extendedSignals$clientFacingDirections.set(i == 1, buffer.readBoolean());
+            extendedSignals$reversionDelay.set(i == 1, buffer.readInt());
+            extendedSignals$waitingDistance.set(i == 1, buffer.readDouble());
+            extendedSignals$signalLabelIdentifier.set(i == 1, buffer.readUtf());
+        }
     }
 
 
@@ -179,6 +207,9 @@ public abstract class MixinSignalBoundary extends TrackEdgePoint implements ISig
                 extendedSignals$nextSignalBoundaryEdgePointId.set(side, nbt.getUUID("next_signal_id" + (side ? "0" : "1")));
             extendedSignals$nextSignalBoundaryEdgePointFront.set(side, nbt.getBoolean("next_signal_front" + (side ? "0" : "1")));
             extendedSignals$blockSignalModeEnabled.set(side, nbt.getBoolean("block_signal_mode" + (side ? "0" : "1")));
+            extendedSignals$signalLabelIdentifier.set(side, nbt.getString("signal_label" + (side ? "0" : "1")));
+            extendedSignals$reversionDelay.set(side, nbt.contains("reversion_delay" + (side ? "0" : "1")) ? nbt.getInt("reversion_delay" + (side ? "0" : "1")) : -1);
+            extendedSignals$waitingDistance.set(side, nbt.contains("waiting_distance" + (side ? "0" : "1")) ? nbt.getDouble("waiting_distance" + (side ? "0" : "1")) : -1);
         }
     }
 
@@ -193,6 +224,9 @@ public abstract class MixinSignalBoundary extends TrackEdgePoint implements ISig
             nbt.putBoolean("next_signal_front" + (side ? "0" : "1"), extendedSignals$nextSignalBoundaryEdgePointFront.get(side));
 
             nbt.putBoolean("block_signal_mode" + (side ? "0" : "1"), extendedSignals$blockSignalModeEnabled.get(side));
+            nbt.putString("signal_label" + (side ? "0" : "1"), extendedSignals$signalLabelIdentifier.get(side));
+            nbt.putInt("reversion_delay" + (side ? "0" : "1"), extendedSignals$reversionDelay.get(side));
+            nbt.putDouble("waiting_distance" + (side ? "0" : "1"), extendedSignals$waitingDistance.get(side));
         }
     }
 
@@ -251,31 +285,30 @@ public abstract class MixinSignalBoundary extends TrackEdgePoint implements ISig
     }
 
     /**
+     * @param level
      * @param front
      * @param mainSignal
      */
     @Override
-    public void setMainSignal(boolean front, boolean mainSignal) {
-        if (extendedSignals$isMainSignal.get(front) == mainSignal) {
-            return;
-        }
-
+    public void setMainSignal(LevelAccessor level, boolean front, boolean mainSignal) {
         extendedSignals$isMainSignal.set(front, mainSignal);
-        PacketDistributor.sendToAllPlayers(
-                new ClientBoundUpdateMainSignalEdgePointTagPacket(
-                        getType().getId(), getId(), front, mainSignal
-                )
-        );
+        extendedSignals$resyncExtraData(level, front);
     }
 
     /**
+     * @param level
      * @param front
      * @param blockSignalMode
      */
     @Override
-    public void setBlockSignalMode(boolean front, boolean blockSignalMode) {
+    public void setBlockSignalMode(LevelAccessor level, boolean front, boolean blockSignalMode) {
+        if (!blockSignalMode)
+            ExtendedSignals.sidedNetwork(level).modifyState(id, front, SignalStateNode::toStop);
+
         extendedSignals$blockSignalModeEnabled.set(front, blockSignalMode);
         sidesToUpdate.set(front, true);
+
+        extendedSignals$resyncExtraData(level, front);
     }
 
     /**
@@ -287,6 +320,81 @@ public abstract class MixinSignalBoundary extends TrackEdgePoint implements ISig
         return extendedSignals$blockSignalModeEnabled.get(front);
     }
 
+    /**
+     * @param front
+     * @return
+     */
+    @Override
+    public String signalLabel(boolean front) {
+        return extendedSignals$signalLabelIdentifier.get(front);
+    }
+
+    /**
+     * @param level
+     * @param front
+     * @param signalLabel
+     */
+    @Override
+    public void setSignalLabel(LevelAccessor level, boolean front, String signalLabel) {
+        extendedSignals$signalLabelIdentifier.set(front, signalLabel.strip());
+        extendedSignals$resyncExtraData(level, front);
+    }
+
+    /**
+     * @param front
+     * @return
+     */
+    @Override
+    public int reversionDelay(boolean front) {
+        return Math.max(extendedSignals$reversionDelay.get(front), -1);
+    }
+
+    /**
+     * @param level
+     * @param front
+     * @param reversionDelay
+     */
+    @Override
+    public void setReversionDelay(LevelAccessor level, boolean front, int reversionDelay) {
+        extendedSignals$reversionDelay.set(front, reversionDelay);
+
+        extendedSignals$resyncExtraData(level, front);
+    }
+
+    /**
+     * @param front
+     * @return
+     */
+    @Override
+    public double waitingDistance(boolean front) {
+        return extendedSignals$waitingDistance.get(front);
+    }
+
+    /**
+     * @param level
+     * @param front
+     * @param distance
+     */
+    @Override
+    public void setWaitingDistance(LevelAccessor level, boolean front, double distance) {
+        extendedSignals$waitingDistance.set(front, distance);
+
+        extendedSignals$resyncExtraData(level, front);
+    }
+
+    @Unique
+    private void extendedSignals$resyncExtraData(LevelAccessor level, boolean front) {
+        if (level.isClientSide())
+            return;
+
+        PacketDistributor.sendToAllPlayers(
+                new DualBoundSyncISignalEdgePointExtraData(
+                        getType().getId(), getId(), front,
+                        isMainSignal(front), isBlockSignalMode(front), reversionDelay(front), signalLabel(front), waitingDistance(front)
+                )
+        );
+    }
+
     @Inject(method = "tick", at = @At(value = "INVOKE", target = "Lnet/createmod/catnip/data/Couple;get(Z)Ljava/lang/Object;", ordinal = 0))
     public void extendedSignals$tick(CallbackInfo ci, @Local(name = "graph") TrackGraph graph, @Local(name = "front") boolean front) {
         if (!isBlockSignalMode(front)) {
@@ -295,17 +403,25 @@ public abstract class MixinSignalBoundary extends TrackEdgePoint implements ISig
         if (!isMainSignal(front)) {
             return;
         }
-        if (extendedSignals$frontPassed.get(front)) {
-            return;
+
+        if (!sidesToUpdate.get(front)) {
+            if (extendedSignals$frontPassed.get(front)) {
+                return;
+            }
+            if (extendedSignals$blockSignalMarkedProceed.get(front))
+                return;
         }
-        if (extendedSignals$blockSignalMarkedProceed.get(front))
-            return;
+        extendedSignals$ticksUntilFallbackAutoBlockMode.set(
+                front,
+                Math.max(extendedSignals$ticksUntilFallbackAutoBlockMode.get(front) - 1, 0)
+        );
+
         extendedSignals$scoutForNextSignal(graph, front);
 
         final UUID nextPoint = extendedSignals$nextSignalBoundaryEdgePointId.get(front);
         final boolean nextFront = extendedSignals$nextSignalBoundaryEdgePointFront.get(front);
 
-        boolean proceed = cachedStates.get(front) == SignalBlockEntity.SignalState.GREEN;
+        boolean proceed = cachedStates.get(front) != SignalBlockEntity.SignalState.RED;
         // cachedStates.get(front)== SignalBlockEntity.SignalState.GREEN
         extendedSignals$blockSignalState.set(front, ExtendedSignals.serverNetworkCache().prepareModification(this.id, front)
                 .setJourneyPermitted(proceed)
@@ -321,10 +437,10 @@ public abstract class MixinSignalBoundary extends TrackEdgePoint implements ISig
      * @param train
      */
     @Override
-    public void onSignalCrossedImmediate(Direction.AxisDirection direction, SignalStateNode signalState, Train train) {
+    public void onSignalCrossedImmediate(boolean direction, SignalStateNode signalState, ITrain train) {
         for (boolean side : Iterate.trueAndFalse)
             extendedSignals$blockSignalMarkedProceed.set(side, false);
-        extendedSignals$frontPassed.set(direction == Direction.AxisDirection.POSITIVE, true);
+        extendedSignals$frontPassed.set(direction, true);
         ISignal.super.onSignalCrossedImmediate(direction, signalState, train);
     }
 
@@ -334,19 +450,33 @@ public abstract class MixinSignalBoundary extends TrackEdgePoint implements ISig
      * @param train
      */
     @Override
-    public void onSignalCrossedLate(Direction.AxisDirection direction, SignalStateNode signalState, Train train) {
-        extendedSignals$frontPassed.set(direction == Direction.AxisDirection.POSITIVE, false);
+    public void onSignalCrossedLate(boolean direction, SignalStateNode signalState, ITrain train) {
+        extendedSignals$frontPassed.set(direction, false);
         ISignal.super.onSignalCrossedLate(direction, signalState, train);
     }
 
     /**
+     * @param direction
+     * @param newState
+     * @param train
+     * @param distance
+     */
+    @Override
+    public void onSignalScout(boolean direction, SignalStateNode newState, ITrain train, double distance) {
+        extendedSignals$ticksUntilFallbackAutoBlockMode.set(direction, 20);
+        ISignal.super.onSignalScout(direction, newState, train, distance);
+    }
+
+    /**
      * @param front
-     * @param points
+     * @param context
      * @param train
      */
     @Override
-    public void applySpeed(boolean front, List<CollectedEdgePoint> points, Train train) {
+    public void applySpeedForTrain(boolean front, ISignalScoutContext context, ITrain train) {
         if (isMainSignal(front))
             TrainHelp.updateSpeed(train, currentSignalState(front).getMaxProceedSpeed());
     }
+
+
 }

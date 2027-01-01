@@ -20,7 +20,7 @@ public record ServerBoundRequestShuntPacket(UUID trainUUID, boolean front,
                                             float shuntRequestDistance) implements CustomPacketPayload {
     public static final Type<ServerBoundRequestShuntPacket> TYPE =
             new Type<>(ExtendedSignals.res(ServerBoundRequestShuntPacket.class.getSimpleName().toLowerCase(Locale.ROOT)));
-    public static final StreamCodec<? super RegistryFriendlyByteBuf, ServerBoundRequestShuntPacket> CODEC = StreamCodec.composite(
+    public static final StreamCodec<? super RegistryFriendlyByteBuf, ServerBoundRequestShuntPacket> STREAM_CODEC = StreamCodec.composite(
             UUIDUtil.STREAM_CODEC,
             ServerBoundRequestShuntPacket::trainUUID,
             ByteBufCodecs.BOOL,
@@ -70,10 +70,10 @@ public record ServerBoundRequestShuntPacket(UUID trainUUID, boolean front,
     public void handle(IPayloadContext iPayloadContext) {
         iPayloadContext.enqueueWork(() -> {
             ITrain train = (ITrain) Create.RAILWAYS.trains.get(trainUUID);
-            if (train == null)
-                return;
+            if (train == null) {
+            }
 //
-            train.requestShunting(new ShuntRequest(iPayloadContext.player(), front, shuntRequestDistance));
+            // train.requestShunting(new ShuntRequest(iPayloadContext.player(), front, shuntRequestDistance));
         });
     }
 }

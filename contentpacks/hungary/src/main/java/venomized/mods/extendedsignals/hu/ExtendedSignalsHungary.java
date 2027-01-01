@@ -1,6 +1,5 @@
 package venomized.mods.extendedsignals.hu;
 
-import com.tterrag.registrate.Registrate;
 import com.tterrag.registrate.util.entry.RegistryEntry;
 import com.tterrag.registrate.util.nullness.NonNullSupplier;
 import net.minecraft.resources.ResourceLocation;
@@ -10,14 +9,15 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.neoforge.data.event.GatherDataEvent;
 import venomized.mods.extendedsignals.core.data.SoundEventDataGenerator;
+import venomized.mods.extendedsignals.core.registry.ExtendedSignalsRegistrate;
 import venomized.mods.extendedsignals.hu.block.HungaryBlocks;
-import venomized.mods.extendedsignals.hu.blockentity.HungaryBlockEntities;
+import venomized.mods.extendedsignals.hu.block.entity.HungaryBlockEntities;
 
 @Mod(ExtendedSignalsHungary.MOD_ID)
 public class ExtendedSignalsHungary {
     public static final String MOD_ID = "extended_signals_hu";
 
-    public static final NonNullSupplier<Registrate> REGISTRATE = NonNullSupplier.lazy(() -> Registrate.create(MOD_ID));
+    public static final NonNullSupplier<ExtendedSignalsRegistrate> REGISTRATE = NonNullSupplier.lazy(() -> ExtendedSignalsRegistrate.create(MOD_ID));
 
     public static final RegistryEntry<CreativeModeTab, ?> CREATIVE_TAB = REGISTRATE.get()
             .defaultCreativeTab(MOD_ID)

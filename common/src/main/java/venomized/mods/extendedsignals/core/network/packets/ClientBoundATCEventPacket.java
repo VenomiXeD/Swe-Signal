@@ -16,7 +16,7 @@ import java.util.Locale;
 public record ClientBoundATCEventPacket(double atcLimit) implements CustomPacketPayload {
     public static final Type<ClientBoundATCEventPacket> TYPE =
             new Type<>(ExtendedSignals.res(ClientBoundATCEventPacket.class.getSimpleName().toLowerCase(Locale.ROOT)));
-    public static final StreamCodec<RegistryFriendlyByteBuf, ClientBoundATCEventPacket> CODEC = StreamCodec.composite(
+    public static final StreamCodec<RegistryFriendlyByteBuf, ClientBoundATCEventPacket> STREAM_CODEC = StreamCodec.composite(
             ByteBufCodecs.DOUBLE,
             ClientBoundATCEventPacket::atcLimit,
             ClientBoundATCEventPacket::new

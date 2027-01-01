@@ -3,10 +3,10 @@ package venomized.mods.extendedsignals.core.mixin;
 import com.simibubi.create.content.trains.station.GlobalStation;
 import net.minecraft.network.chat.Component;
 import org.spongepowered.asm.mixin.Mixin;
-import venomized.mods.extendedsignals.core.create.tracks.points.IExtendedEdgePoint;
+import venomized.mods.extendedsignals.core.trains.tracks.points.ITrackEdgePointExtension;
 
 @Mixin(value = GlobalStation.class, remap = false)
-public abstract class MixinGlobalStation implements IExtendedEdgePoint {
+public abstract class MixinGlobalStation implements ITrackEdgePointExtension {
     /**
      * @return
      */

@@ -8,6 +8,7 @@ import net.minecraft.nbt.Tag;
 
 import java.util.Map;
 import java.util.UUID;
+import java.util.function.Consumer;
 
 public interface ISignalNetwork {
     String TAG_SIGNAL_STATE_NBT_LIST_COLLECTION_NAME = "signal_states";
@@ -64,6 +65,10 @@ public interface ISignalNetwork {
         state.setValid(true);
 
         return state;
+    }
+
+    default void modifyState(UUID id, boolean direction, Consumer<SignalStateNode> modifier) {
+        modifier.accept(prepareModification(id, direction));
     }
 
 

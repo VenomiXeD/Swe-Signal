@@ -1,6 +1,6 @@
 package venomized.mods.extendedsignals.core.client;
 
-import venomized.mods.extendedsignals.core.create.SignalPolicy;
+import venomized.mods.extendedsignals.core.trains.SignalPolicy;
 
 import java.util.Map;
 import java.util.UUID;

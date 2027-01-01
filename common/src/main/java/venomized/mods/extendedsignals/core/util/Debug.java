@@ -11,8 +11,8 @@ import net.neoforged.neoforge.event.RegisterCommandsEvent;
 import net.neoforged.neoforge.network.PacketDistributor;
 import org.apache.commons.lang3.mutable.MutableInt;
 import venomized.mods.extendedsignals.core.ExtendedSignals;
-import venomized.mods.extendedsignals.core.create.AdvancedSignalScout;
-import venomized.mods.extendedsignals.core.create.tracks.InterlockingManager;
+import venomized.mods.extendedsignals.core.trains.signals.SignalScout;
+import venomized.mods.extendedsignals.core.trains.tracks.InterlockingManager;
 import venomized.mods.extendedsignals.core.network.packets.ClientBoundSyncSignalStatesPacket;
 
 public class Debug {
@@ -37,11 +37,11 @@ public class Debug {
                         .executes(ctx -> {
                             MutableInt count = new MutableInt(0);
                             Create.RAILWAYS.trains.forEach((id, train) -> {
-                                count.add(AdvancedSignalScout.from(train).getActiveModifiers().size());
-
-                                AdvancedSignalScout.from(train).getPersistentCollectedEdgePoints().clear();
-                                AdvancedSignalScout.from(train).getCollectedEdgePoints().clear();
-                                AdvancedSignalScout.from(train).getActiveModifiers().clear();
+                                // count.add(SignalScout.from(train).getActiveModifiers().size());
+//
+                                // SignalScout.from(train).getPersistentCollectedEdgePoints().clear();
+                                // SignalScout.from(train).getCollectedEdgePoints().clear();
+                                // SignalScout.from(train).getActiveModifiers().clear();
 
                                 train.throttle = 1f;
                             });

@@ -1,5 +1,6 @@
 package venomized.mods.extendedsignals.core.client.blockentityrenderer;
 
+import com.simibubi.create.content.trains.signal.TrackEdgePoint;
 import com.simibubi.create.content.trains.track.ITrackBlock;
 import com.simibubi.create.content.trains.track.TrackTargetingBehaviour;
 import com.tterrag.registrate.util.nullness.NonNullFunction;
@@ -15,11 +16,11 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
-import venomized.mods.extendedsignals.core.blockentity.IEdgePointBlockEntity;
+import venomized.mods.extendedsignals.core.block.entity.IEdgePointBlockEntity;
 
 import java.util.function.Supplier;
 
-public class RendererTrackEdgePointOverlay<T extends BlockEntity & IEdgePointBlockEntity> extends RendererGeneric<T> {
+public class RendererTrackEdgePointOverlay<P extends TrackEdgePoint, B extends BlockEntity & IEdgePointBlockEntity<P>> extends RendererGeneric<B> {
     private PartialModel model;
 
     /**
@@ -29,9 +30,9 @@ public class RendererTrackEdgePointOverlay<T extends BlockEntity & IEdgePointBlo
         super(context);
     }
 
-    public static <B extends BlockEntity & IEdgePointBlockEntity> NonNullFunction<BlockEntityRendererProvider.Context, BlockEntityRenderer<? super B>> partialModel(Supplier<PartialModel> modelSupplier) {
+    public static <P extends TrackEdgePoint, B extends BlockEntity & IEdgePointBlockEntity<P>> NonNullFunction<BlockEntityRendererProvider.Context, BlockEntityRenderer<? super B>> partialModel(Supplier<PartialModel> modelSupplier) {
         return (ctx) -> {
-            RendererTrackEdgePointOverlay<B> overlay = new RendererTrackEdgePointOverlay<>(ctx);
+            RendererTrackEdgePointOverlay<P, B> overlay = new RendererTrackEdgePointOverlay<>(ctx);
             overlay.model = modelSupplier.get();
             return overlay;
         };

@@ -1,6 +1,6 @@
 package venomized.mods.extendedsignals.core.signalling;
 
-import venomized.mods.extendedsignals.core.blockentity.LightContainer;
+import venomized.mods.extendedsignals.core.block.entity.LightContainer;
 import venomized.mods.extendedsignals.core.client.blockentityrenderer.SignalLight;
 
 import java.util.Set;

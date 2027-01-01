@@ -1,6 +1,6 @@
 package venomized.mods.extendedsignals.core.signalling;
 
-import venomized.mods.extendedsignals.core.blockentity.LightContainer;
+import venomized.mods.extendedsignals.core.block.entity.LightContainer;
 
 import javax.annotation.Nullable;
 import java.util.Collection;

@@ -6,7 +6,7 @@ import net.minecraft.util.Mth;
 import org.apache.commons.lang3.math.NumberUtils;
 import venomized.mods.extendedsignals.core.client.blockentityrenderer.RendererGeneric;
 import venomized.mods.extendedsignals.se.ExtendedSignalsSweden;
-import venomized.mods.extendedsignals.se.blockentity.sign.BlockEntitySpeedSign;
+import venomized.mods.extendedsignals.se.block.entity.sign.BlockEntitySpeedSign;
 
 public class RendererSpeedSign extends RendererGeneric<BlockEntitySpeedSign> {
     private static final ResourceLocation SPEED_NUMBERS_TEX_LOCATION = ExtendedSignalsSweden.res("textures/block/signs/se/speed_numbers.png");

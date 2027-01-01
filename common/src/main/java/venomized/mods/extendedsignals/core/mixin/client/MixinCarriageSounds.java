@@ -66,7 +66,7 @@ public abstract class MixinCarriageSounds implements ICarriageSounds {
             extendedSignals$trainSound.tick(dce);
     }
 
-    // @ModifyExpressionValue(method = "submitSharedSoundVolume",at = @At(value = "INVOKE", target = "Lcom/simibubi/create/content/trains/entity/CarriageSounds$LoopingSound;getVolume()F"))
+    // @ModifyExpressionValue(method = "submitSharedSoundVolume",at = @At(mainSignal = "INVOKE", target = "Lcom/simibubi/create/content/trains/entity/CarriageSounds$LoopingSound;getVolume()F"))
     // public float extendedSignals$neverCancelSound(float original) {
     //     if (extendedSignals$trainSound != null)
     //         return Float.MIN_VALUE;

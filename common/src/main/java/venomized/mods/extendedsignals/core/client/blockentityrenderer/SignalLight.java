@@ -8,11 +8,11 @@ import venomized.mods.extendedsignals.core.util.TrackedValue;
 
 public class SignalLight {
     @Getter
-    final private double x;
+    final private float x;
     @Getter
-    final private double y;
+    final private float y;
     @Getter
-    final private double z;
+    final private float z;
     @Getter
     final private float xScale;
     @Getter
@@ -22,11 +22,7 @@ public class SignalLight {
     @Getter
     private LightState state;
 
-    public SignalLight() {
-        this(0, 0, 0, 1, 1, 1);
-    }
-
-    public SignalLight(double x, double y, double z, float xScale, float yScale, float zScale) {
+    public SignalLight(float x, float y, float z, float xScale, float yScale, float zScale) {
         state = new LightState();
         this.x = x;
         this.y = y;
@@ -37,53 +33,53 @@ public class SignalLight {
         this.zScale = zScale;
     }
 
-    public SignalLight(double x, double y, double z, float xScale, float yScale, float zScale, int defaultRed, int defaultGreen, int defaultBlue) {
+    public SignalLight(float x, float y, float z, float xScale, float yScale, float zScale, int defaultRed, int defaultGreen, int defaultBlue) {
         this(x, y, z, xScale, yScale, zScale);
         withDefaultColor(defaultRed, defaultGreen, defaultBlue);
     }
 
-    public SignalLight(double x, double y, double z, float xScale, float yScale, float zScale, ISignalAspect.RGB defaultColor) {
+    public SignalLight(float x, float y, float z, float xScale, float yScale, float zScale, ISignalAspect.RGB defaultColor) {
         this(x, y, z, xScale, yScale, zScale, defaultColor.r(), defaultColor.g(), defaultColor.b());
     }
 
-    public static SignalLight redLight(double x, double y, double z, float xScale, float yScale, float zScale) {
+    public static SignalLight redLight(float x, float y, float z, float xScale, float yScale, float zScale) {
         return new SignalLight(x, y, z, xScale, yScale, zScale).withDefaultColor(255, 0, 0);
     }
 
-    public static SignalLight greenLight(double x, double y, double z, float xScale, float yScale, float zScale) {
+    public static SignalLight greenLight(float x, float y, float z, float xScale, float yScale, float zScale) {
         return new SignalLight(x, y, z, xScale, yScale, zScale).withDefaultColor(0, 255, 0);
     }
 
-    public static SignalLight blueLight(double x, double y, double z, float xScale, float yScale, float zScale) {
+    public static SignalLight blueLight(float x, float y, float z, float xScale, float yScale, float zScale) {
         return new SignalLight(x, y, z, xScale, yScale, zScale).withDefaultColor(0, 0, 255);
     }
 
-    public static SignalLight whiteLight(double x, double y, double z, float xScale, float yScale, float zScale) {
+    public static SignalLight whiteLight(float x, float y, float z, float xScale, float yScale, float zScale) {
         return new SignalLight(x, y, z, xScale, yScale, zScale).withDefaultColor(255, 255, 255);
     }
 
-    public static SignalLight yellowLight(double x, double y, double z, float xScale, float yScale, float zScale) {
+    public static SignalLight yellowLight(float x, float y, float z, float xScale, float yScale, float zScale) {
         return new SignalLight(x, y, z, xScale, yScale, zScale).withDefaultColor(255, 191, 0);
     }
 
-    public static SignalLight redLightPx(double x, double y, double z, float xScale, float yScale, float zScale) {
-        return new SignalLight(x / 16d, y / 16d, z / 16d, xScale, yScale, zScale).withDefaultColor(255, 0, 0);
+    public static SignalLight redLightPx(float x, float y, float z, float xScale, float yScale, float zScale) {
+        return new SignalLight(x / 16f, y / 16f, z / 16f, xScale, yScale, zScale).withDefaultColor(255, 0, 0);
     }
 
-    public static SignalLight greenLightPx(double x, double y, double z, float xScale, float yScale, float zScale) {
-        return new SignalLight(x / 16d, y / 16d, z / 16d, xScale, yScale, zScale).withDefaultColor(0, 255, 0);
+    public static SignalLight greenLightPx(float x, float y, float z, float xScale, float yScale, float zScale) {
+        return new SignalLight(x / 16f, y / 16f, z / 16f, xScale, yScale, zScale).withDefaultColor(0, 255, 0);
     }
 
-    public static SignalLight blueLightPx(double x, double y, double z, float xScale, float yScale, float zScale) {
-        return new SignalLight(x / 16d, y / 16d, z / 16d, xScale, yScale, zScale).withDefaultColor(0, 0, 255);
+    public static SignalLight blueLightPx(float x, float y, float z, float xScale, float yScale, float zScale) {
+        return new SignalLight(x / 16f, y / 16f, z / 16f, xScale, yScale, zScale).withDefaultColor(0, 0, 255);
     }
 
-    public static SignalLight whiteLightPx(double x, double y, double z, float xScale, float yScale, float zScale) {
-        return new SignalLight(x / 16d, y / 16d, z / 16d, xScale, yScale, zScale).withDefaultColor(255, 255, 255);
+    public static SignalLight whiteLightPx(float x, float y, float z, float xScale, float yScale, float zScale) {
+        return new SignalLight(x / 16f, y / 16f, z / 16f, xScale, yScale, zScale).withDefaultColor(255, 255, 255);
     }
 
-    public static SignalLight yellowLightPx(double x, double y, double z, float xScale, float yScale, float zScale) {
-        return new SignalLight(x / 16d, y / 16d, z / 16d, xScale, yScale, zScale).withDefaultColor(255, 191, 0);
+    public static SignalLight yellowLightPx(float x, float y, float z, float xScale, float yScale, float zScale) {
+        return new SignalLight(x / 16f, y / 16f, z / 16f, xScale, yScale, zScale).withDefaultColor(255, 191, 0);
     }
 
     public SignalLight withDefaultColor(int r, int g, int b) {

@@ -4,9 +4,11 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 import net.neoforged.neoforge.network.registration.PayloadRegistrar;
 import venomized.mods.extendedsignals.core.network.packets.*;
+import venomized.mods.extendedsignals.core.network.packets.edgepoints.DualBoundResyncEdgePointData;
+import venomized.mods.extendedsignals.core.network.packets.edgepoints.DualBoundSyncISignalEdgePointExtraData;
 
 public class ExtendedSignalsNetworking {
-    private static final String NET_VERSION = "3.2";
+    private static final String NET_VERSION = "3.3";
     public static PayloadRegistrar CHANNEL;
 
     public static void init() {
@@ -65,65 +67,75 @@ public class ExtendedSignalsNetworking {
         CHANNEL = event.registrar(NET_VERSION);
         registerClientBoundPackets();
         registerServerBoundPackets();
+        registerDualBoundPackets();
     }
 
     private static void registerServerBoundPackets() {
         CHANNEL.playToServer(
                 ServerBoundScrollItemPacket.TYPE,
-                ServerBoundScrollItemPacket.CODEC,
+                ServerBoundScrollItemPacket.STREAM_CODEC,
                 ServerBoundScrollItemPacket::handle
         );
 
         CHANNEL.playToServer(
                 ServerBoundTranslateBlockPacket.TYPE,
-                ServerBoundTranslateBlockPacket.CODEC,
+                ServerBoundTranslateBlockPacket.STREAM_CODEC,
                 ServerBoundTranslateBlockPacket::handle
         );
 
         CHANNEL.playToServer(
                 ServerBoundRequestShuntPacket.TYPE,
-                ServerBoundRequestShuntPacket.CODEC,
+                ServerBoundRequestShuntPacket.STREAM_CODEC,
                 ServerBoundRequestShuntPacket::handle
         );
 
         CHANNEL.playToServer(
                 ServerBoundModelConfigurePacket.TYPE,
-                ServerBoundModelConfigurePacket.CODEC,
+                ServerBoundModelConfigurePacket.STREAM_CODEC,
                 ServerBoundModelConfigurePacket::handle
         );
 
         CHANNEL.playToServer(
-                ServerBoundConfigurePointPacket.TYPE,
-                ServerBoundConfigurePointPacket.CODEC,
-                ServerBoundConfigurePointPacket::handle
+                ServerBoundConfigureRuleProgramPacket.TYPE,
+                ServerBoundConfigureRuleProgramPacket.STREAM_CODEC,
+                ServerBoundConfigureRuleProgramPacket::handle
         );
     }
 
     private static void registerClientBoundPackets() {
         CHANNEL.playToClient(
                 ClientBoundATCEventPacket.TYPE,
-                ClientBoundATCEventPacket.CODEC,
+                ClientBoundATCEventPacket.STREAM_CODEC,
                 ClientBoundATCEventPacket::handle
         );
         CHANNEL.playToClient(
                 ClientBoundSyncSignalStatePacket.TYPE,
-                ClientBoundSyncSignalStatePacket.CODEC,
+                ClientBoundSyncSignalStatePacket.STREAM_CODEC,
                 ClientBoundSyncSignalStatePacket::handle
         );
         CHANNEL.playToClient(
                 ClientBoundSyncSignalStatesPacket.TYPE,
-                ClientBoundSyncSignalStatesPacket.CODEC,
+                ClientBoundSyncSignalStatesPacket.STREAM_CODEC,
                 ClientBoundSyncSignalStatesPacket::handle
         );
         CHANNEL.playToClient(
                 ClientBoundMiscTrainDataPacket.TYPE,
-                ClientBoundMiscTrainDataPacket.CODEC,
+                ClientBoundMiscTrainDataPacket.STREAM_CODEC,
                 ClientBoundMiscTrainDataPacket::handle
         );
-        CHANNEL.playToClient(
-                ClientBoundUpdateMainSignalEdgePointTagPacket.TYPE,
-                ClientBoundUpdateMainSignalEdgePointTagPacket.CODEC,
-                ClientBoundUpdateMainSignalEdgePointTagPacket::handle
+    }
+
+    private static void registerDualBoundPackets() {
+        CHANNEL.playBidirectional(
+                DualBoundSyncISignalEdgePointExtraData.TYPE,
+                DualBoundSyncISignalEdgePointExtraData.STREAM_CODEC,
+                DualBoundSyncISignalEdgePointExtraData::handle
+        );
+
+        CHANNEL.playBidirectional(
+                DualBoundResyncEdgePointData.TYPE,
+                DualBoundResyncEdgePointData.STREAM_CODEC,
+                DualBoundResyncEdgePointData::handle
         );
     }
 }
