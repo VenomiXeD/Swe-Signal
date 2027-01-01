@@ -31,7 +31,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import venomized.mods.extendedsignals.core.ExtendedSignals;
 import venomized.mods.extendedsignals.core.ExtendedSignalsConfig;
 import venomized.mods.extendedsignals.core.api.ITrain;
-import venomized.mods.extendedsignals.core.model.rule.IEvaluationContext;
+import venomized.mods.extendedsignals.core.model.rule.ISignalScoutContext;
 import venomized.mods.extendedsignals.core.trains.tracks.ISignalStateEvaluator;
 import venomized.mods.extendedsignals.core.trains.tracks.InterlockingManager;
 import venomized.mods.extendedsignals.core.trains.tracks.points.ISignal;
@@ -473,7 +473,7 @@ public abstract class MixinSignalBoundary extends TrackEdgePoint implements ISig
      * @param train
      */
     @Override
-    public void applySpeedForTrain(boolean front, IEvaluationContext context, ITrain train) {
+    public void applySpeedForTrain(boolean front, ISignalScoutContext context, ITrain train) {
         if (isMainSignal(front))
             TrainHelp.updateSpeed(train, currentSignalState(front).getMaxProceedSpeed());
     }

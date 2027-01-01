@@ -1,7 +1,7 @@
 package venomized.mods.extendedsignals.core.model.rule.types;
 
 import venomized.mods.extendedsignals.core.model.rule.IRule;
-import venomized.mods.extendedsignals.core.model.rule.IEvaluationContext;
+import venomized.mods.extendedsignals.core.model.rule.ISignalScoutContext;
 import venomized.mods.extendedsignals.core.model.rule.RuleType;
 
 public class AndRule extends CompositeRule<AndRule> {
@@ -13,7 +13,7 @@ public class AndRule extends CompositeRule<AndRule> {
      * @return
      */
     @Override
-    public boolean evaluate(IEvaluationContext context) {
+    public boolean evaluate(ISignalScoutContext context) {
         for (IRule rule : children()) {
             if (!rule.evaluate(context)) {
                 return false;

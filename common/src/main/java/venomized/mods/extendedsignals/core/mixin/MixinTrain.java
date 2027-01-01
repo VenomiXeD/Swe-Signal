@@ -166,7 +166,7 @@ public abstract class MixinTrain implements ITrainDoorData, ITrain {
     public void extendedSignals$flushReservationsOnArrival(GlobalStation station, CallbackInfo ci) {
         ClientBoundMiscTrainDataPacket.broadcastTrainUpdate(this, true);
 
-        InterlockingManager.clearReservationsForTrain((Train) (Object) this);
+        InterlockingManager.clearReservationsForTrain(this);
         extendedSignals$passedEdgePoints.clear();
         extendedSignals$passedSpeedConditions.clear();
     }
@@ -175,7 +175,7 @@ public abstract class MixinTrain implements ITrainDoorData, ITrain {
     public void extendedSignals$flushReservationsOnCrash(CallbackInfo ci) {
         ClientBoundMiscTrainDataPacket.broadcastTrainUpdate(this, true);
 
-        InterlockingManager.clearReservationsForTrain((Train) (Object) this);
+        InterlockingManager.clearReservationsForTrain(this);
         extendedSignals$passedEdgePoints.clear();
         extendedSignals$passedSpeedConditions.clear();
     }
@@ -280,7 +280,7 @@ public abstract class MixinTrain implements ITrainDoorData, ITrain {
 
     @ModifyReturnValue(method = "read", at = @At("RETURN"))
     private static Train extendedSignals$read(Train original, @Local(name = "tag") CompoundTag tag) {
-        SignalScout.from(original).fromNBT(tag.getCompound("signal_scout"));
+        ((ITrain) original).signalScout().fromNBT(tag.getCompound("signal_scout"));
         return original;
     }
 

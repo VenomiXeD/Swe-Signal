@@ -1,6 +1,6 @@
 package venomized.mods.extendedsignals.core.model.rule.types;
 
-import venomized.mods.extendedsignals.core.model.rule.IEvaluationContext;
+import venomized.mods.extendedsignals.core.model.rule.ISignalScoutContext;
 import venomized.mods.extendedsignals.core.model.rule.RuleType;
 
 public class TrainNameRule extends StringPatternRule<TrainNameRule> {
@@ -13,7 +13,7 @@ public class TrainNameRule extends StringPatternRule<TrainNameRule> {
      * @return
      */
     @Override
-    public boolean evaluate(IEvaluationContext context) {
+    public boolean evaluate(ISignalScoutContext context) {
         if (getPattern() == null)
             return false;
         return getPattern().asMatchPredicate().test(context.trainData().name());

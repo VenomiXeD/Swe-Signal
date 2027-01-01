@@ -21,7 +21,7 @@ import venomized.mods.extendedsignals.core.ExtendedSignals;
 import venomized.mods.extendedsignals.core.ExtendedSignalsConfig;
 import venomized.mods.extendedsignals.core.api.ITrackEdgePointReference;
 import venomized.mods.extendedsignals.core.api.ITrain;
-import venomized.mods.extendedsignals.core.model.rule.IEvaluationContext;
+import venomized.mods.extendedsignals.core.model.rule.ISignalScoutContext;
 import venomized.mods.extendedsignals.core.trains.NavigationDistanceValuesSnapshot;
 import venomized.mods.extendedsignals.core.trains.SignalPolicy;
 import venomized.mods.extendedsignals.core.trains.SwitchSelection;
@@ -36,7 +36,7 @@ import venomized.mods.extendedsignals.core.signalling.SignalStateNode;
 import java.util.*;
 import java.util.stream.Stream;
 
-public class SignalScout {
+public class SignalScout implements ISignalScoutContext {
     private final ITrain train;
     private final INavigation navigation;
 
@@ -59,11 +59,11 @@ public class SignalScout {
 
     public SignalScout(ITrain train) {
         this.train = train;
-        this.navigation = this.train.navigation();
+        this.navigation = train.navigation();
     }
 
-    public static SignalScout from(Train train) {
-        return ITrain.castCreateTrain(train).signalScout();
+    public static SignalScout from(ITrain train) {
+        return train.signalScout();
     }
 
     public Collection<ScoutedEdgePoint> scoutedEdgePoints() {
@@ -138,7 +138,7 @@ public class SignalScout {
                 ExtendedSignals.LOGGER.debug("look dist: {} {} {}(clamp, dest, sign), speedmod: {}", lookAheadDistance, navigationSnapshot.distanceToDestination(), navigationSnapshot.distanceToSignal(), speedMod);
             }
         }
-        IEvaluationContext ctx = new SignalScoutEvaluationContext(speedMod > 0, train);
+        ISignalScoutContext ctx = new SignalScoutEvaluationContext(speedMod > 0, train);
 
         transientScoutedEdgePoints.clear();
         transientSpeedModifiers.clear();
@@ -207,7 +207,7 @@ public class SignalScout {
 
     private boolean isWaitingAtPoint(TrackEdgePoint trackEdgePoint, boolean primary) {
         NavigationDistanceValuesSnapshot values = navigation.extendedSignals$postSignalScoutCapturedValues();
-        if ((values.waitingForSignal() != null && values.waitingForSignal().getFirst().equals(trackEdgePoint.id)) && primary == values.waitingForSignal().getSecond())
+        if ((navigation.extendedSignals$waitingAtPoint() != null && navigation.extendedSignals$waitingAtPoint().getFirst().equals(trackEdgePoint.id)) && primary == navigation.extendedSignals$waitingAtPoint().getSecond())
             return true;
 
         boolean blockOccupied = false;
@@ -223,7 +223,7 @@ public class SignalScout {
         return blockOccupied;
     }
 
-    private void triggerSignals(IEvaluationContext ctx, double scoutingDistance) {
+    private void triggerSignals(ISignalScoutContext ctx, double scoutingDistance) {
         SignalStateNode upcomingSignalState = null;
         SignalStateNode currentSignalState = null;
         ScoutedEdgePoint upcoming = null;
@@ -309,5 +309,19 @@ public class SignalScout {
             NBTHelper.writeEnum(tag, "signal_mode", signalPolicyMode);
     }
 
+    /**
+     * @return
+     */
+    @Override
+    public boolean direction() {
+        return train.speed() > 0;
+    }
 
+    /**
+     * @return
+     */
+    @Override
+    public ITrain trainData() {
+        return train;
+    }
 }

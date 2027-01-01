@@ -12,6 +12,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import org.jetbrains.annotations.Nullable;
 import venomized.mods.extendedsignals.core.ExtendedSignals;
+import venomized.mods.extendedsignals.core.api.ITrain;
 import venomized.mods.extendedsignals.core.trains.signals.SignalScout;
 import venomized.mods.extendedsignals.core.trains.SignalPolicy;
 
@@ -40,7 +41,7 @@ public class SignalModeInstruction extends ScheduleInstruction {
      */
     @Override
     public @Nullable DiscoveredPath start(ScheduleRuntime runtime, Level level) {
-        SignalScout.from(runtime.train).setSignalPolicyMode(enumData("signal_mode", SignalPolicy.class));
+        ((ITrain) runtime.train).signalScout().setSignalPolicyMode(enumData("signal_mode", SignalPolicy.class));
         runtime.currentEntry++;
         return null;
     }

@@ -1,7 +1,7 @@
 package venomized.mods.extendedsignals.core.trains.signals;
 
-import venomized.mods.extendedsignals.core.model.rule.IEvaluationContext;
+import venomized.mods.extendedsignals.core.model.rule.ISignalScoutContext;
 
 public interface IDiscardCondition extends ITaggableCondition {
-    boolean condition(IEvaluationContext context);
+    boolean condition(ISignalScoutContext context);
 }

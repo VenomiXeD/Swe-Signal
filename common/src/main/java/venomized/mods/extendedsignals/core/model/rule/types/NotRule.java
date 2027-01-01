@@ -2,7 +2,7 @@ package venomized.mods.extendedsignals.core.model.rule.types;
 
 import net.minecraft.nbt.CompoundTag;
 import venomized.mods.extendedsignals.core.model.rule.IRule;
-import venomized.mods.extendedsignals.core.model.rule.IEvaluationContext;
+import venomized.mods.extendedsignals.core.model.rule.ISignalScoutContext;
 import venomized.mods.extendedsignals.core.model.rule.RuleType;
 
 public class NotRule extends Rule<NotRule> {
@@ -21,7 +21,7 @@ public class NotRule extends Rule<NotRule> {
      * @return
      */
     @Override
-    public boolean evaluate(IEvaluationContext context) {
+    public boolean evaluate(ISignalScoutContext context) {
         if (rule == null)
             return false;
 

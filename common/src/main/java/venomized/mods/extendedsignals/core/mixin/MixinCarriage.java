@@ -8,6 +8,7 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.ModifyArg;
+import venomized.mods.extendedsignals.core.api.ITrain;
 import venomized.mods.extendedsignals.core.trains.signals.SignalScout;
 
 @Mixin(value = Carriage.class)
@@ -26,7 +27,7 @@ public abstract class MixinCarriage {
     public TravellingPoint.ITrackSelector extendedSignals$listenSwitchEncounter(TravellingPoint.ITrackSelector trackSelector, @Local(name = "atFront") boolean atFront) {
         return (graph, options) -> {
             if (atFront)
-                SignalScout.from(train).onPassSwitch(options.getFirst(), options.getSecond().getFirst().getKey());
+                ((ITrain) train).signalScout().onPassSwitch(options.getFirst(), options.getSecond().getFirst().getKey());
 //
             return trackSelector.apply(graph, options);
         };

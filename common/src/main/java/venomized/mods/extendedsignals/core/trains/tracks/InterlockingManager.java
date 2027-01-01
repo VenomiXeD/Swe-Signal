@@ -94,8 +94,8 @@ public class InterlockingManager {
         return trainOwnsGroupIntersecting(self, Create.RAILWAYS.signalEdgeGroups.get(signalEdgeGroupId));
     }
 
-    public static void clearReservationsForTrain(Train train) {
-        groupOwnerships.values().removeIf(next -> next.train().equals(train.id));
+    public static void clearReservationsForTrain(ITrain train) {
+        groupOwnerships.values().removeIf(next -> next.train().equals(train.trainUUID()));
         //LOGGER.info("Cleared all reservations for {} ({})", train.id, train.name.getString());
     }
 

@@ -14,11 +14,10 @@ import net.minecraft.nbt.Tag;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
-import venomized.mods.extendedsignals.core.api.ITrackEdgePointReference;
 import venomized.mods.extendedsignals.core.api.ITrain;
 import venomized.mods.extendedsignals.core.item.component.ItemComponents;
 import venomized.mods.extendedsignals.core.item.component.RuleComponent;
-import venomized.mods.extendedsignals.core.model.rule.IEvaluationContext;
+import venomized.mods.extendedsignals.core.model.rule.ISignalScoutContext;
 import venomized.mods.extendedsignals.core.trains.signals.IDiscardCondition;
 import venomized.mods.extendedsignals.core.trains.signals.IItemStackRuleContainer;
 import venomized.mods.extendedsignals.core.trains.signals.ISpeedCondition;
@@ -153,7 +152,7 @@ public class SpeedModifier extends DirectionalEdgePoint<SpeedModifier> implement
      * @param train
      */
     @Override
-    public void applySpeedForTrain(boolean front, IEvaluationContext context, ITrain train) {
+    public void applySpeedForTrain(boolean front, ISignalScoutContext context, ITrain train) {
         if (!aligned(context.direction()))
             return;
 
@@ -235,7 +234,7 @@ public class SpeedModifier extends DirectionalEdgePoint<SpeedModifier> implement
          * @return
          */
         @Override
-        public boolean condition(IEvaluationContext context) {
+        public boolean condition(ISignalScoutContext context) {
             RuleComponent ruleComponent = ruleItem.getOrDefault(ItemComponents.DYNAMIC_RULES, RuleComponent.EMPTY);
             return ruleComponent.rootRule().evaluate(context);
         }
@@ -275,7 +274,7 @@ public class SpeedModifier extends DirectionalEdgePoint<SpeedModifier> implement
         }
 
         @Override
-        public boolean condition(IEvaluationContext context) {
+        public boolean condition(ISignalScoutContext context) {
             RuleComponent ruleComponent = ruleItem.getOrDefault(ItemComponents.DYNAMIC_RULES, RuleComponent.EMPTY);
             return ruleComponent.rootRule().evaluate(context);
         }
