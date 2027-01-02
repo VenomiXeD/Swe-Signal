@@ -19,6 +19,7 @@ import venomized.mods.extendedsignals.pl.blockentity.signals.BlockEntityDistant2
 import venomized.mods.extendedsignals.pl.blockentity.signals.BlockEntitySemiAuto5Signal;
 import venomized.mods.extendedsignals.pl.blockentity.signals.BlockEntityRepeaterSignal;
 import venomized.mods.extendedsignals.pl.blockentity.signals.BlockEntityRepeater2Signal;
+import venomized.mods.extendedsignals.pl.blockentity.signals.BlockEntityAbsSignal;
 import venomized.mods.extendedsignals.core.client.blockentityrenderer.RendererGeneric;
 import venomized.mods.extendedsignals.pl.client.blockentityrenderer.RendererW9Start;
 import venomized.mods.extendedsignals.pl.client.blockentityrenderer.RendererW8;
@@ -171,6 +172,9 @@ public class PolandBlocks {
             )
             .register();
 
+    public static final BlockBlockEntityCoEntry<BlockSignal, BlockEntitySignal<IMainSignalAspect>> ABS_SIGNAL = ExtendedSignalsPoland.REGISTRATE.get()
+            .blockSignal("pl", "signals", "abs_signal", BlockEntityAbsSignal::new)
+            .register();
 
     public static void init() {
     }

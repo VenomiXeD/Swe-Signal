@@ -23,6 +23,10 @@ public final class PolandModels {
     public static final PartialModel SEMI_AUTO_5_SIGNAL_LEFT_MAST = model("block/signals/pl/semi_auto_5_signal_right");
     public static final PartialModel SEMI_AUTO_5_SIGNAL_RIGHT_MAST = model("block/signals/pl/semi_auto_5_signal_left");
 
+    public static final PartialModel ABS_SIGNAL_DEFAULT = model("block/signals/pl/abs_signal");
+    public static final PartialModel ABS_SIGNAL_LEFT_MAST = model("block/signals/pl/abs_signal_right");
+    public static final PartialModel ABS_SIGNAL_RIGHT_MAST = model("block/signals/pl/abs_signal_left");
+
     public static final PartialModel SP_INDICATOR_1 = model("block/accesories/pl/sp_1");
     public static final PartialModel SP_INDICATOR_1_RIGHT = model("block/accesories/pl/sp_1_left");
     public static final PartialModel SP_INDICATOR_1_LEFT = model("block/accesories/pl/sp_1_right");
@@ -44,6 +48,9 @@ public final class PolandModels {
     public static final PartialModel W1_ACCESSORY = model("block/accesories/pl/w1");
     public static final PartialModel W1_ACCESSORY_LEFT = model("block/accesories/pl/w1_right");
     public static final PartialModel W1_ACCESSORY_RIGHT = model("block/accesories/pl/w1_left");
+    public static final PartialModel W18_ACCESSORY = model("block/accesories/pl/w18");
+    public static final PartialModel W18_ACCESSORY_LEFT = model("block/accesories/pl/w18_right");
+    public static final PartialModel W18_ACCESSORY_RIGHT = model("block/accesories/pl/w18_left");
 
     public static final PartialModel W8 = model("block/signs/pl/w8");
     public static final PartialModel W8_POLE = model("block/signs/pl/w8_pole");

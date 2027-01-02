@@ -11,7 +11,7 @@
   "flip_v": true,
   "model": "extended_signals_pl:models/block/signs/pl/w1_sign.obj",
   "textures": {
-    "texture-signal": "extended_signals_pl:block/signs/pl/texture-signal",
+    "signs_normal": "extended_signals_pl:block/signs/pl/signs_normal",
     "metal": "extended_signals_pl:block/signs/pl/metal"
   }
 }
