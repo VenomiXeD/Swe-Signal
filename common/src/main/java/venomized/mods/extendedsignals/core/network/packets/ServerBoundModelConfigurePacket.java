@@ -13,7 +13,7 @@ import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
 import org.jetbrains.annotations.NotNull;
 import venomized.mods.extendedsignals.core.ExtendedSignals;
-import venomized.mods.extendedsignals.core.blockentity.IConfigurableModelBlockEntity;
+import venomized.mods.extendedsignals.core.block.entity.IConfigurableModelBlockEntity;
 
 import java.util.Locale;
 
@@ -22,7 +22,7 @@ public record ServerBoundModelConfigurePacket(BlockPos pos, Vec3 loc, Vec3 glo,
                                               CompoundTag variableVariantData) implements CustomPacketPayload {
     public static final Type<ServerBoundModelConfigurePacket> TYPE =
             new Type<>(ExtendedSignals.res(ServerBoundModelConfigurePacket.class.getSimpleName().toLowerCase(Locale.ROOT)));
-    public static final StreamCodec<? super RegistryFriendlyByteBuf, ServerBoundModelConfigurePacket> CODEC = StreamCodec.composite(
+    public static final StreamCodec<? super RegistryFriendlyByteBuf, ServerBoundModelConfigurePacket> STREAM_CODEC = StreamCodec.composite(
             BlockPos.STREAM_CODEC,
             ServerBoundModelConfigurePacket::pos,
             CatnipStreamCodecs.VEC3,

@@ -1,6 +1,5 @@
 package venomized.mods.extendedsignals.core.block;
 
-import com.tterrag.registrate.util.nullness.NonNullFunction;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.block.RenderShape;
@@ -9,29 +8,9 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
-import venomized.mods.extendedsignals.core.blockentity.BlockEntityModelled;
+import venomized.mods.extendedsignals.core.block.entity.BlockEntityModelled;
 
-import java.util.function.BiFunction;
-import java.util.function.Supplier;
-
-public class BlockModelled extends BlockWithEntityWrapper {
-    public static <E extends BlockEntityModelled> NonNullFunction<Properties, BlockModelled> modelBlockEntity(Supplier<BiFunction<BlockPos, BlockState, BlockEntity>> blockEntityFactory) {
-        return (prop) -> {
-            BlockModelled block = new BlockModelled(prop);
-            block.blockEntityFactory = blockEntityFactory;
-            return block;
-        };
-    }
-
-
-    public static <B, E extends BlockEntityModelled> NonNullFunction<Properties, BlockModelled> blockEntity(Supplier<BiFunction<BlockPos, BlockState, E>> blockEntityFactory) {
-        return (prop) -> {
-            BlockModelled block = new BlockModelled(prop);
-            block.blockEntityFactory = () -> blockEntityFactory.get()::apply;
-            return block;
-        };
-    }
-
+public class BlockModelled<T extends BlockEntity> extends BlockWithEntityWrapper<T> {
     /**
      * @param pProperties
      */

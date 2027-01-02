@@ -18,16 +18,6 @@ public final class MathHelp {
                 : ((float) Math.pow(2 * x - 2, 2) * ((c2 + 1) * (x * 2 - 2) + c2) + 2) / 2;
     }
 
-    public static int maxOf(int... values) {
-        int max = values[0];
-        for (int value : values) {
-            if (value > max) {
-                max = value;
-            }
-        }
-        return max;
-    }
-
     public static double MsFromKph(final double kph) {
         return kph / 3.6d;
     }
@@ -39,5 +29,20 @@ public final class MathHelp {
 
     public static float pitchFactor(float baseFrequency, float targetFrequency) {
         return targetFrequency / baseFrequency;
+    }
+
+    public static int maxOf(int... values) {
+        int max = values[0];
+        for (int value : values) {
+            if (value > max) {
+                max = value;
+            }
+        }
+        return max;
+    }
+
+    public static double round(double value, int decimals) {
+        double factor = Math.pow(10, decimals);
+        return Math.round(value * factor) / factor;
     }
 }

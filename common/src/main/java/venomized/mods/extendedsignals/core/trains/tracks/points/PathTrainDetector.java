@@ -1,0 +1,78 @@
+package venomized.mods.extendedsignals.core.trains.tracks.points;
+
+import com.simibubi.create.content.trains.graph.DimensionPalette;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import venomized.mods.extendedsignals.core.api.ITrain;
+import venomized.mods.extendedsignals.core.signalling.SignalStateNode;
+
+public class PathTrainDetector extends DirectionalEdgePoint<PathTrainDetector> {
+    /**
+     * @return
+     */
+    @Override
+    public Component getName() {
+        return Component.translatable("train_map.extended_signals.edgepoint.path_train_detector.name");
+    }
+
+    public int triggerDistance = 50;
+
+    private boolean trainInbound = false;
+
+    /**
+     * @param blockEntity
+     * @param front
+     */
+    @Override
+    public void blockEntityAdded(BlockEntity blockEntity, boolean front) {
+        super.blockEntityAdded(blockEntity, front);
+    }
+
+    /**
+     * @param direction
+     * @param newState
+     * @param train
+     * @param distance
+     */
+    @Override
+    public void onSignalScout(boolean direction, SignalStateNode newState, ITrain train, double distance) {
+        if (distance > triggerDistance)
+            return;
+
+        trainInbound = true;
+    }
+
+    @Override
+    public void onSignalCrossedLate(boolean direction, SignalStateNode signalState, ITrain train) {
+        trainInbound = false;
+    }
+
+    /**
+     * @param nbt
+     * @param registries
+     * @param dimensions
+     */
+    @Override
+    public void write(CompoundTag nbt, HolderLookup.Provider registries, DimensionPalette dimensions) {
+        super.write(nbt, registries, dimensions);
+        nbt.putInt("trigger_distance", triggerDistance);
+    }
+
+    /**
+     * @param nbt
+     * @param registries
+     * @param migration
+     * @param dimensions
+     */
+    @Override
+    public void read(CompoundTag nbt, HolderLookup.Provider registries, boolean migration, DimensionPalette dimensions) {
+        super.read(nbt, registries, migration, dimensions);
+        triggerDistance = nbt.getInt("trigger_distance");
+    }
+
+    public boolean trainPresent() {
+        return trainInbound;
+    }
+}

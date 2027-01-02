@@ -6,13 +6,15 @@ import net.minecraft.resources.ResourceLocation;
 public interface IRule {
     ResourceLocation id();
 
-    boolean evaluate(IRuleEvaluationContext context);
-
-    default void writeToNbt(CompoundTag tag) {
+    default RuleType<? extends IRule> type() {
+        return Rules.getRule(id());
     }
 
-    default void readFromNbt(CompoundTag tag) {
-    }
+    boolean evaluate(ISignalScoutContext context);
+
+    void writeToNbt(CompoundTag tag);
+
+    void readFromNbt(CompoundTag tag);
 
     default CompoundTag serialize() {
         return Rules.serialize(this);
@@ -20,5 +22,9 @@ public interface IRule {
 
     static IRule deserialize(CompoundTag tag) {
         return Rules.deserialize(tag);
+    }
+
+    static IRule copy(IRule rule) {
+        return deserialize(rule.serialize());
     }
 }

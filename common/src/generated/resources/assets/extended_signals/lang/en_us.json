@@ -1,16 +1,14 @@
 {
   "block.extended_signals.crossing_controller": "Remote Redstone Interface",
-  "block.extended_signals.line_speed_modifier": "Line Speed Modifier",
-  "block.extended_signals.local_speed_modifier": "Local Speed Modifier",
   "block.extended_signals.path_identifier": "Path Label Identifier",
   "block.extended_signals.repeater_signal": "Distant/Repeater Signal",
+  "block.extended_signals.speed_modifier": "Speed Modifier",
   "block.extended_signals.steam_muffler": "Steam Muffler",
   "block.extended_signals.train_path_detector": "Train Scout Observer",
   "extended_signals.schedule.door.summary": "Door Control",
   "extended_signals.schedule.door.title": "Close doors",
   "extended_signals.schedule.instruction.door": "Close doors",
+  "item.extended_signals.rule_programmer": "Rule Programmer",
   "item.extended_signals.signalitem": "Signalitem",
-  "itemGroup.extended_signals.extended_signals": "Extended Signals",
-  "extended_signals.schedule.signal_mode.summary": "Operation Mode",
-  "train_map.extended_signals.train.operating_mode": "Operating Mode:"
+  "itemGroup.extended_signals.extended_signals": "Extended Signals"
 }

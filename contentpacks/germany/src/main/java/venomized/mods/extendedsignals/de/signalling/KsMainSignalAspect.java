@@ -2,7 +2,7 @@ package venomized.mods.extendedsignals.de.signalling;
 
 import net.minecraft.core.Direction;
 import org.jetbrains.annotations.NotNull;
-import venomized.mods.extendedsignals.core.blockentity.LightContainer;
+import venomized.mods.extendedsignals.core.block.entity.LightContainer;
 import venomized.mods.extendedsignals.core.signalling.IMainSignalAspect;
 import venomized.mods.extendedsignals.core.signalling.ISignalAspect;
 import venomized.mods.extendedsignals.core.signalling.SignalStateNode;

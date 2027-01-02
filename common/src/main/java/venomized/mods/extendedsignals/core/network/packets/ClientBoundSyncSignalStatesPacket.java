@@ -21,7 +21,7 @@ public record ClientBoundSyncSignalStatesPacket(
     public static final CustomPacketPayload.Type<ClientBoundSyncSignalStatesPacket> TYPE =
             new Type<>(ExtendedSignals.res(ClientBoundSyncSignalStatesPacket.class.getSimpleName().toLowerCase(Locale.ROOT)));
 
-    public static final StreamCodec<FriendlyByteBuf, ClientBoundSyncSignalStatesPacket> CODEC = StreamCodec.composite(
+    public static final StreamCodec<FriendlyByteBuf, ClientBoundSyncSignalStatesPacket> STREAM_CODEC = StreamCodec.composite(
             ByteBufCodecs.map(
                     Object2ObjectArrayMap::new,
                     UUIDUtil.STREAM_CODEC,

@@ -20,7 +20,7 @@ import java.util.Locale;
 public record ServerBoundScrollItemPacket(boolean up) implements CustomPacketPayload {
     public static final Type<ServerBoundScrollItemPacket> TYPE =
             new Type<>(ExtendedSignals.res(ServerBoundScrollItemPacket.class.getSimpleName().toLowerCase(Locale.ROOT)));
-    public static final StreamCodec<FriendlyByteBuf, ServerBoundScrollItemPacket> CODEC = StreamCodec.composite(
+    public static final StreamCodec<FriendlyByteBuf, ServerBoundScrollItemPacket> STREAM_CODEC = StreamCodec.composite(
             ByteBufCodecs.BOOL,
             ServerBoundScrollItemPacket::up,
             ServerBoundScrollItemPacket::new

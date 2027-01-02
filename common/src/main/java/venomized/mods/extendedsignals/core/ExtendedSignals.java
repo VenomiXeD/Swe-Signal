@@ -20,14 +20,15 @@ import net.neoforged.neoforge.registries.NewRegistryEvent;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import venomized.mods.extendedsignals.core.block.CoreBlocks;
-import venomized.mods.extendedsignals.core.blockentity.CoreBlockEntities;
+import venomized.mods.extendedsignals.core.block.entity.CoreBlockEntities;
 import venomized.mods.extendedsignals.core.client.ClientSignalNetworkCache;
 import venomized.mods.extendedsignals.core.client.KeyMappings;
-import venomized.mods.extendedsignals.core.create.schedule.DoorInstruction;
-import venomized.mods.extendedsignals.core.create.schedule.SignalModeInstruction;
-import venomized.mods.extendedsignals.core.create.tracks.points.CoreEdgePoints;
+import venomized.mods.extendedsignals.core.trains.schedule.DoorInstruction;
+import venomized.mods.extendedsignals.core.trains.schedule.SignalModeInstruction;
+import venomized.mods.extendedsignals.core.trains.tracks.points.CoreEdgePoints;
 import venomized.mods.extendedsignals.core.data.ExtendedSignalsLang;
-import venomized.mods.extendedsignals.core.item.ExtendedSignalsItems;
+import venomized.mods.extendedsignals.core.item.CoreItems;
+import venomized.mods.extendedsignals.core.item.component.ItemComponents;
 import venomized.mods.extendedsignals.core.menu.CoreMenus;
 import venomized.mods.extendedsignals.core.network.ExtendedSignalsNetworking;
 import venomized.mods.extendedsignals.core.registry.ExtendedSignalsRegistrate;
@@ -66,12 +67,13 @@ public class ExtendedSignals {
         eventBus.register(ExtendedSignalsNetworking.class);
         NeoForge.EVENT_BUS.register(Debug.class);
 
-        ExtendedSignalsItems.init();
+        CoreItems.init();
         CoreBlocks.init();
 
         CoreBlockEntities.init();
         CoreEdgePoints.init();
-        CoreMenus.register(eventBus);
+        CoreMenus.init();
+        ItemComponents.init();
 
 
         Schedule.INSTRUCTION_TYPES.add(Pair.of(DoorInstruction.ID, DoorInstruction::new));

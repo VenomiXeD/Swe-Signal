@@ -4,7 +4,7 @@ import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import org.apache.commons.lang3.math.NumberUtils;
 import venomized.mods.extendedsignals.core.client.blockentityrenderer.RendererGeneric;
 import venomized.mods.extendedsignals.pl.ExtendedSignalsPoland;
-import venomized.mods.extendedsignals.pl.blockentity.signs.BlockEntityD6;
+import venomized.mods.extendedsignals.pl.block.entity.signs.BlockEntityD6;
 
 public class RendererD6 extends RendererGeneric<BlockEntityD6> {
     public RendererD6(BlockEntityRendererProvider.Context context) {

@@ -1,10 +1,9 @@
 package venomized.mods.extendedsignals.core.block.railway;
 
-import net.minecraft.world.level.block.entity.BlockEntityType;
-import venomized.mods.extendedsignals.core.blockentity.CoreBlockEntities;
-import venomized.mods.extendedsignals.core.blockentity.railway.BlockEntityPathIdentifier;
+import venomized.mods.extendedsignals.core.block.BlockWithEntityWrapper;
+import venomized.mods.extendedsignals.core.block.entity.railway.BlockEntityEdgePointPathIdentifier;
 
-public class BlockPathIdentifier extends EdgePointBlock<BlockEntityPathIdentifier> {
+public class BlockPathIdentifier extends BlockWithEntityWrapper<BlockEntityEdgePointPathIdentifier> {
     /**
      * @param pProperties
      */
@@ -16,15 +15,7 @@ public class BlockPathIdentifier extends EdgePointBlock<BlockEntityPathIdentifie
      * @return
      */
     @Override
-    public Class<BlockEntityPathIdentifier> getBlockEntityClass() {
-        return BlockEntityPathIdentifier.class;
-    }
-
-    /**
-     * @return
-     */
-    @Override
-    public BlockEntityType<? extends BlockEntityPathIdentifier> getBlockEntityType() {
-        return CoreBlockEntities.PATH_IDENTIFIER.get();
+    public Class<BlockEntityEdgePointPathIdentifier> getBlockEntityClass() {
+        return BlockEntityEdgePointPathIdentifier.class;
     }
 }

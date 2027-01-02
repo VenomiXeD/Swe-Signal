@@ -3,12 +3,12 @@ package venomized.mods.extendedsignals.de.client.blockentityrenderer;
 import dev.engine_room.flywheel.lib.model.baked.PartialModel;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import org.joml.Vector3f;
-import venomized.mods.extendedsignals.core.blockentity.LightContainer;
+import venomized.mods.extendedsignals.core.block.entity.LightContainer;
 import venomized.mods.extendedsignals.core.signalling.ISignalAspect;
 import venomized.mods.extendedsignals.de.block.GermanyBlocks;
-import venomized.mods.extendedsignals.de.blockentity.hvk.BlockEntityHVKBlockCombinedSignal;
-import venomized.mods.extendedsignals.de.blockentity.hvk.BlockEntityHVKCombinedSignal;
-import venomized.mods.extendedsignals.de.blockentity.hvk.BlockEntityHVKSignal;
+import venomized.mods.extendedsignals.de.block.entity.hvk.BlockEntityHVKBlockCombinedSignal;
+import venomized.mods.extendedsignals.de.block.entity.hvk.BlockEntityHVKCombinedSignal;
+import venomized.mods.extendedsignals.de.block.entity.hvk.BlockEntityHVKSignal;
 import venomized.mods.extendedsignals.de.client.GermanyModels;
 
 public class RendererHVk<T extends BlockEntityHVKSignal<?>> extends RendererZs3Zs3vCapableSignal<T> {

@@ -9,7 +9,7 @@ import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.client.gui.widget.ExtendedSlider;
 import net.neoforged.neoforge.network.PacketDistributor;
-import venomized.mods.extendedsignals.core.blockentity.VariantData;
+import venomized.mods.extendedsignals.core.block.entity.VariantData;
 import venomized.mods.extendedsignals.core.client.screen.widget.NumericEditBox;
 import venomized.mods.extendedsignals.core.menu.MenuModelConfig;
 import venomized.mods.extendedsignals.core.network.packets.ServerBoundModelConfigurePacket;
@@ -17,7 +17,6 @@ import venomized.mods.extendedsignals.core.network.packets.ServerBoundModelConfi
 import java.util.List;
 
 public class ScreenModelConfig extends AbstractContainerScreen<MenuModelConfig> {
-
     private static final int WIDGET_WIDTH = 180;
     private static final int WIDGET_HEIGHT = 15;
 
@@ -694,6 +693,12 @@ public class ScreenModelConfig extends AbstractContainerScreen<MenuModelConfig> 
      */
     @Override
     protected void renderBg(GuiGraphics guiGraphics, float partialTick, int mouseX, int mouseY) {
+    }
 
+    /**
+     * @param guiGraphics
+     */
+    @Override
+    public void renderTransparentBackground(GuiGraphics guiGraphics) {
     }
 }

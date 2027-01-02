@@ -7,7 +7,7 @@ import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.core.Direction;
 import net.minecraft.util.Mth;
 import org.joml.Vector3f;
-import venomized.mods.extendedsignals.core.blockentity.BlockEntityCrossingGate;
+import venomized.mods.extendedsignals.core.block.entity.BlockEntityCrossingGate;
 
 public class RendererCrossingGate<T extends BlockEntityCrossingGate> extends RendererGeneric<T> {
     public RendererCrossingGate(BlockEntityRendererProvider.Context context) {

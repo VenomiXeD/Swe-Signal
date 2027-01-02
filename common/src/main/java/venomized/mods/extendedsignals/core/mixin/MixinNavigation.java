@@ -9,6 +9,7 @@ import com.simibubi.create.content.trains.entity.Navigation;
 import com.simibubi.create.content.trains.entity.Train;
 import com.simibubi.create.content.trains.entity.TravellingPoint;
 import com.simibubi.create.content.trains.graph.DiscoveredPath;
+import com.simibubi.create.content.trains.graph.EdgePointType;
 import com.simibubi.create.content.trains.graph.TrackEdge;
 import com.simibubi.create.content.trains.graph.TrackNode;
 import com.simibubi.create.content.trains.signal.SignalBoundary;
@@ -19,6 +20,7 @@ import net.minecraft.world.level.Level;
 import org.jetbrains.annotations.NotNull;
 import org.joml.Math;
 import org.objectweb.asm.Opcodes;
+import org.spongepowered.asm.mixin.Debug;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
@@ -26,16 +28,22 @@ import org.spongepowered.asm.mixin.injection.*;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import venomized.mods.extendedsignals.core.ExtendedSignalsConfig;
-import venomized.mods.extendedsignals.core.create.AdvancedSignalScout;
-import venomized.mods.extendedsignals.core.create.NavigationDistanceValuesSnapshot;
-import venomized.mods.extendedsignals.core.create.tracks.InterlockingManager;
+import venomized.mods.extendedsignals.core.api.ITrain;
 import venomized.mods.extendedsignals.core.mixin_interfaces.INavigation;
+import venomized.mods.extendedsignals.core.trains.NavigationDistanceValuesSnapshot;
+import venomized.mods.extendedsignals.core.trains.tracks.InterlockingManager;
+import venomized.mods.extendedsignals.core.trains.tracks.points.ISignal;
 
 import java.util.Map;
+import java.util.Objects;
 import java.util.UUID;
 
+@Debug(export = true)
 @Mixin(value = Navigation.class, remap = false)
 public abstract class MixinNavigation implements INavigation {
+    @Unique
+    private double extendedSignals$waitingAtSignalOffset = 0;
+
     @Unique
     private NavigationDistanceValuesSnapshot extendedSignals$navigationDistanceValuesSnapshot;
 
@@ -100,8 +108,8 @@ public abstract class MixinNavigation implements INavigation {
         return extendedSignals$navigationDistanceValuesSnapshot;
     }
 
-    @Shadow
-    public Train train;
+    @Unique
+    public ITrain extendedSignals$train;
     @Shadow
     public Pair<UUID, Boolean> waitingForSignal;
     @Shadow
@@ -116,9 +124,13 @@ public abstract class MixinNavigation implements INavigation {
     @Shadow
     public abstract TravellingPoint.ITrackSelector controlSignalScout();
 
+    @Shadow
+    public Train train;
+
     @Inject(method = "<init>", at = @At("RETURN"))
     public void extendedSignals$onCtor(Train train, CallbackInfo ci) {
-        extendedSignals$navigationDistanceValuesSnapshot = new NavigationDistanceValuesSnapshot(0, 0, null, controlSignalScout());
+        extendedSignals$train = (ITrain) train;
+        extendedSignals$navigationDistanceValuesSnapshot = new NavigationDistanceValuesSnapshot(0, 0, controlSignalScout());
     }
 
     @Redirect(
@@ -136,7 +148,7 @@ public abstract class MixinNavigation implements INavigation {
 
     @ModifyConstant(method = "tick", constant = @Constant(doubleValue = 4.5))
     public double extendedSignals$increaseMinScanDistance(double constant) {
-        return AdvancedSignalScout.from(train).bypassesRedSignals() ? 0 : ExtendedSignalsConfig.SERVER.defaultMinScanDistance.get();
+        return extendedSignals$train.signalScout().bypassesRedSignals() ? 0 : ExtendedSignalsConfig.SERVER.defaultMinScanDistance.get();
     }
 
     @Inject(
@@ -154,12 +166,12 @@ public abstract class MixinNavigation implements INavigation {
         extendedSignals$startScoutEdge = leadingPoint.edge;
         extendedSignals$startScoutPosition = leadingPoint.position;
 
-        extendedSignals$navigationDistanceValuesSnapshot = new NavigationDistanceValuesSnapshot(distanceToDestination, distanceToSignal, waitingForSignal == null ? null : waitingForSignal.copy(), controlSignalScout());
+        extendedSignals$navigationDistanceValuesSnapshot = new NavigationDistanceValuesSnapshot(distanceToDestination, distanceToSignal, controlSignalScout());
     }
 
     @Inject(method = "startNavigation", at = @At("HEAD"))
     public void extendedSignals$onStartNavigation(DiscoveredPath pathTo, CallbackInfoReturnable<Double> cir) {
-        AdvancedSignalScout.from(train).setSignalScoutCooldown(0);
+        extendedSignals$train.signalScout().setSignalScoutCooldown(0);
     }
 
     @Inject(method = "reserveChain", at = @At("HEAD"))
@@ -177,8 +189,8 @@ public abstract class MixinNavigation implements INavigation {
             )
     )
     private void extendedSignals$updateDistantReservations(Level level, CallbackInfo ci) {
-        if (train.graph == null || train.speed == 0) {
-            InterlockingManager.clearReservationsForTrain(train);
+        if (extendedSignals$train.graph() == null || extendedSignals$train.speed() == 0) {
+            InterlockingManager.clearReservationsForTrain(extendedSignals$train);
             return;
         }
 
@@ -197,16 +209,52 @@ public abstract class MixinNavigation implements INavigation {
 
     @Inject(method = "cancelNavigation", at = @At("HEAD"))
     public void extendedSignals$navigationCancelled(CallbackInfo ci) {
-        InterlockingManager.clearReservationsForTrain(train);
+        InterlockingManager.clearReservationsForTrain(extendedSignals$train);
     }
 
     @Definition(id = "targetDistance", local = @Local(type = double.class, name = "targetDistance"))
-    @Expression("targetDistance")
+    @Expression("targetDistance = targetDistance + 0.25")
     @Inject(method = "tick", at = @At(value = "MIXINEXTRAS:EXPRESSION", ordinal = 0))
     public void extendedSignals$tick(Level level, CallbackInfo ci, @Local(name = "targetDistance") LocalDoubleRef targetDistance) {
-        if (waitingForSignal != null && AdvancedSignalScout.from(train).bypassesRedSignals()) {
-            targetDistance.set(distanceToDestination);
+        if (waitingForSignal != null) {
+            if (extendedSignals$train.signalScout().bypassesRedSignals()) {
+                targetDistance.set(distanceToDestination);
+                return;
+            }
+            SignalBoundary signal = train.graph.getPoint(EdgePointType.SIGNAL, waitingForSignal.getFirst());
+            extendedSignals$waitingAtSignalOffset = (((ISignal) signal).waitingDistance(waitingForSignal.getSecond()));
+            targetDistance.set(Math.max(0, targetDistance.get() - extendedSignals$waitingAtSignalOffset));
+        } else
+            extendedSignals$waitingAtSignalOffset = -1;
+    }
+
+    @Inject(method = "currentSignalResolved", at = @At(value = "HEAD"), cancellable = true)
+    public void extendedSignals$currentSignalResolvedGuardNull(CallbackInfoReturnable<Boolean> cir) {
+        if (Objects.isNull(waitingForSignal)) {
+            cir.setReturnValue(true);
         }
     }
 
+    @Inject(method = "tick", at = @At(value = "INVOKE", target = "Ljava/lang/Math;abs(D)D", ordinal = 0), cancellable = true)
+    public void extendedSignals$prematureStopAtWaitingDistance(Level level, CallbackInfo ci) {
+        if (extendedSignals$waitingAtSignalOffset >= distanceToSignal) {
+            extendedSignals$train.setSpeed(0);
+            ci.cancel();
+        }
+    }
+
+    @Inject(method = "tick", at = @At(value = "HEAD"))
+    public void extendedSignals$noWaitingForSignalWhenBypassingSignals(Level level, CallbackInfo ci) {
+        if (((ITrain) train).signalScout().bypassesRedSignals()) {
+            waitingForSignal = null;
+        }
+    }
+
+    /**
+     * @return
+     */
+    @Override
+    public Pair<UUID, Boolean> extendedSignals$waitingAtPoint() {
+        return waitingForSignal;
+    }
 }

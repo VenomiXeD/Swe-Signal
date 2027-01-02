@@ -20,8 +20,8 @@ import org.joml.Quaternionf;
 import org.joml.Vector3f;
 import venomized.mods.extendedsignals.core.ExtendedSignals;
 import venomized.mods.extendedsignals.core.ExtendedSignalsConfig;
-import venomized.mods.extendedsignals.core.blockentity.IConfigurableModelBlockEntity;
-import venomized.mods.extendedsignals.core.client.ExtendedSignalsCoreModels;
+import venomized.mods.extendedsignals.core.block.entity.IConfigurableModelBlockEntity;
+import venomized.mods.extendedsignals.core.client.CoreModels;
 import venomized.mods.extendedsignals.core.util.SpriteUV;
 
 @SuppressWarnings("deprecation")
@@ -75,7 +75,7 @@ public class RendererGeneric<T extends BlockEntity> implements BlockEntityRender
                 yscale / 2f,
                 zscale / 2f
         );
-        CachedBuffers.partial(ExtendedSignalsCoreModels.LIGHT_MODEL, blockEntity.getBlockState())
+        CachedBuffers.partial(CoreModels.LIGHT_MODEL, blockEntity.getBlockState())
                 .disableDiffuse()
                 .light(0xFFFFFF)
                 .color(r, g, b, 255)

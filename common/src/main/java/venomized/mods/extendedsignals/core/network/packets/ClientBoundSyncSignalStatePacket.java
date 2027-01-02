@@ -18,7 +18,7 @@ public record ClientBoundSyncSignalStatePacket(UUID uuid, boolean side,
     public static final CustomPacketPayload.Type<ClientBoundSyncSignalStatePacket> TYPE = new CustomPacketPayload.Type<>(
             ExtendedSignals.res(ClientBoundSyncSignalStatePacket.class.getSimpleName().toLowerCase(Locale.ROOT)));
 
-    public static final StreamCodec<FriendlyByteBuf, ClientBoundSyncSignalStatePacket> CODEC = StreamCodec.composite(
+    public static final StreamCodec<FriendlyByteBuf, ClientBoundSyncSignalStatePacket> STREAM_CODEC = StreamCodec.composite(
             UUIDUtil.STREAM_CODEC,
             ClientBoundSyncSignalStatePacket::uuid,
             ByteBufCodecs.BOOL,

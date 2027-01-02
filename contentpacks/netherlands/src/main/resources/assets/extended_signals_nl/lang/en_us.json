@@ -1,5 +1,8 @@
 {
   "block.extended_signals_nl.nl.gate": "AHOB Crossing Gate",
   "itemGroup.extended_signals_nl.extended_signals_nl": "Extended Signals - Netherlands",
-  "screens.extended_signals_nl.modelconfig.crossing_sign.variant.let_op_trein": "Beware Trains"
+  "screens.extended_signals_nl.modelconfig.crossing_sign.variant.let_op_trein": "Beware Trains",
+  "block.extended_signals_nl.nl.main_signal_3": "Main Signal (3 Light)",
+  "screens.extended_signals_nl.modelconfig.variant.main_3.left": "Left Mounting",
+  "screens.extended_signals_nl.modelconfig.variant.main_3.right": "Left Right"
 }
