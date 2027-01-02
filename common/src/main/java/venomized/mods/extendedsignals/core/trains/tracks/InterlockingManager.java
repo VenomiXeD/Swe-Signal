@@ -5,6 +5,7 @@ import com.simibubi.create.content.trains.entity.Train;
 import com.simibubi.create.content.trains.signal.SignalBoundary;
 import com.simibubi.create.content.trains.signal.SignalEdgeGroup;
 import it.unimi.dsi.fastutil.objects.Object2ObjectLinkedOpenHashMap;
+import it.unimi.dsi.fastutil.objects.Object2ObjectOpenHashMap;
 import lombok.extern.slf4j.Slf4j;
 import net.createmod.catnip.data.Pair;
 import venomized.mods.extendedsignals.core.api.ITrain;
@@ -16,7 +17,7 @@ import java.util.UUID;
 
 @Slf4j
 public class InterlockingManager {
-    public static final Map<UUID, InterlockedSignalReservation> groupOwnerships = new Object2ObjectLinkedOpenHashMap<>();
+    public static final Map<UUID, InterlockedSignalReservation> groupOwnerships = new Object2ObjectOpenHashMap<>();
 
     public static int flushReservations() {
         // LOGGER.info("Clearing {} reservation entries", groupOwnerships.size());
@@ -25,7 +26,7 @@ public class InterlockingManager {
         return size;
     }
 
-    public static ReservationResult tryReserveChain(Train train, Map<UUID, Pair<SignalBoundary, Boolean>> groups) {
+    public static ReservationResult tryReserveChain(ITrain train, Map<UUID, Pair<SignalBoundary, Boolean>> groups) {
         // for (UUID group : groups) {
         //     ReservationResult result = trainOwnsGroup(train, group);
         //     if (result == ReservationResult.CONFLICT)
@@ -35,7 +36,7 @@ public class InterlockingManager {
             UUID uuid = entry.getKey();
             Pair<SignalBoundary, Boolean> signalBoundaryBooleanPair = entry.getValue();
             groupOwnerships.put(uuid, new InterlockedSignalReservation(
-                    train.id, signalBoundaryBooleanPair.getFirst(),
+                    train.trainUUID(), signalBoundaryBooleanPair.getFirst(),
                     0
             ));
         }
@@ -99,16 +100,16 @@ public class InterlockingManager {
         //LOGGER.info("Cleared all reservations for {} ({})", train.id, train.name.getString());
     }
 
-    public static void clearReservationForTrain(Train self, SignalEdgeGroup group) {
+    public static void clearReservationForTrain(ITrain self, SignalEdgeGroup group) {
         if (group == null)
             return;
 
         groupOwnerships.entrySet().removeIf(
-                entry -> Objects.equals(entry.getKey(), group.id) && Objects.equals(entry.getValue().train, self.id)
+                entry -> Objects.equals(entry.getKey(), group.id) && Objects.equals(entry.getValue().train, self.trainUUID())
         );
     }
 
-    public static void clearReservationForTrain(Train self, UUID groupId) {
+    public static void clearReservationForTrain(ITrain self, UUID groupId) {
         clearReservationForTrain(self, Create.RAILWAYS.signalEdgeGroups.get(groupId));
     }
 

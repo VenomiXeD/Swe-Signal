@@ -1,7 +1,6 @@
 package venomized.mods.extendedsignals.core.trains.signals;
 
 import com.simibubi.create.Create;
-import com.simibubi.create.content.trains.entity.Train;
 import com.simibubi.create.content.trains.entity.TravellingPoint;
 import com.simibubi.create.content.trains.graph.TrackEdge;
 import com.simibubi.create.content.trains.graph.TrackNode;
@@ -47,6 +46,8 @@ public class SignalScout implements ISignalScoutContext {
 
     private final Map<String, ISpeedCondition> transientSpeedModifiers = new Object2ReferenceOpenHashMap<>();
 
+    int dbgCounter = 0;
+
     @Getter
     @Setter
     private long signalScoutCooldown = 0;
@@ -54,8 +55,6 @@ public class SignalScout implements ISignalScoutContext {
     private SignalPolicy signalPolicyMode;
     @Getter
     private Deque<SwitchSelection> switchSelections = new ArrayDeque<>();
-
-    private boolean manualTrainDriving;
 
     public SignalScout(ITrain train) {
         this.train = train;
@@ -75,7 +74,6 @@ public class SignalScout implements ISignalScoutContext {
     }
 
     public void tick(Level level) {
-        manualTrainDriving = train.isManual();
 
         if (signalScoutCooldown-- > 0 && train.speed() != 0)
             return;
@@ -86,16 +84,16 @@ public class SignalScout implements ISignalScoutContext {
         }
 
         signalScoutCooldown = ExtendedSignalsConfig.SERVER.signalScoutInterval.getAsInt();
-        triggerForwardSignals(level);
+        scoutForSignals(level);
     }
 
-    private void triggerForwardSignals(Level level) {
+    private void scoutForSignals(Level level) {
         NavigationDistanceValuesSnapshot navigationSnapshot = navigation.extendedSignals$postSignalScoutCapturedValues();
 
         double lookAheadDistance;
         double speedMod = 0;
 
-        if (manualTrainDriving) {
+        if (train.isManual()) {
             // When manually driving, we need to get our own leadingPoint object
             speedMod = Mth.sign(train.speed());
 
@@ -131,21 +129,21 @@ public class SignalScout implements ISignalScoutContext {
 
             lookAheadDistance = Math.min(
                     ExtendedSignalsConfig.SERVER.defaultScanDistance.get(),
-                    Math.min(navigationSnapshot.distanceToDestination(), navigationSnapshot.distanceToSignal())
+                    navigationSnapshot.distanceToDestination()
             );
 
-            if (train.name().equals("DBG")) {
-                ExtendedSignals.LOGGER.debug("look dist: {} {} {}(clamp, dest, sign), speedmod: {}", lookAheadDistance, navigationSnapshot.distanceToDestination(), navigationSnapshot.distanceToSignal(), speedMod);
+            if (train.name().equals("DBG") && train.speed() != 0 && dbgCounter == 0) {
+                ExtendedSignals.LOGGER.warn("Train [{}] scan: {} {} {}(clamp, dest, sign), speedmod: {}", train.name(), lookAheadDistance, navigationSnapshot.distanceToDestination(), navigationSnapshot.distanceToSignal(), speedMod);
             }
         }
-        ISignalScoutContext ctx = new SignalScoutEvaluationContext(speedMod > 0, train);
 
         transientScoutedEdgePoints.clear();
         transientSpeedModifiers.clear();
 
         // Deque<SwitchSelection> scoutSwitchQueue = new ArrayDeque<>(switchSelections);
         List<Pair<Boolean, List<Map.Entry<TrackNode, TrackEdge>>>> switches = new ReferenceArrayList<>();
-        if (((AccessorNavigation) navigation).signalScout().edge == null) {
+        if (signalScoutTriggerCollector.edge == null && train.speed() != 0 && dbgCounter == 0) {
+            ExtendedSignals.LOGGER.warn("Train [{}]signalScoutTriggerCollector.edge is null; something is not acting properly...", train.name());
             return;
         }
 
@@ -183,7 +181,7 @@ public class SignalScout implements ISignalScoutContext {
         Map<String, ISpeedCondition> predicted = new Object2ReferenceOpenHashMap<>();
         predicted.putAll(train.passedSpeedConditions());
         for (ScoutedEdgePoint transientScoutedEdgePoint : transientScoutedEdgePoints) {
-            ITrackEdgePoint trackEdgePoint = transientScoutedEdgePoint.boundary();
+            ITrackEdgePoint trackEdgePoint = transientScoutedEdgePoint.reference();
 
             if (trackEdgePoint instanceof SpeedModifier speedModifier && speedModifier.aligned(transientScoutedEdgePoint.direction())) {
                 speedModifier.getSpeedConditions().forEach(speedRule -> {
@@ -191,36 +189,38 @@ public class SignalScout implements ISignalScoutContext {
                 });
 
                 speedModifier.getDiscardConditions().forEach(condition -> {
-                    if (condition.condition(ctx)) {
+                    if (condition.condition(this)) {
                         transientSpeedModifiers.remove(condition.tag());
                         predicted.remove(condition.tag());
                     }
                 });
             }
 
-            transientScoutedEdgePoint.predictedConditions().addAll(transientSpeedModifiers.values());
             transientScoutedEdgePoint.predictedConditions().addAll(predicted.values());
+            transientScoutedEdgePoint.predictedConditions().addAll(transientSpeedModifiers.values());
         }
 
-        triggerSignals(ctx, lookAheadDistance);
+        triggerSignals(this, lookAheadDistance);
+        dbgCounter = dbgCounter + 1 % 20;
     }
 
     private boolean isWaitingAtPoint(TrackEdgePoint trackEdgePoint, boolean primary) {
-        NavigationDistanceValuesSnapshot values = navigation.extendedSignals$postSignalScoutCapturedValues();
-        if ((navigation.extendedSignals$waitingAtPoint() != null && navigation.extendedSignals$waitingAtPoint().getFirst().equals(trackEdgePoint.id)) && primary == navigation.extendedSignals$waitingAtPoint().getSecond())
-            return true;
-
-        boolean blockOccupied = false;
-        if (trackEdgePoint instanceof SignalBoundary createSignalBoundary) {
-            UUID entering = createSignalBoundary.groups.get(primary);
-            SignalEdgeGroup signalEdgeGroup = Create.RAILWAYS.signalEdgeGroups.get(entering);
-            if (signalEdgeGroup != null)
-                blockOccupied =
-                        (!signalEdgeGroup.trains.contains(train) && !signalEdgeGroup.trains.isEmpty()) ||
-                                createSignalBoundary.isForcedRed(primary) ||
-                                InterlockingManager.trainOwnsGroupIntersecting(train, signalEdgeGroup) == InterlockingManager.ReservationResult.CONFLICT;
-        }
-        return blockOccupied;
+        return navigation.extendedSignals$waitingAtPoint() != null && Objects.equals(navigation.extendedSignals$waitingAtPoint().getFirst(), trackEdgePoint.getId()) && navigation.extendedSignals$waitingAtPoint().getSecond() == primary;
+        // NavigationDistanceValuesSnapshot values = navigation.extendedSignals$postSignalScoutCapturedValues();
+        // if ((navigation.extendedSignals$waitingAtPoint() != null && navigation.extendedSignals$waitingAtPoint().getFirst().equals(trackEdgePoint.id)) && primary == navigation.extendedSignals$waitingAtPoint().getSecond())
+        //     return true;
+//
+        // boolean blockOccupied = false;
+        // if (trackEdgePoint instanceof SignalBoundary createSignalBoundary) {
+        //     UUID entering = createSignalBoundary.groups.get(primary);
+        //     SignalEdgeGroup signalEdgeGroup = Create.RAILWAYS.signalEdgeGroups.get(entering);
+        //     if (signalEdgeGroup != null)
+        //         blockOccupied =
+        //                 (signalEdgeGroup.trains.stream().noneMatch(t->Objects.equals(t.id,train.trainUUID())) && !signalEdgeGroup.trains.isEmpty()) ||
+        //                         createSignalBoundary.isForcedRed(primary) ||
+        //                         InterlockingManager.trainOwnsGroupIntersecting(train, signalEdgeGroup) == InterlockingManager.ReservationResult.CONFLICT;
+        //        // }
+        // return blockOccupied;
     }
 
     private void triggerSignals(ISignalScoutContext ctx, double scoutingDistance) {
