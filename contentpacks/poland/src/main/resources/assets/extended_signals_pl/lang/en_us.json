@@ -6,6 +6,13 @@
 
   "block.extended_signals_pl.pl.repeater_signal": "3-Chamber Repeater Signal",
   "block.extended_signals_pl.pl.repeater_2_signal": "2-Chamber Repeater Signal",
+  "block.extended_signals_pl.pl.4chamber_grow_signal": "4-Chamber GROW Signal",
+  "block.extended_signals_pl.pl.4chamber_orow_signal": "4-Chamber OROW Signal",
+  "block.extended_signals_pl.pl.3chamber_grw_signal": "3-Chamber GRW Signal",
+  "block.extended_signals_pl.pl.abs_signal": "ABS Signal (3-Chamber GRO)",
+  "screens.extended_signals_pl.modelconfig.accessory.w18": "W18 (Distant Signal)",
+  "screens.extended_signals_pl.modelconfig.four_aspect": "4-Aspect",
+  "block.extended_signals_pl.pl.3chamber_gro_signal": "3-Chamber GRO Signal",
 
   "block.extended_signals_pl.pl.w1": "W1 Sign",
 

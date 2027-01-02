@@ -9,7 +9,7 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.neoforge.data.event.GatherDataEvent;
 import venomized.mods.extendedsignals.core.registry.ExtendedSignalsRegistrate;
-import venomized.mods.extendedsignals.pl.block.PolandBlocks;
+import venomized.mods.extendedsignals.pl.block.signals.PolandBlocks;
 
 @Mod(ExtendedSignalsPoland.MOD_ID)
 public class ExtendedSignalsPoland {

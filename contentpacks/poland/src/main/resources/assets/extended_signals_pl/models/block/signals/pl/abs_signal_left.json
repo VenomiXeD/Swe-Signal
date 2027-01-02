@@ -1,0 +1,13 @@
+{
+  "loader": "neoforge:composite",
+  "children": {
+    "signal": {"parent": "extended_signals_pl:block/signals/pl/3chamber_left"},
+    "mast": {
+      "transform": {"translation": [0.5, 0, 0.5]},
+      "loader": "neoforge:obj",
+      "flip_v": true,
+      "model": "extended_signals_pl:models/block/masts/pl/left_white.obj",
+      "textures": {"signal": "extended_signals_pl:block/signals/pl/signal"}
+    }
+  }
+}

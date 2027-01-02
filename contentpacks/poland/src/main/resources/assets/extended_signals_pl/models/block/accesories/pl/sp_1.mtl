@@ -1,6 +1,6 @@
 # Made in Blockbench 5.2.4
 newmtl m_5891bdd5-3c2f-52c9-2a2b-9045a6cd3cbd
-map_Kd #signs_normal
+map_Kd signs_normal.png
 newmtl m_464fcb53-f0c2-91ac-3410-1724ec1f7e15
-map_Kd #metal
+map_Kd metal.png
 newmtl none
