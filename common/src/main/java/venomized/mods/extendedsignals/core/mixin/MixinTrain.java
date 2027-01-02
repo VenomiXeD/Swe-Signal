@@ -204,7 +204,7 @@ public abstract class MixinTrain implements ITrainDoorData, ITrain {
 
     @Inject(method = "occupy", at = @At("HEAD"))
     public void extendedSignals$removeReservationOnOccupy(UUID groupId, UUID boundaryId, CallbackInfoReturnable<Boolean> cir) {
-        InterlockingManager.clearReservationForTrain((Train) (Object) this, groupId);
+        InterlockingManager.clearReservationForTrain(this, groupId);
     }
 
     @Inject(method = "tick", at = @At("RETURN"))

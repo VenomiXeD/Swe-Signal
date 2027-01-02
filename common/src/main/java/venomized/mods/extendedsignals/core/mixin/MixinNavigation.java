@@ -176,7 +176,7 @@ public abstract class MixinNavigation implements INavigation {
 
     @Inject(method = "reserveChain", at = @At("HEAD"))
     public void extendedSignals$persistChainReservation(CallbackInfo ci) {
-        InterlockingManager.tryReserveChain(train, waitingForChainedGroups);
+        InterlockingManager.tryReserveChain(extendedSignals$train, waitingForChainedGroups);
     }
 
     @Inject(
@@ -216,16 +216,16 @@ public abstract class MixinNavigation implements INavigation {
     @Expression("targetDistance = targetDistance + 0.25")
     @Inject(method = "tick", at = @At(value = "MIXINEXTRAS:EXPRESSION", ordinal = 0))
     public void extendedSignals$tick(Level level, CallbackInfo ci, @Local(name = "targetDistance") LocalDoubleRef targetDistance) {
+        extendedSignals$waitingAtSignalOffset = -1;
         if (waitingForSignal != null) {
             if (extendedSignals$train.signalScout().bypassesRedSignals()) {
                 targetDistance.set(distanceToDestination);
                 return;
             }
             SignalBoundary signal = train.graph.getPoint(EdgePointType.SIGNAL, waitingForSignal.getFirst());
-            extendedSignals$waitingAtSignalOffset = (((ISignal) signal).waitingDistance(waitingForSignal.getSecond()));
+            extendedSignals$waitingAtSignalOffset = Math.max(0, (((ISignal) signal).waitingDistance(waitingForSignal.getSecond())));
             targetDistance.set(Math.max(0, targetDistance.get() - extendedSignals$waitingAtSignalOffset));
-        } else
-            extendedSignals$waitingAtSignalOffset = -1;
+        }
     }
 
     @Inject(method = "currentSignalResolved", at = @At(value = "HEAD"), cancellable = true)
